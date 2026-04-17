@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, forwardRef, useEffect, useRef, useImperativeHandle } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -12,40 +12,45 @@ interface Props {
   delay?: number;
 }
 
-const SectionReveal = ({ children, className, stagger = false, y = 60, delay = 0 }: Props) => {
-  const ref = useRef<HTMLDivElement>(null);
+const SectionReveal = forwardRef<HTMLDivElement, Props>(
+  ({ children, className, stagger = false, y = 60, delay = 0 }, ref) => {
+    const innerRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => innerRef.current as HTMLDivElement);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    useEffect(() => {
+      const el = innerRef.current;
+      if (!el) return;
 
-    const targets = stagger ? Array.from(el.children) : [el];
+      const targets = stagger ? Array.from(el.children) : [el];
 
-    const ctx = gsap.context(() => {
-      gsap.from(targets, {
-        y,
-        opacity: 0,
-        scale: 0.98,
-        duration: 1,
-        delay,
-        ease: "power3.out",
-        stagger: stagger ? 0.12 : 0,
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          toggleActions: "play none none none",
-        },
-      });
-    }, el);
+      const ctx = gsap.context(() => {
+        gsap.from(targets, {
+          y,
+          opacity: 0,
+          scale: 0.98,
+          duration: 1,
+          delay,
+          ease: "power3.out",
+          stagger: stagger ? 0.12 : 0,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+        });
+      }, el);
 
-    return () => ctx.revert();
-  }, [stagger, y, delay]);
+      return () => ctx.revert();
+    }, [stagger, y, delay]);
 
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  );
-};
+    return (
+      <div ref={innerRef} className={className}>
+        {children}
+      </div>
+    );
+  }
+);
+
+SectionReveal.displayName = "SectionReveal";
 
 export default SectionReveal;
