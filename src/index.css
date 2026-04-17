@@ -235,7 +235,7 @@
   100% { transform: translateX(-50%); }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* Hide native cursor on desktop (custom cursor system) */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
 }
