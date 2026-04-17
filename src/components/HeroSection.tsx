@@ -142,9 +142,9 @@ const HeroSection = () => {
                 <a href="#academics" className="btn-gold-glow">
                   Explore Programs
                 </a>
-                <a href="#contact" className="btn-primary-glow">
+                <button onClick={() => import("./ApplyModal").then(m => m.openApplyModal())} className="btn-primary-glow">
                   Apply Now
-                </a>
+                </button>
               </motion.div>
             </motion.div>
           </AnimatePresence>

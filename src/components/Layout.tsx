@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
 import CustomCursor from "./CustomCursor";
+import ApplyModal from "./ApplyModal";
 import { useEffect } from "react";
 
 const Layout = () => {
@@ -31,6 +32,7 @@ const Layout = () => {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <ApplyModal />
     </div>
   );
 };
