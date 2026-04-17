@@ -225,12 +225,16 @@ const Navbar = () => {
         >
           <Link to="/" className="flex items-center gap-3 flex-shrink-0 group">
             <div
-              className={`relative flex-shrink-0 overflow-hidden rounded-full ring-2 transition-all duration-500 ${
-                scrolled ? "w-10 h-10 ring-emerald-200 shadow-md" : "w-12 h-12 ring-white/30 shadow-lg"
-              } bg-gradient-to-br from-agri-leaf to-agri-primary`}
-            >
-              <div className="w-full h-full flex items-center justify-center text-white font-black text-lg">J</div>
-            </div>
+  className={`relative flex-shrink-0 overflow-hidden rounded-full ring-2 transition-all duration-500 ${
+    scrolled ? "w-10 h-10 ring-emerald-200 shadow-md" : "w-12 h-12 ring-white/30 shadow-lg"
+  } bg-white`}
+>
+  <img
+    src="/AgriLogo.png"
+    alt="logo"
+    className="w-full h-full object-contain p-1"
+  />
+</div>
             <div className="hidden sm:block leading-tight">
               <h1 className={`font-black tracking-tight transition-all duration-500 ${scrolled ? "text-base text-agri-deep" : "text-lg text-white drop-shadow-sm"}`} style={{ fontFamily: "'Georgia', serif" }}>
                 JKKMCAS
