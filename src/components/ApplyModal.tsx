@@ -14,7 +14,7 @@ const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   fatherName: z.string().trim().min(2, "Father's name is required").max(100),
   dob: z.string().min(1, "Date of birth is required"),
-  gender: z.enum(["male", "female", "other"], { required_error: "Select gender" }),
+  gender: z.enum(["male", "female", "other"] as const, { required_error: "Select gender" }),
   registerNumber: z.string().trim().max(50).optional().or(z.literal("")),
   email: z.string().trim().email("Invalid email").max(255),
   mobile: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile"),
@@ -87,7 +87,7 @@ const ApplyModal = () => {
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const fieldsRef = useRef<HTMLDivElement>(null);
+  const fieldsRef = useRef<HTMLFormElement>(null);
 
   // Listen to global open event
   useEffect(() => {
@@ -144,7 +144,7 @@ const ApplyModal = () => {
     const result = schema.safeParse(form);
     if (!result.success) {
       const errs: Record<string, string> = {};
-      result.error.errors.forEach((er) => { errs[er.path[0] as string] = er.message; });
+      result.error.issues.forEach((er) => { errs[er.path[0] as string] = er.message; });
       setErrors(errs);
       toast({ title: "Please fix the errors", description: "Some fields need your attention.", variant: "destructive" });
       return;
