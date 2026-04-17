@@ -55,6 +55,11 @@ export default {
         "fresh-green": "hsl(var(--fresh-green))",
         gold: "hsl(var(--gold))",
         "gold-warm": "hsl(var(--gold-warm))",
+        "agri-deep": "hsl(var(--agri-deep))",
+        "agri-primary": "hsl(var(--agri-primary))",
+        "agri-leaf": "hsl(var(--agri-leaf))",
+        "agri-soft": "hsl(var(--agri-soft))",
+        "agri-yellow": "hsl(var(--agri-yellow))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
