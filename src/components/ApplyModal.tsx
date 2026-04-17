@@ -14,7 +14,7 @@ const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   fatherName: z.string().trim().min(2, "Father's name is required").max(100),
   dob: z.string().min(1, "Date of birth is required"),
-  gender: z.enum(["male", "female", "other"] as const, { required_error: "Select gender" }),
+  gender: z.string().min(1, "Select gender"),
   registerNumber: z.string().trim().max(50).optional().or(z.literal("")),
   email: z.string().trim().email("Invalid email").max(255),
   mobile: z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile"),
