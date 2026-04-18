@@ -218,7 +218,7 @@ const Navbar = () => {
           ref={containerRef}
           className={`w-full flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
             scrolled
-              ? "max-w-[1200px] mx-4 mt-3 px-5 py-2.5 bg-white/92 backdrop-blur-xl shadow-[0_4px_32px_rgba(5,80,40,0.14),0_1.5px_8px_rgba(0,0,0,0.07)] rounded-[22px] border border-emerald-100/50"
+              ? "max-w-[1200px] mx-4 mt-3 px-5 py-2.5 bg-white backdrop-blur-xl shadow-[0_4px_32px_rgba(5,80,40,0.14),0_1.5px_8px_rgba(0,0,0,0.07)] rounded-[22px] border border-emerald-100/50"
               : "max-w-full px-8 py-4 bg-transparent"
           }`}
           style={{ willChange: "transform" }}
