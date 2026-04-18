@@ -1,57 +1,201 @@
 import { motion } from "framer-motion";
-import ScrollReveal from "./ScrollReveal";
-import { Sprout, FlaskConical, Bug, TreePine, Users } from "lucide-react";
+import { useState, useEffect } from "react";
+import deptCrop from "@/assets/dept-crop.jpg";
+import deptLab from "@/assets/dept-lab.jpg";
+import deptPest from "@/assets/dept-pest.jpg";
+import deptHorti from "@/assets/dept-horti.jpg";
+import deptSocial from "@/assets/dept-social.jpg";
+import deptBreeding from "@/assets/dept-breeding.jpg";
 
 const departments = [
-  { icon: Sprout, name: "Crop Management", desc: "Crop production, soil management, and sustainable farming techniques" },
-  { icon: FlaskConical, name: "Crop Improvement", desc: "Genetic engineering, plant breeding, and crop variety development" },
-  { icon: Bug, name: "Crop Protection", desc: "Insect science, pest management, and biological control" },
-  { icon: TreePine, name: "Horticulture", desc: "Fruit crops, floriculture, and landscape architecture" },
-  { icon: Users, name: "Social Science", desc: "Agricultural economics, extension education, and rural development" },
+  { name: "Crop Management", image: deptCrop },
+  { name: "Crop Improvement", image: deptBreeding },
+  { name: "Crop Protection", image: deptPest },
+  { name: "Horticulture", image: deptHorti },
+  { name: "Social Science", image: deptSocial },
+  { name: "Research Lab", image: deptLab },
 ];
 
-const DepartmentsSection = () => (
-  <section id="departments" className="py-24 gradient-hero relative">
-    <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, hsl(122 39% 49% / 0.3), transparent 50%), radial-gradient(circle at 80% 20%, hsl(48 100% 50% / 0.2), transparent 50%)" }} />
-    <div className="container mx-auto px-4 relative z-10">
-      <ScrollReveal>
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
+const DepartmentsSection = () => {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [size, setSize] = useState({ orbit: 280, item: 110 });
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setIsMobile(w < 768);
+      if (w < 1024) setSize({ orbit: 220, item: 90 });
+      else if (w < 1280) setSize({ orbit: 270, item: 105 });
+      else setSize({ orbit: 320, item: 120 });
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return (
+    <section
+      id="departments"
+      className="relative py-24 overflow-hidden"
+      style={{
+        background:
+          "radial-gradient(ellipse at center, hsl(122 45% 12%) 0%, hsl(140 50% 6%) 60%, hsl(0 0% 3%) 100%)",
+      }}
+    >
+      {/* Floating blur shapes */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-20"
+          style={{ background: "hsl(122 60% 40%)" }} />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-15"
+          style={{ background: "hsl(48 100% 50%)" }} />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
+          <p className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-3">
             Our Departments
           </p>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl mb-4" style={{ color: "hsl(0,0%,100%)" }}>
+          <h2 className="font-heading font-bold text-3xl md:text-5xl mb-4 text-white">
             Centers of <span className="text-gradient-gold">Excellence</span>
           </h2>
-          <p className="text-lg" style={{ color: "hsla(0,0%,100%,0.7)" }}>
-            JKKMCAS will provide excellent educational opportunities that are responsive to the needs of the society and help students meet economic goals.
+          <p className="text-lg text-white/70">
+            Six interconnected pillars driving innovation in agricultural sciences.
           </p>
-        </div>
-      </ScrollReveal>
+        </motion.div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {departments.map((dept, i) => (
-          <ScrollReveal key={dept.name} delay={i * 0.08}>
+        {/* Mobile: horizontal scroll */}
+        {isMobile ? (
+          <div className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory -mx-4 px-4 scrollbar-hide">
+            {departments.map((d, i) => (
+              <motion.div
+                key={d.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="snap-center shrink-0 w-44"
+              >
+                <div className="relative aspect-square rounded-full overflow-hidden ring-2 ring-white/10 shadow-2xl">
+                  <img src={d.image} alt={d.name} className="w-full h-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute bottom-3 left-0 right-0 text-center px-2">
+                    <p className="text-white font-heading font-semibold text-sm">{d.name}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          /* Desktop: orbit */
+          <div className="relative mx-auto flex items-center justify-center"
+            style={{ width: (size.orbit + size.item) * 2, height: (size.orbit + size.item) * 2, maxWidth: "100%" }}
+          >
+            {/* Orbit rings */}
+            <div className="absolute rounded-full border border-white/10"
+              style={{ width: size.orbit * 2, height: size.orbit * 2 }} />
+            <div className="absolute rounded-full border border-dashed border-accent/20"
+              style={{ width: size.orbit * 2 + 40, height: size.orbit * 2 + 40 }} />
+
+            {/* Center radial glow */}
+            <div className="absolute rounded-full blur-2xl"
+              style={{
+                width: size.orbit * 1.2,
+                height: size.orbit * 1.2,
+                background: "radial-gradient(circle, hsl(122 60% 40% / 0.4) 0%, transparent 70%)",
+              }}
+            />
+
+            {/* Center node */}
             <motion.div
-              whileHover={{ scale: 1.03, rotateY: 3, rotateX: -2 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="glass-dark rounded-xl p-8 cursor-pointer group hover-glow-green"
-              style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 120, damping: 14 }}
+              className="absolute z-20 rounded-full glass-dark flex items-center justify-center text-center shadow-2xl"
+              style={{
+                width: size.item * 1.6,
+                height: size.item * 1.6,
+                background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
+                boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
+              }}
             >
-              <div className="w-16 h-16 rounded-xl gradient-gold flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                <dept.icon className="w-8 h-8 text-primary" />
+              <div className="px-4">
+                <p className="text-accent text-[10px] font-heading tracking-[0.2em] uppercase mb-1">JKKMCAS</p>
+                <p className="text-white font-heading font-bold text-sm leading-tight">
+                  Centers of<br />Excellence
+                </p>
               </div>
-              <h3 className="font-heading font-bold text-xl mb-3" style={{ color: "hsl(0,0%,100%)" }}>
-                {dept.name}
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: "hsla(0,0%,100%,0.6)" }}>
-                {dept.desc}
-              </p>
             </motion.div>
-          </ScrollReveal>
-        ))}
+
+            {/* Rotating orbit container */}
+            <motion.div
+              className="absolute inset-0"
+              animate={{ rotate: hovered !== null ? undefined : 360 }}
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              style={{ animationPlayState: hovered !== null ? "paused" : "running" }}
+            >
+              {departments.map((d, i) => {
+                const angle = (i / departments.length) * Math.PI * 2 - Math.PI / 2;
+                const x = Math.cos(angle) * size.orbit;
+                const y = Math.sin(angle) * size.orbit;
+                const isHover = hovered === i;
+                return (
+                  <motion.div
+                    key={d.name}
+                    className="absolute top-1/2 left-1/2"
+                    style={{ x, y, marginLeft: -size.item / 2, marginTop: -size.item / 2 }}
+                  >
+                    {/* Counter-rotate */}
+                    <motion.div
+                      animate={{ rotate: hovered !== null ? 0 : -360 }}
+                      transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                      onMouseEnter={() => setHovered(i)}
+                      onMouseLeave={() => setHovered(null)}
+                      className="relative cursor-pointer group"
+                      style={{ width: size.item, height: size.item }}
+                    >
+                      <motion.div
+                        animate={{ scale: isHover ? 1.18 : 1 }}
+                        transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                        className={`relative w-full h-full rounded-full overflow-hidden ring-2 transition-all ${isHover ? "ring-accent" : "ring-white/15"}`}
+                        style={{
+                          boxShadow: isHover
+                            ? "0 0 40px hsl(48 100% 50% / 0.6), 0 0 80px hsl(122 60% 40% / 0.4)"
+                            : "0 8px 24px hsl(0 0% 0% / 0.5)",
+                        }}
+                      >
+                        <img
+                          src={d.image}
+                          alt={d.name}
+                          className="w-full h-full object-cover transition-all duration-300"
+                          style={{ filter: isHover ? "brightness(1.15)" : "brightness(0.9)" }}
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                        <div className="absolute bottom-2 left-0 right-0 text-center px-1">
+                          <p className="text-white font-heading font-semibold text-[11px] leading-tight drop-shadow-lg">
+                            {d.name}
+                          </p>
+                        </div>
+                      </motion.div>
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        )}
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default DepartmentsSection;
