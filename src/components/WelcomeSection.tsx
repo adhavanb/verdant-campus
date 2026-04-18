@@ -1,56 +1,138 @@
-import ScrollReveal from "./ScrollReveal";
-import { BookOpen, Users, Award, Leaf } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import hero1 from "@/assets/hero-1.jpg";
+import hero2 from "@/assets/hero-2.jpg";
+import hero3 from "@/assets/hero-3.jpg";
 
-const stats = [
-  { icon: BookOpen, value: "25+", label: "Programs" },
-  { icon: Users, value: "5000+", label: "Students" },
-  { icon: Award, value: "50+", label: "Awards" },
-  { icon: Leaf, value: "100+", label: "Acres Campus" },
-];
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 const WelcomeSection = () => (
-  <section className="py-24 relative overflow-hidden" style={{ background: "var(--gradient-section)" }}>
-    <div className="container mx-auto px-4">
-      <div className="grid lg:grid-cols-2 gap-16 items-center">
-        <ScrollReveal direction="left">
-          <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
+  <section className="relative py-28 overflow-hidden" style={{ background: "var(--gradient-section)" }}>
+    {/* Soft blur shapes */}
+    <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" />
+    <div className="pointer-events-none absolute -bottom-40 -right-20 h-[28rem] w-[28rem] rounded-full bg-accent/15 blur-3xl" />
+
+    <div className="container mx-auto px-4 relative">
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* LEFT — Layered images */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="lg:col-span-6 relative h-[520px] md:h-[580px]"
+        >
+          {/* Main large image */}
+          <motion.div
+            variants={fadeUp}
+            custom={0}
+            whileHover={{ scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 150, damping: 20 }}
+            className="absolute top-0 left-0 w-[78%] h-[78%] rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <img src={hero1} alt="Campus fields" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 via-transparent to-transparent" />
+          </motion.div>
+
+          {/* Floating small image — bottom right */}
+          <motion.div
+            variants={fadeUp}
+            custom={2}
+            whileHover={{ scale: 1.06, rotate: -1 }}
+            transition={{ type: "spring", stiffness: 150, damping: 18 }}
+            className="absolute bottom-0 right-0 w-[55%] h-[48%] rounded-3xl overflow-hidden shadow-2xl border-4 border-background"
+          >
+            <img src={hero2} alt="Research lab" className="w-full h-full object-cover" />
+          </motion.div>
+
+          {/* Floating small image — top right */}
+          <motion.div
+            variants={fadeUp}
+            custom={3}
+            whileHover={{ scale: 1.08, rotate: 2 }}
+            transition={{ type: "spring", stiffness: 150, damping: 18 }}
+            className="absolute top-6 right-2 w-[38%] h-[34%] rounded-2xl overflow-hidden shadow-xl border-4 border-background"
+          >
+            <img src={hero3} alt="Students" className="w-full h-full object-cover" />
+          </motion.div>
+
+          {/* Decorative floating dot */}
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-4 left-8 h-20 w-20 rounded-2xl bg-accent/90 shadow-xl flex items-center justify-center"
+          >
+            <span className="font-heading font-bold text-2xl text-accent-foreground">25+</span>
+          </motion.div>
+        </motion.div>
+
+        {/* RIGHT — Content */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
+          className="lg:col-span-6 lg:pl-6"
+        >
+          <motion.p
+            variants={fadeUp}
+            custom={0}
+            className="text-accent font-heading font-semibold text-sm tracking-[0.25em] uppercase mb-4"
+          >
             Welcome to Our Institution
-          </p>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-foreground mb-6 leading-tight">
+          </motion.p>
+
+          <motion.h2
+            variants={fadeUp}
+            custom={1}
+            className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-foreground mb-8 leading-[1.1] tracking-tight"
+          >
             Nurturing Excellence in{" "}
             <span className="text-gradient-green">Agricultural Sciences</span>
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-            JKKMCAS is a premier institution dedicated to advancing agricultural education and research.
-            Our commitment to academic excellence, innovative research, and holistic development prepares
-            students for leadership roles in agriculture and allied sciences.
-          </p>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            With state-of-the-art facilities, experienced faculty, and strong industry partnerships,
-            we provide an unparalleled learning experience that blends traditional wisdom with modern
-            scientific approaches.
-          </p>
-          <a href="#academics" className="btn-primary-glow inline-block">
-            Learn More
-          </a>
-        </ScrollReveal>
+          </motion.h2>
 
-        <ScrollReveal direction="right">
-          <div className="grid grid-cols-2 gap-5">
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`card-premium p-8 text-center ${i === 1 ? "mt-8" : ""} ${i === 2 ? "-mt-4" : ""}`}
-              >
-                <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-secondary/10 flex items-center justify-center">
-                  <stat.icon className="w-7 h-7 text-secondary" />
-                </div>
-                <div className="font-heading font-bold text-3xl text-foreground mb-1">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </ScrollReveal>
+          <motion.p
+            variants={fadeUp}
+            custom={2}
+            className="text-muted-foreground text-lg leading-relaxed mb-6"
+          >
+            JKKMCAS is a premier institution dedicated to advancing agricultural education
+            and research. Our commitment to excellence, innovation, and holistic development
+            prepares students for leadership roles across the agri-sciences.
+          </motion.p>
+
+          <motion.p
+            variants={fadeUp}
+            custom={3}
+            className="text-muted-foreground leading-relaxed mb-10"
+          >
+            With state-of-the-art facilities, distinguished faculty, and strong industry
+            partnerships, we blend traditional wisdom with modern science to deliver an
+            unparalleled learning experience.
+          </motion.p>
+
+          <motion.div variants={fadeUp} custom={4}>
+            <motion.a
+              href="#academics"
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-full
+                         bg-gradient-to-r from-secondary to-primary text-primary-foreground
+                         font-heading font-semibold shadow-lg
+                         hover:shadow-[0_20px_40px_-10px_hsl(var(--secondary)/0.5)]
+                         transition-shadow"
+            >
+              Learn More
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </motion.a>
+          </motion.div>
+        </motion.div>
       </div>
     </div>
   </section>

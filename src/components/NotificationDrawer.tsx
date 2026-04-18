@@ -1,21 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X } from "lucide-react";
 
 const NOTICE_IMAGE = "/news.jpeg";
-const STORAGE_KEY = "notice-drawer-seen-v1";
+const STORAGE_KEY = "notice-viewer-seen-v2";
 
 const NotificationDrawer = () => {
   const [open, setOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
 
   // Auto-open once
   useEffect(() => {
@@ -23,36 +15,31 @@ const NotificationDrawer = () => {
       const t = setTimeout(() => {
         setOpen(true);
         localStorage.setItem(STORAGE_KEY, "1");
-      }, 1500);
+      }, 1200);
       return () => clearTimeout(t);
     }
   }, []);
 
-  // Lock body scroll when open
+  // Lock body scroll + ESC to close
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const panelMotion = isMobile
-    ? {
-        initial: { y: "100%", opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        exit: { y: "100%", opacity: 0 },
-      }
-    : {
-        initial: { x: "100%", opacity: 0, scale: 0.96 },
-        animate: { x: 0, opacity: 1, scale: 1 },
-        exit: { x: "100%", opacity: 0, scale: 0.96 },
-      };
+  const close = useCallback(() => setOpen(false), []);
 
   return (
     <>
       {/* Floating Bell Button */}
       <motion.button
-        aria-label="Open notifications"
+        aria-label="Open notice"
         onClick={() => setOpen(true)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.92 }}
@@ -69,64 +56,57 @@ const NotificationDrawer = () => {
       {createPortal(
         <AnimatePresence>
           {open && (
-            <>
-              {/* Overlay */}
+            <motion.div
+              key="notice-viewer"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              onClick={close}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
+              style={{ WebkitBackdropFilter: "blur(12px)" }}
+            >
               <motion.div
-                key="overlay"
-                initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-                animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
-                exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-                transition={{ duration: 0.3 }}
-                onClick={() => setOpen(false)}
-                className="fixed inset-0 z-[100] bg-black/60"
-                style={{ WebkitBackdropFilter: "blur(8px)" }}
-              />
-
-              {/* Drawer Panel */}
-              <motion.aside
                 key="panel"
-                {...panelMotion}
+                initial={{ scale: 0.85, opacity: 0, y: 40 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.9, opacity: 0, y: 30 }}
                 transition={{ type: "spring", stiffness: 120, damping: 15 }}
-                className={
-                  isMobile
-                    ? "fixed inset-x-0 bottom-0 z-[101] h-[85vh] rounded-t-3xl bg-neutral-950 shadow-2xl flex flex-col overflow-hidden"
-                    : "fixed top-0 right-0 z-[101] h-screen w-[45vw] max-w-[650px] min-w-[380px] md:w-[45vw] sm:w-[60vw] rounded-l-3xl bg-neutral-950 shadow-2xl flex flex-col overflow-hidden"
-                }
+                onClick={(e) => e.stopPropagation()}
+                className="relative"
               >
-                {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-neutral-950">
-                  <div className="flex items-center gap-2 text-white">
-                    <Bell className="h-4 w-4 text-accent" />
-                    <span className="font-heading font-semibold tracking-wide text-sm uppercase">
-                      Latest Notice
-                    </span>
-                  </div>
+                <motion.div
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative rounded-3xl overflow-hidden
+                             border border-white/20 bg-white/5 backdrop-blur-2xl
+                             shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6),0_0_60px_hsl(var(--accent)/0.25)]"
+                >
+                  {/* Close button */}
                   <motion.button
-                    aria-label="Close notifications"
-                    onClick={() => setOpen(false)}
+                    aria-label="Close notice"
+                    onClick={close}
                     whileHover={{ rotate: 90, scale: 1.05 }}
                     whileTap={{ scale: 0.9 }}
                     transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                    className="h-9 w-9 rounded-full flex items-center justify-center
-                               bg-white/10 hover:bg-white/20 text-white border border-white/15"
+                    className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full flex items-center justify-center
+                               bg-black/50 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md"
                   >
                     <X className="h-4 w-4" />
                   </motion.button>
-                </div>
 
-                {/* Image area */}
-                <div className="flex-1 min-h-0 flex items-center justify-center bg-black p-3">
                   <motion.img
                     src={NOTICE_IMAGE}
                     alt="Latest college notice"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 0.1 }}
-                    className="max-w-full max-h-full object-contain rounded-lg shadow-xl"
+                    transition={{ duration: 0.5, delay: 0.15 }}
+                    className="block object-contain rounded-3xl"
+                    style={{ maxWidth: "90vw", maxHeight: "85vh" }}
                   />
-                </div>
-              </motion.aside>
-            </>
+                </motion.div>
+              </motion.div>
+            </motion.div>
           )}
         </AnimatePresence>,
         document.body
