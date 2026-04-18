@@ -139,10 +139,7 @@ const HeroSection = () => {
                 }}
                 className="flex flex-wrap gap-4"
               >
-                <a href="#academics" className="btn-gold-glow">
-                  Explore Programs
-                </a>
-                <button onClick={() => import("./ApplyModal").then(m => m.openApplyModal())} className="btn-primary-glow">
+                <button onClick={() => import("./ApplyModal").then(m => m.openApplyModal())} className="btn-gold-glow">
                   Apply Now
                 </button>
               </motion.div>

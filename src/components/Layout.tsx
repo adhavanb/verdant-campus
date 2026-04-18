@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import ScrollProgress from "./ScrollProgress";
 import CustomCursor from "./CustomCursor";
 import ApplyModal from "./ApplyModal";
+import NotificationDrawer from "./NotificationDrawer";
 import { useEffect } from "react";
 
 const Layout = () => {
@@ -33,6 +34,7 @@ const Layout = () => {
       </AnimatePresence>
       <Footer />
       <ApplyModal />
+      <NotificationDrawer />
     </div>
   );
 };
