@@ -165,9 +165,8 @@ const DepartmentsSection = () => {
                       <motion.div
                         animate={{ scale: isHover ? 1.18 : 1 }}
                         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                        className="relative w-full h-full rounded-full overflow-hidden ring-2 transition-all"
+                        className={`relative w-full h-full rounded-full overflow-hidden ring-2 transition-all ${isHover ? "ring-accent" : "ring-white/15"}`}
                         style={{
-                          ringColor: isHover ? "hsl(48 100% 50%)" : "hsl(0 0% 100% / 0.15)",
                           boxShadow: isHover
                             ? "0 0 40px hsl(48 100% 50% / 0.6), 0 0 80px hsl(122 60% 40% / 0.4)"
                             : "0 8px 24px hsl(0 0% 0% / 0.5)",
