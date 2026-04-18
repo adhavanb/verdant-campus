@@ -85,10 +85,9 @@ const DepartmentsSection = () => {
               >
                 <div className="relative aspect-square rounded-full overflow-hidden ring-2 ring-white/10 shadow-2xl">
                   <img src={d.image} alt={d.name} className="w-full h-full object-cover" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-3 left-0 right-0 text-center px-2">
-                    <p className="text-white font-heading font-semibold text-sm">{d.name}</p>
-                  </div>
+                </div>
+                <div className="mt-3 mx-auto bg-white rounded-full px-4 py-1.5 shadow-lg w-fit">
+                  <p className="text-[12px] font-heading font-semibold text-foreground whitespace-nowrap">{d.name}</p>
                 </div>
               </motion.div>
             ))}
@@ -163,9 +162,9 @@ const DepartmentsSection = () => {
                       style={{ width: size.item, height: size.item }}
                     >
                       <motion.div
-                        animate={{ scale: isHover ? 1.18 : 1 }}
+                        animate={{ scale: isHover ? 1.1 : 1 }}
                         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                        className={`relative w-full h-full rounded-full overflow-hidden ring-2 transition-all ${isHover ? "ring-accent" : "ring-white/15"}`}
+                        className={`relative w-full h-full rounded-full overflow-hidden ring-2 transition-all ${isHover ? "ring-accent" : "ring-white/20"}`}
                         style={{
                           boxShadow: isHover
                             ? "0 0 40px hsl(48 100% 50% / 0.6), 0 0 80px hsl(122 60% 40% / 0.4)"
@@ -176,15 +175,19 @@ const DepartmentsSection = () => {
                           src={d.image}
                           alt={d.name}
                           className="w-full h-full object-cover transition-all duration-300"
-                          style={{ filter: isHover ? "brightness(1.15)" : "brightness(0.9)" }}
+                          style={{ filter: isHover ? "brightness(1.15)" : "brightness(0.95)" }}
                           loading="lazy"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <div className="absolute bottom-2 left-0 right-0 text-center px-1">
-                          <p className="text-white font-heading font-semibold text-[11px] leading-tight drop-shadow-lg">
-                            {d.name}
-                          </p>
-                        </div>
+                      </motion.div>
+                      {/* Static label pill below image */}
+                      <motion.div
+                        animate={{ y: [0, -4, 0] }}
+                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                        className={`absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-full px-3 py-1 shadow-lg whitespace-nowrap transition-all ${isHover ? "shadow-[0_0_20px_hsl(48_100%_50%/0.5)]" : ""}`}
+                      >
+                        <p className="text-[11px] font-heading font-semibold text-foreground">
+                          {d.name}
+                        </p>
                       </motion.div>
                     </motion.div>
                   </motion.div>
