@@ -34,9 +34,6 @@ type FormState = z.infer<typeof schema>;
 const COURSES = [
   "B.Sc. (Hons.) Agriculture",
   "B.Sc. (Hons.) Horticulture",
-  "M.Sc. Agronomy",
-  "M.Sc. Plant Pathology",
-  "M.Sc. Horticulture",
 ];
 const COMMUNITIES = ["OC", "BC", "MBC", "SC", "ST", "Others"];
 

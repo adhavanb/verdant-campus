@@ -224,24 +224,16 @@ const Navbar = () => {
           style={{ willChange: "transform" }}
         >
           <Link to="/" className="flex items-center gap-3 flex-shrink-0 group">
-            <div
-  className={`relative flex-shrink-0 overflow-hidden rounded-full ring-2 transition-all duration-500 ${
-    scrolled ? "w-10 h-10 ring-emerald-200 shadow-md" : "w-12 h-12 ring-white/30 shadow-lg"
-  } bg-white`}
->
-  <img
-    src="/AgriLogo.png"
-    alt="logo"
-    className="w-full h-full object-contain p-1"
-  />
-</div>
+            <img
+              src="/AgriLogo.png"
+              alt="logo"
+              className="w-16 h-16 object-contain"
+            />
             <div className="hidden sm:block leading-tight">
-              <h1 className={`font-black tracking-tight transition-all duration-500 ${scrolled ? "text-base text-agri-deep" : "text-lg text-white drop-shadow-sm"}`} style={{ fontFamily: "'Georgia', serif" }}>
-                JKKMCAS
-              </h1>
-              <p className={`text-[11px] font-medium tracking-wide transition-all duration-500 ${scrolled ? "text-agri-primary/80" : "text-white/70"}`}>
+              <h1 className={`font-bold tracking-tight transition-all duration-500 ${scrolled ? "text-base text-agri-deep" : "text-lg text-white drop-shadow-sm"}`}>
+                JKKM College Of <br />
                 Agricultural Science
-              </p>
+              </h1>
             </div>
           </Link>
 
