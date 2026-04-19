@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useInView, useTransform } from "framer-motion";
 import heroImg from "@/assets/hero-1.jpg";
 import heroImg2 from "@/assets/hero-2.jpg";
@@ -114,7 +115,7 @@ const FounderSection = ({ content }: FounderSectionProps) => {
             <span className="text-emerald-700 font-medium text-sm tracking-wide">Founder & Trustee</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-4xl lg:text-6xl text-slate-900 leading-[1.1]">
+          <h2 className="font-heading font-bold text-2xl lg:text-xl text-slate-900 leading-[1.1]">
             {content.name}
           </h2>
 
@@ -123,6 +124,28 @@ const FounderSection = ({ content }: FounderSectionProps) => {
           <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full" />
 
           <p className="text-slate-600 text-lg leading-relaxed max-w-xl">{content.message}</p>
+
+          <motion.div
+            className="pt-4"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <Link
+              to="/founder-story"
+              className="inline-flex items-center gap-2 text-emerald-600 font-medium hover:text-emerald-700 transition-colors group"
+            >
+              Learn More
+              <svg
+                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </motion.div>
 
           <div className="pt-4">
             <motion.div
@@ -190,7 +213,7 @@ const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
             <span className="text-amber-700 font-medium text-sm tracking-wide">Chairperson Message</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-4xl lg:text-6xl text-slate-900 leading-[1.1]">
+          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-slate-900 leading-[1.1]">
             {content.name}
           </h2>
 
@@ -211,6 +234,28 @@ const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
               </motion.p>
             ))}
           </div>
+
+          <motion.div
+            className="pt-4"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <Link
+              to="/chairperson-message"
+              className="inline-flex items-center gap-2 text-amber-600 font-medium hover:text-amber-700 transition-colors group"
+            >
+              Learn More
+              <svg
+                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </motion.div>
         </motion.div>
 
         <motion.div
@@ -318,7 +363,7 @@ const SecretarySection = ({ content }: SecretarySectionProps) => {
           </div>
 
           <div>
-            <h2 className="font-heading font-bold text-4xl lg:text-5xl text-slate-900">
+            <h2 className="font-heading font-bold text-2xl lg:text-3xl text-slate-900">
               {content.name}
             </h2>
             <p className="text-blue-600 font-medium text-lg mt-2">{content.role}</p>
@@ -327,6 +372,28 @@ const SecretarySection = ({ content }: SecretarySectionProps) => {
           <div className="w-24 h-1 mx-auto bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full" />
 
           <p className="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto">{content.message}</p>
+
+          <motion.div
+            className="pt-4"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <Link
+              to="/secretary-message"
+              className="inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors group"
+            >
+              Learn More
+              <svg
+                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </motion.div>
 
           <div className="flex items-center justify-center gap-6 pt-4">
             <motion.div
@@ -413,7 +480,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             <span className="text-emerald-300 font-medium text-sm tracking-wide">Principal Message</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-4xl lg:text-6xl text-white mt-6 leading-[1.1]">
+          <h2 className="font-heading font-bold text-1xl lg:text-2xl text-white mt-6 leading-[1.1]">
             {content.name}
           </h2>
 
@@ -422,6 +489,28 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
           <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-green-400 rounded-full mt-6" />
 
           <p className="text-slate-300 text-lg leading-relaxed mt-6 max-w-xl">{content.message}</p>
+
+          <motion.div
+            className="pt-4"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <Link
+              to="/principal-message"
+              className="inline-flex items-center gap-2 text-emerald-400 font-medium hover:text-emerald-300 transition-colors group"
+            >
+              Learn More
+              <svg
+                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </motion.div>
 
           <motion.div
             className="flex flex-wrap gap-4 mt-8"
@@ -434,7 +523,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
                 <span className="text-emerald-400 font-heading font-bold text-lg">A+</span>
               </div>
               <div>
-                <p className="text-white font-medium text-sm">NAAC Grade</p>
+                <p className="text-white font-medium text-sm">ICAR Grade</p>
                 <p className="text-slate-400 text-xs">Accredited</p>
               </div>
             </div>
@@ -443,8 +532,8 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
                 <span className="text-blue-400 font-heading font-bold text-lg">ICAR</span>
               </div>
               <div>
-                <p className="text-white font-medium text-sm">Recognition</p>
-                <p className="text-slate-400 text-xs">Approved</p>
+                <p className="text-white font-medium text-sm">TNAU</p>
+                <p className="text-slate-400 text-xs">Affiliated</p>
               </div>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">

@@ -3,31 +3,31 @@ import ExperienceSectionContainer from "@/components/ExperienceSection";
 import heroImg from "@/assets/page-about.jpg";
 
 const founderContent = {
-  name: "Dr. J. K. K. Muthuramu",
+  name: "Shri J.K.K.Munirajah",
   role: "Founder & Trustee",
   message:
-    "Since 2013, our mission has been to nurture future agricultural scientists and leaders. We believe that agricultural education is not just about cultivation—it's about cultivating minds that will transform rural India and ensure food security for generations to come.",
+    "Annai J.K.K. Sampoorani Ammal Charitable Trust, founded in 1971 by Shri J.K.K. Munirajah, stands as a symbol of service in education, healthcare, and social welfare. With over four decades of industrial and administrative experience, he established institutions ranging from hospitals and paramedical colleges to polytechnic and ITI campuses across Tamil Nadu. The Trust is also widely recognized for its humanitarian initiatives, including free education and care for differently-abled individuals, health camps, and rehabilitation programs.",
 };
 
 const chairpersonContent = {
-  name: "Dr. S. Kavitha",
+  name: "Mrs.M.Vasanthakumari Munirajah",
   role: "Chairperson",
   message:
-    "Education is the most powerful weapon which we can use to change the world. Our institution stands as a beacon of agricultural excellence, combining traditional wisdom with modern scientific approaches to create holistic development for our students.",
+    "With over 45 years of educational excellence, the JKKM Group of Institutions continues its commitment to quality education.Recognizing the growing importance of agriculture, J.K.K.Munirajah College of Agricultural Science was established in 2014 to develop skilled professionals and support farming communities through scientific knowledge and innovation.Set within a serene 250-acre green campus, the college provides an ideal environment for learning and research.With continuous improvements in infrastructure, curriculum, and industry exposure, we strive to shape the future careers of our students. “You don't have to be great to start, but you have to start to be great.”",
 };
 
 const secretaryContent = {
-  name: "Thiru R. G.opalakrishnan",
+  name: "Mrs.M.Kasthuri Priya Krupakar Murali MBA.,",
   role: "Secretary",
   message:
-    "We take pride in our state-of-the-art infrastructure and experienced faculty who are committed to academic excellence. Our NAAC accreditation and ICAR recognition reflect our unwavering commitment to quality agricultural education that prepares students for real-world challenges.",
+    "In a rapidly changing world, education must nurture growth in every dimension. JKKM Group of Institutions stands as a center of learning that promotes self-discipline, self-learning, and confidence in every student. We believe true education goes beyond academics—it is a collective effort of students, faculty, and management working together towards empowering a stronger India. We warmly welcome students to be part of our growing family and build a successful future through knowledge, values, and opportunity.",
 };
 
 const principalContent = {
-  name: "Dr. M. Prem Kumar",
-  role: "Principal i/c",
+  name: "Dr.M.Kalyanasundaram, Ph.D.,",
+  role: "Principal",
   message:
-    "As custodians of agricultural education, we emphasize practical learning, research innovation, and sustainable practices. Our students graduate not just with degrees, but with the knowledge and skills to lead agricultural transformation across Tamil Nadu and beyond.",
+    "The agricultural sector today faces a critical need for skilled and quality human resources to address growing global challenges. With increasing food demand, limited natural resources, and climate uncertainties, the role of education in agriculture has become more important than ever. At JKKMCAS, the B.Sc. (Hons.) Agriculture programme is designed to equip students with scientific knowledge, practical skills, and innovative thinking. Our goal is to nurture future professionals who can drive sustainable agricultural growth and emerge as job creators rather than job seekers.",
 };
 
 const About = () => {
