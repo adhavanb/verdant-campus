@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
-import heroImg from "@/assets/page-approval.jpg";
 
 interface OrderDoc {
   title: string;
@@ -41,13 +40,6 @@ const orders: OrderDoc[] = [
 const ApprovalOrders = () => {
   return (
     <>
-      <PageHero
-        eyebrow="Compliance & Recognition"
-        title="Approval Orders"
-        subtitle="Authentic, verifiable documentation of every regulatory approval that powers our agricultural college."
-        image={heroImg}
-        quickLinks={orders.map((o) => ({ label: o.title, href: `#${o.tag.toLowerCase().replace(/\W/g, "-")}` }))}
-      />
 
       <section className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-b from-background via-agri-soft/30 to-background">
         {/* Soft floating shapes */}

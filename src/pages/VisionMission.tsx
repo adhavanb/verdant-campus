@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Eye, Target, Trophy } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import heroImg from "@/assets/page-vision.jpg";
+
 import vm1 from "@/assets/vm-1.jpg";
 import vm2 from "@/assets/vm-2.jpg";
 import vm3 from "@/assets/vm-3.jpg";
@@ -27,12 +27,7 @@ const pillars = [
 const VisionMission = () => {
   return (
     <>
-      <PageHero
-        eyebrow="Purpose & Direction"
-        title="Vision & Mission"
-        subtitle="The principles that shape every classroom, laboratory and field at JKKMCAS."
-        image={heroImg}
-      />
+
 
       <section className="relative py-24 lg:py-32 overflow-hidden">
         {/* Background depth */}
