@@ -8,6 +8,9 @@ import Preloader from "./components/Preloader";
 import Layout from "./components/Layout";
 import Index from "./pages/Index";
 import About from "./pages/About";
+import ApprovalOrders from "./pages/ApprovalOrders";
+import VisionMission from "./pages/VisionMission";
+import Governance from "./pages/Governance";
 import Academics from "./pages/Academics";
 import Faculty from "./pages/Faculty";
 import Students from "./pages/Students";
@@ -35,6 +38,9 @@ const App = () => {
                 <Route element={<Layout />}>
                   <Route path="/" element={<Index />} />
                   <Route path="/about" element={<About />} />
+                  <Route path="/approval-orders" element={<ApprovalOrders />} />
+                  <Route path="/vision-mission" element={<VisionMission />} />
+                  <Route path="/governance" element={<Governance />} />
                   <Route path="/academics" element={<Academics />} />
                   <Route path="/faculty" element={<Faculty />} />
                   <Route path="/students" element={<Students />} />
