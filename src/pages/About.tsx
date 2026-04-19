@@ -40,9 +40,12 @@ const About = () => {
         image={heroImg}
         quickLinks={[
           { label: "Founder & Trustee", href: "#founder-trustee" },
+          {label: "Vision & Mission", href: "#vision-mission"},
+          {label: "Approval Orders", href: "#approval-orders"},
           { label: "Chairperson Message", href: "#chairperson-message" },
           { label: "Secretary Message", href: "#secretary-message" },
           { label: "Principal Message", href: "#principal-message" },
+          { label: "Governance", href: "#governance" }
         ]}
       />
 
