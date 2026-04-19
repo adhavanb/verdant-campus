@@ -8,12 +8,12 @@ import deptSocial from "@/assets/dept-social.jpg";
 import deptBreeding from "@/assets/dept-breeding.jpg";
 
 const departments = [
-  { name: "Crop Management", image: deptCrop },
-  { name: "Crop Improvement", image: deptBreeding },
-  { name: "Crop Protection", image: deptPest },
-  { name: "Horticulture", image: deptHorti },
-  { name: "Social Science", image: deptSocial },
-  { name: "Research Lab", image: deptLab },
+  { name: "Crop Management", image: "/management.png" },
+  { name: "Crop Improvement", image: "/improvement.png" },
+  { name: "Crop Protection", image: "/protection.png" },
+  { name: "Horticulture", image: "/horticulture.png" },
+  { name: "Social Science", image: "/social.png" },
+  { name: "Research Lab", image: "/lab.png" },
 ];
 
 const DepartmentsSection = () => {

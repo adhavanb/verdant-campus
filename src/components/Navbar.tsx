@@ -17,10 +17,13 @@ const navItems: NavItem[] = [
     label: "About Us",
     to: "/about",
     children: [
-      { label: "Overview", to: "/about" },
+      { label: "Founder & Trustee", to: "/about" },
       { label: "Vision & Mission", to: "/about" },
+      { label: "Approval Orders", to: "/about" },
+      { label: "Chairperson Message", to: "/about" },
+      { label: "Secretary Message", to: "/about" },
+      { label: "Principal Message", to: "/about" },
       { label: "Governance", to: "/about" },
-      { label: "Administration", to: "/about" },
     ],
   },
   {
@@ -59,6 +62,7 @@ const navItems: NavItem[] = [
       { label: "Facilities", to: "/campus" },
       { label: "Activities", to: "/campus" },
       { label: "Media", to: "/campus" },
+      { label: "Videos", to: "/campus" },
     ],
   },
   { label: "Tender", to: "/tender" },

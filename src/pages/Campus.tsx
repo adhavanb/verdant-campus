@@ -2,7 +2,16 @@ import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-campus.jpg";
 
-const facilities = ["Farm", "Lab Facility", "Hostel", "Library", "Exam Cell", "Internet Facility", "Play Ground", "Transport"];
+const facilities = [
+  "Farm",
+  "Lab Facility",
+  "Hostel",
+  "Library",
+  "Exam Cell",
+  "Internet Facility",
+  "Play Ground",
+  "Transport",
+];
 
 const Campus = () => (
   <>
@@ -14,24 +23,85 @@ const Campus = () => (
       quickLinks={[
         { label: "Facilities", href: "#facilities" },
         { label: "Activities", href: "#activities" },
-        { label: "JKKMCAS in Media", href: "#media" },
+        { label: "Media", href: "#media" },
         { label: "Videos", href: "#videos" },
       ]}
     />
 
-    <section className="container mx-auto px-6 lg:px-10 py-24">
+    {/* ================= FACILITIES ================= */}
+    <section
+      id="facilities"
+      className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28"
+    >
       <SectionReveal>
-        <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-10">Facilities</h2>
+        <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-12">
+          Facilities
+        </h2>
       </SectionReveal>
-      <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+      <SectionReveal
+        stagger
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6"
+      >
         {facilities.map((f) => (
           <div
             key={f}
-            className="aspect-square rounded-3xl bg-gradient-to-br from-agri-soft to-card border border-border flex items-center justify-center text-center p-4 hover:border-agri-leaf hover:shadow-[0_12px_40px_hsl(var(--agri-leaf)/0.25)] transition-all duration-500"
+            className="group aspect-square rounded-3xl bg-gradient-to-br from-agri-soft to-card border border-border flex items-center justify-center text-center p-5 transition-all duration-500 hover:-translate-y-2 hover:border-agri-leaf hover:shadow-[0_20px_60px_hsl(var(--agri-leaf)/0.25)]"
           >
-            <span className="font-heading font-bold text-lg text-agri-deep">{f}</span>
+            <span className="font-heading font-bold text-lg text-agri-deep group-hover:text-agri-primary transition-colors">
+              {f}
+            </span>
           </div>
         ))}
+      </SectionReveal>
+    </section>
+
+    {/* ================= ACTIVITIES ================= */}
+    <section
+      id="activities"
+      className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28"
+    >
+      <SectionReveal>
+        <h2 className="font-heading text-4xl font-bold text-agri-deep mb-6">
+          Activities
+        </h2>
+        <p className="text-muted-foreground max-w-2xl">
+          Students actively participate in workshops, field visits, cultural
+          events, and agricultural innovation programs that enrich both academic
+          and personal growth.
+        </p>
+      </SectionReveal>
+    </section>
+
+    {/* ================= MEDIA ================= */}
+    <section
+      id="media"
+      className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28"
+    >
+      <SectionReveal>
+        <h2 className="font-heading text-4xl font-bold text-agri-deep mb-6">
+          JKKMCAS in Media
+        </h2>
+        <p className="text-muted-foreground max-w-2xl">
+          Explore how our institution is featured across media platforms for
+          achievements, research contributions, and student success stories.
+        </p>
+      </SectionReveal>
+    </section>
+
+    {/* ================= VIDEOS ================= */}
+    <section
+      id="videos"
+      className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28"
+    >
+      <SectionReveal>
+        <h2 className="font-heading text-4xl font-bold text-agri-deep mb-6">
+          Videos
+        </h2>
+        <p className="text-muted-foreground max-w-2xl">
+          Watch campus life, academic activities, and success journeys through
+          our curated video gallery.
+        </p>
       </SectionReveal>
     </section>
   </>

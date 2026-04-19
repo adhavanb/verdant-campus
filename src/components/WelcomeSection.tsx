@@ -90,10 +90,10 @@ const WelcomeSection = () => (
           <motion.h2
             variants={fadeUp}
             custom={1}
-            className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-foreground mb-8 leading-[1.1] tracking-tight"
+            className="font-heading font-bold text-0xl md:text-5xl lg:text-0xl text-foreground mb-8 leading-[1.1] tracking-tight"
           >
-            Nurturing Excellence in{" "}
-            <span className="text-gradient-green">Agricultural Sciences</span>
+            J.K.K. Munirajah College of{" "}
+            <span className="text-gradient-green"> Agricultural Science</span>
           </motion.h2>
 
           <motion.p
@@ -101,9 +101,7 @@ const WelcomeSection = () => (
             custom={2}
             className="text-muted-foreground text-lg leading-relaxed mb-6"
           >
-            JKKMCAS is a premier institution dedicated to advancing agricultural education
-            and research. Our commitment to excellence, innovation, and holistic development
-            prepares students for leadership roles across the agri-sciences.
+            J.K.K. Munirajah College of Agricultural Science (JKKMCAS), a part of the esteemed J.K.K.M Educational Institutions, was established in the academic year 2014–2015. The college offers a well-structured four-year B.Sc. (Agriculture) programme that integrates strong theoretical knowledge with practical learning. It is accredited by the Indian Council of Agricultural Research (ICAR), New Delhi, and affiliated to Tamil Nadu Agricultural University, Coimbatore. The institution is located at T.N. Palayam – 638 506, Gobi (Taluk), Erode (District), along the Sathyamangalam–Bhavani main road, just 13 km from Gobichettipalayam, a region known for its rich agricultural production. The campus spans 46.08 hectares (113.87 acres), providing a spacious and resourceful environment for academic excellence and research.
           </motion.p>
 
           <motion.p
@@ -111,9 +109,7 @@ const WelcomeSection = () => (
             custom={3}
             className="text-muted-foreground leading-relaxed mb-10"
           >
-            With state-of-the-art facilities, distinguished faculty, and strong industry
-            partnerships, we blend traditional wisdom with modern science to deliver an
-            unparalleled learning experience.
+            JKKMCAS focuses on nurturing a diverse community of students, faculty, and staff committed to excellence. The institution promotes holistic development, encouraging innovation, leadership, and responsibility among learners. It aims to equip students with the skills required to meet modern agricultural challenges. With a strong emphasis on sustainability and real-world applications, the college ensures industry-relevant education. JKKMCAS continues to strive towards shaping future professionals who contribute meaningfully to society and the agricultural sector.
           </motion.p>
 
           <motion.div variants={fadeUp} custom={4}>
