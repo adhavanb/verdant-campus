@@ -115,7 +115,7 @@ const FounderSection = ({ content }: FounderSectionProps) => {
             <span className="text-emerald-700 font-medium text-sm tracking-wide">Founder & Trustee</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-2xl lg:text-xl text-slate-900 leading-[1.1]">
+          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-slate-900 leading-[1.1]">
             {content.name}
           </h2>
 
