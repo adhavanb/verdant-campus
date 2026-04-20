@@ -207,16 +207,36 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
                 className="overflow-hidden"
               >
                 <div className="pl-4 pb-3 space-y-1">
-                  {item.children.map((c) => (
-                    <Link
-                      key={c.label}
-                      to={c.to}
-                      onClick={onClose}
-                      className="block py-2 px-3 text-sm text-white/70 hover:text-agri-yellow hover:bg-white/5 rounded-lg transition-colors"
-                    >
-                      {c.label}
-                    </Link>
-                  ))}
+                  {item.children.map((c) =>
+                    c.children?.length ? (
+                      <div key={c.label} className="py-1">
+                        <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-agri-yellow/80">
+                          {c.label}
+                        </p>
+                        <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                          {c.children.map((sub) => (
+                            <Link
+                              key={sub.label}
+                              to={sub.to ?? "#"}
+                              onClick={onClose}
+                              className="block py-2 px-3 text-sm text-white/70 hover:text-agri-yellow hover:bg-white/5 rounded-lg transition-colors"
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <Link
+                        key={c.label}
+                        to={c.to ?? "#"}
+                        onClick={onClose}
+                        className="block py-2 px-3 text-sm text-white/70 hover:text-agri-yellow hover:bg-white/5 rounded-lg transition-colors"
+                      >
+                        {c.label}
+                      </Link>
+                    )
+                  )}
                 </div>
               </motion.div>
             )}
