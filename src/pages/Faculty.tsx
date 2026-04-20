@@ -24,7 +24,8 @@ const Faculty = () => (
       ]}
     />
 
-    <section className="container mx-auto px-6 lg:px-10 py-24">
+    <section id="profiles" className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28">
+      <h2 className="font-heading text-4xl font-bold text-agri-deep mb-10">Profiles</h2>
       <SectionReveal stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {faculty.map((f) => (
           <div
@@ -41,6 +42,15 @@ const Faculty = () => (
             </div>
           </div>
         ))}
+      </SectionReveal>
+    </section>
+
+    <section id="publications" className="container mx-auto px-6 lg:px-10 pb-24 scroll-mt-28">
+      <SectionReveal>
+        <h2 className="font-heading text-4xl font-bold text-agri-deep mb-6">Publications</h2>
+        <p className="text-muted-foreground max-w-2xl">
+          Research papers, journal articles and conference proceedings authored by our faculty across crop science, horticulture and agricultural sustainability.
+        </p>
       </SectionReveal>
     </section>
   </>
