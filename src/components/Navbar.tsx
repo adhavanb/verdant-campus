@@ -32,6 +32,7 @@ const navItems: NavItem[] = [
     children: [
       {
         label: "Department",
+        to: "/academics",
         children: [
           { label: "Crop Management", to: "/academics/departments/crop-management" },
           { label: "Crop Improvement", to: "/academics/departments/crop-improvement" },
@@ -110,10 +111,13 @@ const DropdownEntry = ({ child, index }: { child: NavChild; index: number }) => 
       onMouseLeave={() => setOpen(false)}
     >
       {hasChildren ? (
-        <div className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-agri-primary hover:bg-agri-soft/70 cursor-default transition-colors duration-150">
+        <Link
+          to={child.to ?? "#"}
+          className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-agri-primary hover:bg-agri-soft/70 cursor-pointer transition-colors duration-150"
+        >
           <span>{child.label}</span>
           <ChevronRight className="w-3.5 h-3.5" />
-        </div>
+        </Link>
       ) : (
         <Link
           to={child.to ?? "#"}

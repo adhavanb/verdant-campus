@@ -1,33 +1,33 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import deptCrop from "@/assets/dept-crop.jpg";
-import deptLab from "@/assets/dept-lab.jpg";
-import deptPest from "@/assets/dept-pest.jpg";
-import deptHorti from "@/assets/dept-horti.jpg";
-import deptSocial from "@/assets/dept-social.jpg";
-import deptBreeding from "@/assets/dept-breeding.jpg";
+import deptCrop from "@/assets/management.png";
+import deptLab from "@/assets/lab.jpg";
+import deptPest from "@/assets/prot23.png";
+import deptHorti from "@/assets/Horiculture.png";
+import deptSocial from "@/assets/soci.png";
+import deptBreeding from "@/assets/improve.png";
 
 const departments = [
-  { name: "Crop Management", image: "/management.png" },
-  { name: "Crop Improvement", image: "/improve.png" },
-  { name: "Crop Protection", image: "/prot23.png" },
-  { name: "Horticulture", image: "/Horiculture.png" },
-  { name: "Social Science", image: "/soci.png" },
-  { name: "Research Lab", image: "/lab.jpg" },
+  { name: "Crop Management", image: deptCrop },
+  { name: "Crop Improvement", image: deptBreeding },
+  { name: "Crop Protection", image: deptPest },
+  { name: "Horticulture", image: deptHorti },
+  { name: "Social Science", image: deptSocial },
+  { name: "Research Lab", image: deptLab },
 ];
 
 const DepartmentsSection = () => {
   const [hovered, setHovered] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [size, setSize] = useState({ orbit: 280, item: 110 });
+  const [size, setSize] = useState({ orbit: 380, item: 160 });
 
   useEffect(() => {
     const update = () => {
       const w = window.innerWidth;
       setIsMobile(w < 768);
-      if (w < 1024) setSize({ orbit: 220, item: 90 });
-      else if (w < 1280) setSize({ orbit: 270, item: 105 });
-      else setSize({ orbit: 320, item: 120 });
+      if (w < 1024) setSize({ orbit: 300, item: 140 });
+      else if (w < 1280) setSize({ orbit: 350, item: 150 });
+      else setSize({ orbit: 300, item: 200 });
     };
     update();
     window.addEventListener("resize", update);
@@ -40,7 +40,7 @@ const DepartmentsSection = () => {
       className="relative py-24 overflow-hidden"
       style={{
         background:
-          "radial-gradient(ellipse at center, hsl(122 45% 12%) 0%, hsl(140 50% 6%) 60%, hsl(0 0% 3%) 100%)",
+          "radial-gradient(ellipse at center, hsl(122 45% 12%) 0%, hsl(153, 82%, 22%) 60%, hsl(0 0% 3%) 100%)",
       }}
     >
       {/* Floating blur shapes */}
@@ -106,8 +106,8 @@ const DepartmentsSection = () => {
             {/* Center radial glow */}
             <div className="absolute rounded-full blur-2xl"
               style={{
-                width: size.orbit * 1.2,
-                height: size.orbit * 1.2,
+                width: size.orbit * 1,
+                height: size.orbit * 1,
                 background: "radial-gradient(circle, hsl(122 60% 40% / 0.4) 0%, transparent 70%)",
               }}
             />
@@ -120,8 +120,8 @@ const DepartmentsSection = () => {
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               className="absolute z-20 rounded-full glass-dark flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 1.6,
-                height: size.item * 1.6,
+                width: size.item * 1,
+                height: size.item * 1,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
