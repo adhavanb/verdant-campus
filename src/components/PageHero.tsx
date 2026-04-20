@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -154,13 +155,23 @@ const PageHero = ({ title, subtitle, image, eyebrow, quickLinks = [] }: PageHero
             <ul data-hero-item className="space-y-2 border-l border-white/20 pl-5">
               {quickLinks.map((q) => (
                 <li key={q.label}>
-                  <a
-                    href={q.href}
-                    className="group inline-flex items-center gap-2 text-base text-white/80 hover:text-agri-yellow transition-colors duration-300"
-                  >
-                    <span className="underline-hover">{q.label}</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  {q.href.startsWith("/") || q.href.startsWith("http") ? (
+                    <Link
+                      to={q.href}
+                      className="group inline-flex items-center gap-2 text-base text-white/80 hover:text-agri-yellow transition-colors duration-300"
+                    >
+                      <span className="underline-hover">{q.label}</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={q.href}
+                      className="group inline-flex items-center gap-2 text-base text-white/80 hover:text-agri-yellow transition-colors duration-300"
+                    >
+                      <span className="underline-hover">{q.label}</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

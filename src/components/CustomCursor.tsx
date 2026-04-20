@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
-const RING_SIZE = 24;
-const DOT_SIZE = 6;
+const RING_SIZE = 28;
+const DOT_SIZE = 8;
 const HOVER_COLOR = '#ffcc00';
-const RING_LERP = 0.15;
+const RING_LERP = 0.12;
 
 interface Vec2 {
   x: number;
@@ -36,6 +36,18 @@ export default function CustomCursor() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
+  const handlePointer = useCallback((x: number, y: number) => {
+    mouse.current = { x, y };
+    if (!visible) setVisible(true);
+  }, [visible]);
+
+  const checkHover = useCallback((target: EventTarget) => {
+    const el = (target as HTMLElement).closest<HTMLElement>(
+      'a, button, [role="button"], input, textarea, select, label, [data-magnetic], .cursor-pointer'
+    );
+    setHovering(!!el);
+  }, []);
+
   const tick = useCallback(() => {
     ringPos.current.x = lerp(ringPos.current.x, mouse.current.x, RING_LERP);
     ringPos.current.y = lerp(ringPos.current.y, mouse.current.y, RING_LERP);
@@ -54,13 +66,8 @@ export default function CustomCursor() {
     if (mobile) return;
 
     const onMove = (e: MouseEvent) => {
-      mouse.current = { x: e.clientX, y: e.clientY };
-      if (!visible) setVisible(true);
-
-      const el = (e.target as HTMLElement).closest<HTMLElement>(
-        'a, button, [role="button"], input, textarea, select, label, [data-magnetic], .cursor-pointer'
-      );
-      setHovering(!!el);
+      handlePointer(e.clientX, e.clientY);
+      checkHover(e.target);
     };
 
     const onLeave = () => setVisible(false);
@@ -78,7 +85,7 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener('mouseenter', onEnter);
       cancelAnimationFrame(rafId.current);
     };
-  }, [mobile, visible, tick]);
+  }, [mobile, visible, tick, handlePointer, checkHover]);
 
   if (mobile) return null;
 

@@ -9,11 +9,11 @@ import deptBreeding from "@/assets/dept-breeding.jpg";
 
 const departments = [
   { name: "Crop Management", image: "/management.png" },
-  { name: "Crop Improvement", image: "/improvement.png" },
-  { name: "Crop Protection", image: "/protection.png" },
-  { name: "Horticulture", image: "/horticulture.png" },
-  { name: "Social Science", image: "/social.png" },
-  { name: "Research Lab", image: "/lab.png" },
+  { name: "Crop Improvement", image: "/improve.png" },
+  { name: "Crop Protection", image: "/prot23.png" },
+  { name: "Horticulture", image: "/Horiculture.png" },
+  { name: "Social Science", image: "/soci.png" },
+  { name: "Research Lab", image: "/lab.jpg" },
 ];
 
 const DepartmentsSection = () => {

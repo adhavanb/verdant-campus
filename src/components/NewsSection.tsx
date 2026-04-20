@@ -77,7 +77,7 @@ const NewsSection = () => {
   return (
     <motion.section
       ref={sectionRef}
-      id="news"
+      id="news-events"
       className="relative py-24 overflow-hidden"
       style={{ background: bgGradient }}
     >

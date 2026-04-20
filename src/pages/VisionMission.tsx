@@ -10,17 +10,17 @@ const pillars = [
   {
     icon: Eye,
     title: "Vision",
-    text: "To emerge as a globally recognised centre of excellence in agricultural education, research, and rural transformation — empowering the next generation of agri-leaders.",
+    text: "JKKMCAS is committed to fostering lifelong learning by promoting intellectual growth, aesthetic appreciation, and strong character development among students. The institution adopts a comprehensive approach, integrating theoretical knowledge with practical field experience across all disciplines of agricultural sciences. It aims to provide quality education that equips students to address economic, social, and environmental challenges, and to contribute effectively to the advancement of the farming community.",
   },
   {
     icon: Target,
     title: "Mission",
-    text: "Deliver world-class, sustainable agricultural education through industry-aligned curriculum, modern laboratories, and immersive field experience that bridges science and farming communities.",
+    text: "JKKMCAS aims at fostering intellect, attitude, creativity and skill based agricultural professionals to be capable of undertaking agricultural and rural development, academic and research career to serve the farming community.",
   },
   {
     icon: Trophy,
     title: "Goals",
-    text: "Cultivate skilled, innovation-driven graduates; advance crop research that strengthens food security; and build lasting partnerships with farmers, industry, and research institutions across India.",
+    text: "To strengthen human resource development in agriculture in the country. To empower the youth and attract youth towards agriculture for sustainable agriculture growth rate in the nation. To churn out competitive agricultural graduates to suit demands from various National, International, Government and Private Sectors in Agriculture. To ensure quality agricultural education on par with top ranking agricultural institutions with an aim of Enter to Learn, drink the nectar of knowledge and fly out to service.",
   },
 ];
 
