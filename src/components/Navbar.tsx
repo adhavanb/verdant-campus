@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // ─── Nav data: route-based ────────────────────────────────────────────────────
-type NavChild = { label: string; to: string };
+type NavChild = { label: string; to?: string; children?: NavChild[] };
 type NavItem = { label: string; to?: string; children?: NavChild[] };
 
 const navItems: NavItem[] = [
@@ -30,11 +30,19 @@ const navItems: NavItem[] = [
     label: "Academics",
     to: "/academics",
     children: [
-      { label: "Crop Management", to: "/academics/departments/crop-management" },
-      { label: "Crop Improvement", to: "/academics/departments/crop-improvement" },
-      { label: "Crop Protection", to: "/academics/departments/crop-protection" },
-      { label: "Horticulture", to: "/academics/departments/horticulture" },
-      { label: "Social Science", to: "/academics/departments/social-science" },
+      {
+        label: "Department",
+        children: [
+          { label: "Crop Management", to: "/academics/departments/crop-management" },
+          { label: "Crop Improvement", to: "/academics/departments/crop-improvement" },
+          { label: "Crop Protection", to: "/academics/departments/crop-protection" },
+          { label: "Horticulture", to: "/academics/departments/horticulture" },
+          { label: "Social Science", to: "/academics/departments/social-science" },
+        ],
+      },
+      { label: "Admission", to: "/academics#admission" },
+      { label: "Syllabus", to: "/academics#syllabus" },
+      { label: "Exam Cell", to: "/academics#exam" },
       { label: "Co-curricular", to: "/academics/co-curricular" },
     ],
   },
@@ -83,22 +91,61 @@ const Dropdown = ({ children }: { children: NavChild[] }) => (
     className="absolute z-50 top-full left-0 mt-2 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] overflow-hidden py-2"
   >
     {children.map((child, i) => (
-      <motion.div
-        key={child.label}
-        initial={{ opacity: 0, x: -8 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: i * 0.035, duration: 0.18 }}
-      >
+      <DropdownEntry key={child.label} child={child} index={i} />
+    ))}
+  </motion.div>
+);
+
+const DropdownEntry = ({ child, index }: { child: NavChild; index: number }) => {
+  const [open, setOpen] = useState(false);
+  const hasChildren = !!child.children?.length;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -8 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.035, duration: 0.18 }}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      {hasChildren ? (
+        <div className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-agri-primary hover:bg-agri-soft/70 cursor-default transition-colors duration-150">
+          <span>{child.label}</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </div>
+      ) : (
         <Link
-          to={child.to}
+          to={child.to ?? "#"}
           className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-agri-primary hover:bg-agri-soft/70 transition-colors duration-150"
         >
           {child.label}
         </Link>
-      </motion.div>
-    ))}
-  </motion.div>
-);
+      )}
+      <AnimatePresence>
+        {hasChildren && open && (
+          <motion.div
+            initial={{ opacity: 0, x: -6 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -6 }}
+            transition={{ duration: 0.15 }}
+            className="absolute z-50 top-0 left-full ml-1 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] overflow-hidden py-2"
+          >
+            {child.children!.map((sub) => (
+              <Link
+                key={sub.label}
+                to={sub.to ?? "#"}
+                className="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-agri-primary hover:bg-agri-soft/70 transition-colors duration-150"
+              >
+                {sub.label}
+              </Link>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
 
 // ─── Desktop item ─────────────────────────────────────────────────────────────
 const DesktopItem = ({ item, scrolled }: { item: NavItem; scrolled: boolean }) => {
