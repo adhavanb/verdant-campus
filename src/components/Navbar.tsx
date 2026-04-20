@@ -50,8 +50,8 @@ const navItems: NavItem[] = [
     label: "Faculty",
     to: "/faculty",
     children: [
-      { label: "Profile", to: "/faculty" },
-      { label: "Publication", to: "/faculty" },
+      { label: "Profile", to: "/faculty#profiles" },
+      { label: "Publication", to: "/faculty#publications" },
     ],
   },
   {
@@ -71,10 +71,10 @@ const navItems: NavItem[] = [
     label: "Campus",
     to: "/campus",
     children: [
-      { label: "Facilities", to: "/campus" },
-      { label: "Activities", to: "/campus" },
-      { label: "Media", to: "/campus" },
-      { label: "Videos", to: "/campus" },
+      { label: "Facilities", to: "/campus#facilities" },
+      { label: "Activities", to: "/campus#activities" },
+      { label: "Media", to: "/campus#media" },
+      { label: "Videos", to: "/campus#videos" },
     ],
   },
   { label: "Tender", to: "/tender" },
