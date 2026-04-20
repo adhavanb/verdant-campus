@@ -11,10 +11,23 @@ import { useEffect } from "react";
 const Layout = () => {
   const location = useLocation();
 
-  // Reset scroll on route change
+  // Handle scroll on route/hash change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [location.pathname]);
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      const tryScroll = (attempt = 0) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (attempt < 10) {
+          setTimeout(() => tryScroll(attempt + 1), 80);
+        }
+      };
+      tryScroll();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">

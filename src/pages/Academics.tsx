@@ -41,7 +41,7 @@ const Academics = () => (
       </SectionReveal>
 
       <SectionReveal>
-        <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-8">Departments</h2>
+        <h2 id="departments" className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-8 scroll-mt-28">Departments</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {departments.map((d, i) => (
             <div
@@ -53,6 +53,21 @@ const Academics = () => (
             </div>
           ))}
         </div>
+      </SectionReveal>
+
+      <SectionReveal>
+        <h2 id="admission" className="font-heading text-4xl font-bold text-agri-deep mb-4 scroll-mt-28">Admission</h2>
+        <p className="text-muted-foreground max-w-2xl">Admissions follow TNAU single-window counseling. The remaining seats are filled through the management quota based on merit.</p>
+      </SectionReveal>
+
+      <SectionReveal>
+        <h2 id="syllabus" className="font-heading text-4xl font-bold text-agri-deep mb-4 scroll-mt-28">Syllabus</h2>
+        <p className="text-muted-foreground max-w-2xl">The B.Sc. (Hons.) curriculum follows ICAR's Fifth Dean's Committee recommendations, integrating coursework, RAWE and experiential learning.</p>
+      </SectionReveal>
+
+      <SectionReveal>
+        <h2 id="exam" className="font-heading text-4xl font-bold text-agri-deep mb-4 scroll-mt-28">Exam Cell</h2>
+        <p className="text-muted-foreground max-w-2xl">Examinations are conducted as per TNAU schedule. Hall tickets, results and revaluation requests are managed through the Exam Cell.</p>
       </SectionReveal>
     </section>
   </>
