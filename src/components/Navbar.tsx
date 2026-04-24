@@ -295,7 +295,7 @@ const Navbar = () => {
       <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center" style={{ willChange: "transform" }}>
         <div
           ref={containerRef}
-          className={`w-full flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+          className={`w-full flex items-center justify-between transition-all duration-500 ease-ease-in-out ${
             scrolled
               ? "max-w-[1200px] mx-4 mt-3 px-5 py-2.5 bg-white backdrop-blur-xl shadow-[0_4px_32px_rgba(5,80,40,0.14),0_1.5px_8px_rgba(0,0,0,0.07)] rounded-[22px] border border-emerald-100/50"
               : "max-w-full px-8 py-4 bg-transparent"
