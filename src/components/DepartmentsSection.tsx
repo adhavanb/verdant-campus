@@ -19,7 +19,7 @@ const departments = [
 const DepartmentsSection = () => {
   const [hovered, setHovered] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [size, setSize] = useState({ orbit: 380, item: 160 });
+  const [size, setSize] = useState({ orbit: 160, item: 160 });
 
   useEffect(() => {
     const update = () => {
@@ -120,8 +120,8 @@ const DepartmentsSection = () => {
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               className="absolute z-20 rounded-full glass-dark flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 1,
-                height: size.item * 1,
+                width: size.item * 0,
+                height: size.item * 0,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
