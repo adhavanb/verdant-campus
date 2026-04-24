@@ -34,7 +34,7 @@ const facilities = [
   },
   {
     image: f6,
-    title: "Auditorium",
+    title: "Transport",
     desc: "1000+ seating capacity event hall",
   },
 ];
