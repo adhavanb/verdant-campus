@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
-import f1 from "@/assets/facility-1.jpg";
-import f2 from "@/assets/facility-2.jpg";
-import f3 from "@/assets/facility-3.jpg";
-import f4 from "@/assets/facility-4.jpg";
-import f5 from "@/assets/facility-5.jpg";
-import f6 from "@/assets/facility-6.jpg";
+import f1 from "../assets/facility-1.jpg";
+import f2 from "../assets/facility-2.jpg";
+import f3 from "../assets/facility-3.jpg";
+import f4 from "../assets/facility-4.jpg";
+import f5 from "../assets/facility-5.jpg";
+import f6 from "../assets/facility-6.jpg";
 const facilities = [
   {
     image: f1,

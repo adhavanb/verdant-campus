@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import deptCrop from "@/assets/management.png";
-import deptLab from "@/assets/lab.jpg";
-import deptPest from "@/assets/prot23.png";
-import deptHorti from "@/assets/Horiculture.png";
+import deptCrop from "../assets/management.png";
+import deptLab from "../assets/dept-lab.jpg";
+import deptPest from "../assets/dept-pest.jpg";
+import deptHorti from "../assets/dept-horti.jpg";
 import deptSocial from "@/assets/soci.png";
 import deptBreeding from "@/assets/improve.png";
 
