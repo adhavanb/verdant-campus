@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import deptCrop from "../assets/management.png";
+import deptCrop from "../assets/dept-crop.jpg";
 import deptLab from "../assets/dept-lab.jpg";
 import deptPest from "../assets/dept-pest.jpg";
 import deptHorti from "../assets/dept-horti.jpg";
-import deptSocial from "@/assets/soci.png";
-import deptBreeding from "@/assets/improve.png";
+import deptSocial from "../assets/dept-social.jpg";
+import deptBreeding from "../assets/improve.png";
 
 const departments = [
   { name: "Crop Management", image: deptCrop },
@@ -94,7 +94,8 @@ const DepartmentsSection = () => {
           </div>
         ) : (
           /* Desktop: orbit */
-          <div className="relative mx-auto flex items-center justify-center"
+          <div
+            className="relative mx-auto flex items-center justify-center"
             style={{ width: (size.orbit + size.item) * 2, height: (size.orbit + size.item) * 2, maxWidth: "100%" }}
           >
             {/* Orbit rings */}
@@ -104,24 +105,25 @@ const DepartmentsSection = () => {
               style={{ width: size.orbit * 2 + 40, height: size.orbit * 2 + 40 }} />
 
             {/* Center radial glow */}
-            <div className="absolute rounded-full blur-2xl"
+            <div
+              className="absolute rounded-full blur-2xl"
               style={{
-                width: size.orbit * 1,
-                height: size.orbit * 1,
+                width: size.orbit,
+                height: size.orbit,
                 background: "radial-gradient(circle, hsl(122 60% 40% / 0.4) 0%, transparent 70%)",
               }}
             />
 
-            {/* Center node */}
+            {/* Center node — FIXED: was size.item * 0 */}
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
-              className="absolute z-20 rounded-full glass-dark flex items-center justify-center text-center shadow-2xl"
+              className="absolute z-20 rounded-full flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 0,
-                height: size.item * 0,
+                width: size.item * 1.1,
+                height: size.item * 1.1,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
@@ -137,9 +139,8 @@ const DepartmentsSection = () => {
             {/* Rotating orbit container */}
             <motion.div
               className="absolute inset-0"
-              animate={{ rotate: hovered !== null ? undefined : 360 }}
+              animate={{ rotate: hovered !== null ? 0 : 360 }}
               transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-              style={{ animationPlayState: hovered !== null ? "paused" : "running" }}
             >
               {departments.map((d, i) => {
                 const angle = (i / departments.length) * Math.PI * 2 - Math.PI / 2;
@@ -152,7 +153,7 @@ const DepartmentsSection = () => {
                     className="absolute top-1/2 left-1/2"
                     style={{ x, y, marginLeft: -size.item / 2, marginTop: -size.item / 2 }}
                   >
-                    {/* Counter-rotate */}
+                    {/* Counter-rotate so items stay upright */}
                     <motion.div
                       animate={{ rotate: hovered !== null ? 0 : -360 }}
                       transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
@@ -179,7 +180,8 @@ const DepartmentsSection = () => {
                           loading="lazy"
                         />
                       </motion.div>
-                      {/* Static label pill below image */}
+
+                      {/* Label pill */}
                       <motion.div
                         animate={{ y: [0, -4, 0] }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
