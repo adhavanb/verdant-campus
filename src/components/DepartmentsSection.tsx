@@ -5,8 +5,7 @@ import deptLab from "../assets/dept-lab.jpg";
 import deptPest from "../assets/dept-pest.jpg";
 import deptHorti from "../assets/dept-horti.jpg";
 import deptSocial from "../assets/dept-social.jpg";
-import deptBreeding from "../assets/improve.jpg
-";
+import deptBreeding from "../assets/improve.jpg";
 
 const departments = [
   { name: "Crop Management", image: deptCrop },
