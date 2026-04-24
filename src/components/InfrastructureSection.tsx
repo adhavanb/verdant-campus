@@ -1,16 +1,42 @@
 import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
-import hero1 from "@/assets/hero-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
-
+import f1 from "@/assets/facility-1.jpg";
+import f2 from "@/assets/facility-2.jpg";
+import f3 from "@/assets/facility-3.jpg";
+import f4 from "@/assets/facility-4.jpg";
+import f5 from "@/assets/facility-5.jpg";
+import f6 from "@/assets/facility-6.jpg";
 const facilities = [
-  { image: hero1, title: "Research Farms", desc: "100+ acres of experimental fields" },
-  { image: hero2, title: "Modern Laboratories", desc: "State-of-the-art research equipment" },
-  { image: hero3, title: "Central Library", desc: "50,000+ volumes and digital resources" },
-  { image: hero1, title: "Sports Complex", desc: "Indoor and outdoor sports facilities" },
-  { image: hero2, title: "Hostel Facilities", desc: "Comfortable accommodation for students" },
-  { image: hero3, title: "Auditorium", desc: "1000+ seating capacity event hall" },
+  {
+    image: f1,
+    title: "Research Farms",
+    desc: "100+ acres of experimental fields",
+  },
+  {
+    image: f2,
+    title: "Modern Laboratories",
+    desc: "State-of-the-art research equipment",
+  },
+  {
+    image: f3,
+    title: "Central Library",
+    desc: "50,000+ volumes and digital resources",
+  },
+  {
+    image: f4,
+    title: "Sports Complex",
+    desc: "Indoor and outdoor sports facilities",
+  },
+  {
+    image: f5,
+    title: "Hostel Facilities",
+    desc: "Comfortable accommodation for students",
+  },
+  {
+    image: f6,
+    title: "Auditorium",
+    desc: "1000+ seating capacity event hall",
+  },
 ];
 
 const InfrastructureSection = () => (
