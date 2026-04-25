@@ -1,9 +1,10 @@
-import { useRef } from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useInView, useTransform } from "framer-motion";
-import heroImg from "@/assets/hero-1.jpg";
-import heroImg2 from "@/assets/hero-2.jpg";
-import heroImg3 from "@/assets/hero-3.jpg";
+import founderImg from "@/assets/founder.jpg";
+import chairpersonImg from "@/assets/chairperson.jpg";
+import secretaryImg from "@/assets/secretary.jpg";
+import principalImg from "@/assets/principal.jpg";
 
 interface SectionProps {
   id: string;
@@ -85,7 +86,7 @@ const FounderSection = ({ content }: FounderSectionProps) => {
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-600 rounded-[2.5rem] blur-xl opacity-30 group-hover:opacity-40 transition-opacity duration-500" />
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-500/20">
               <motion.img
-                src={heroImg}
+                src={founderImg}
                 alt={content.name}
                 className="w-full h-[400px] lg:h-[500px] object-cover"
                 whileHover={{ scale: 1.05 }}
@@ -269,7 +270,7 @@ const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
             <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600 rounded-[2.5rem] blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-amber-500/10">
               <motion.img
-                src={heroImg2}
+                src={chairpersonImg}
                 alt={content.name}
                 className="w-full h-[400px] lg:h-[500px] object-cover"
                 whileHover={{ scale: 1.05 }}
@@ -345,7 +346,7 @@ const SecretarySection = ({ content }: SecretarySectionProps) => {
               transition={{ duration: 0.4 }}
             >
               <img
-                src={heroImg3}
+                src={secretaryImg}
                 alt={content.name}
                 className="w-full h-full object-cover"
               />
@@ -454,7 +455,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
           style={{ y: bgY }}
         >
           <img
-            src={heroImg}
+            src={principalImg}
             alt="Campus background"
             className="w-full h-[120%] object-cover"
           />
@@ -558,7 +559,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-[2.5rem] blur-2xl" />
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
               <img
-                src={heroImg2}
+                src={principalImg}
                 alt={content.name}
                 className="w-full h-[400px] object-cover"
               />
