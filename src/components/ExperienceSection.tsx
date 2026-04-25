@@ -1,3 +1,4 @@
+
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useInView, useTransform } from "framer-motion";
@@ -5,7 +6,6 @@ import founderImg from "@/assets/founder.jpg";
 import chairpersonImg from "@/assets/chairperson.jpg";
 import secretaryImg from "@/assets/secretary.jpg";
 import principalImg from "@/assets/principal.jpg";
-
 interface SectionProps {
   id: string;
   children: React.ReactNode;
@@ -304,121 +304,89 @@ interface SecretarySectionProps {
 const SecretarySection = ({ content }: SecretarySectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 1]);
 
   return (
-    <ExperienceSection id="secretary-message" className="bg-gradient-to-b from-white via-blue-50/20 to-slate-50">
-      <FloatingShape className="w-72 h-72 bottom-20 left-1/2 -translate-x-1/2 bg-blue-200/40" delay={0.5} />
-      <GlowAccent className="w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+    <ExperienceSection
+      id="secretary-message"
+      className="bg-gradient-to-b from-white via-blue-50/20 to-slate-50"
+    >
+      <FloatingShape
+        className="w-72 h-72 bottom-20 left-10 bg-blue-200/40"
+        delay={0.5}
+      />
 
-      <div ref={ref} className="max-w-4xl w-full">
+      <GlowAccent className="w-[500px] h-[500px] top-1/2 left-0 -translate-y-1/2" />
+
+      <div
+        ref={ref}
+        className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 items-center"
+      >
+        {/* LEFT IMAGE */}
         <motion.div
-          className="text-center space-y-8"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          style={{ scale }}
+          initial={{ opacity: 0, x: -80 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="relative"
         >
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-blue-700 font-medium text-sm tracking-wide">Secretary Message</span>
-          </motion.div>
+          <div className="relative group">
+            <div className="absolute inset-0 bg-blue-500/20 blur-2xl rounded-[30px]" />
 
-          <div className="relative inline-block">
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full blur-2xl opacity-20"
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            />
-            <motion.div
-              className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden shadow-2xl border-4 border-white"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.4 }}
-            >
+            <div className="relative overflow-hidden rounded-[30px] shadow-2xl">
               <img
                 src={secretaryImg}
                 alt={content.name}
-                className="w-full h-full object-cover"
+                className="w-full h-[420px] lg:h-[520px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-600/30 to-transparent" />
-            </motion.div>
-            <motion.div
-              className="absolute -bottom-3 -right-3 w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-xl flex items-center justify-center"
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-            >
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </motion.div>
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            </div>
+
+            {/* Badge */}
+            <div className="absolute -bottom-5 -right-5 bg-blue-600 text-white px-8 py-6 rounded-2xl text-2xl font-bold shadow-xl">
+              JKK
+            </div>
+          </div>
+        </motion.div>
+
+        {/* RIGHT TEXT */}
+        <motion.div
+          initial={{ opacity: 0, x: 80 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="space-y-6"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+            <span className="text-blue-700 font-medium text-sm">
+              Secretary Message
+            </span>
           </div>
 
-          <div>
-            <h2 className="font-heading font-bold text-2xl lg:text-3xl text-slate-900">
-              {content.name}
-            </h2>
-            <p className="text-blue-600 font-medium text-lg mt-2">{content.role}</p>
-          </div>
+          <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 leading-tight">
+            {content.name}
+          </h2>
 
-          <div className="w-24 h-1 mx-auto bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full" />
+          <p className="text-blue-600 text-xl font-semibold">
+            {content.role}
+          </p>
 
-          <p className="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto">{content.message}</p>
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
 
-          <motion.div
-            className="pt-4"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
+          <p className="text-slate-600 text-lg leading-relaxed">
+            {content.message}
+          </p>
+
+          <Link
+            to="/secretary-message"
+            className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition"
           >
-            <Link
-              to="/secretary-message"
-              className="inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors group"
-            >
-              Learn More
-              <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </motion.div>
+            Learn More →
+          </Link>
 
-          <div className="flex items-center justify-center gap-6 pt-4">
-            <motion.div
-              className="flex items-center gap-2 text-slate-500 text-sm"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Administrative Excellence</span>
-            </motion.div>
-            <motion.div
-              className="flex items-center gap-2 text-slate-500 text-sm"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.7 }}
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              <span>Student Welfare</span>
-            </motion.div>
+          <div className="flex gap-6 text-sm text-slate-500 pt-4">
+            <span>Administrative Excellence</span>
+            <span>•</span>
+            <span>Student Welfare</span>
           </div>
         </motion.div>
       </div>
