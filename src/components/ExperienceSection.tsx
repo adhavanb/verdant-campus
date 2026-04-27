@@ -5,7 +5,7 @@ import { motion, useScroll, useInView, useTransform } from "framer-motion";
 import founderImg from "@/assets/founder.jpg";
 import chairpersonImg from "@/assets/chairperson.jpg";
 import secretaryImg from "@/assets/secretary.jpg";
-import principalImg from "@/assets/principal.JPG";
+import principalImg from "@/assets/principal.jpg";
 interface SectionProps {
   id: string;
   children: React.ReactNode;
