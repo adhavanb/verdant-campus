@@ -140,7 +140,7 @@ const Faculty = () => (
             </div>
           </SectionReveal>
 
-          <SectionReveal stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+          <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10">
             {dept.members.map((member, idx) => (
               <div key={idx}>
                 {/* 

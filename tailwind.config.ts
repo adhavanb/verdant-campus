@@ -12,6 +12,13 @@ export default {
         "2xl": "1400px",
       },
     },
+    screens: {
+      "sm": "0px",
+      "md": "0px",
+      "lg": "0px",
+      "xl": "0px",
+      "2xl": "0px",
+    },
     extend: {
       fontFamily: {
         heading: ["Poppins", "Montserrat", "sans-serif"],

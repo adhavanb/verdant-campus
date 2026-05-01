@@ -72,7 +72,7 @@ const FounderSection = ({ content }: FounderSectionProps) => {
   return (
     <ExperienceSection id="founder-trustee" className="bg-gradient-to-br from-slate-50 via-white to-green-50/30">
       <FloatingShape className="w-96 h-96 -top-20 -left-20 bg-emerald-200/40" delay={0} />
-      <GlowAccent className="w-[500px] h-[500px] top-1/2 -left-32" />
+      <GlowAccent className="w-[500px] h-[50px] top-1/2 -left-32" />
 
       <div ref={ref} className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <motion.div
@@ -576,7 +576,7 @@ const ExperienceSectionContainer = ({
   return (
     <div className="relative">
       <div className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 opacity-20 pointer-events-none z-50" />
-      
+
       <FounderSection content={founder} />
       <ChairpersonSection content={chairperson} />
       <SecretarySection content={secretary} />

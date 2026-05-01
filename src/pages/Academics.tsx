@@ -32,7 +32,7 @@ const Academics = () => (
           <p className="text-muted-foreground max-w-2xl">Sixty-five percent (100%) of the sanctioned admission capacity is admitted through Tamil Nadu Agricultural University single-window counseling.</p>
         </SectionReveal>
 
-        <SectionReveal stagger className="grid md:grid-cols-2 gap-8 mt-10">
+        <SectionReveal stagger className="grid grid-cols-2 gap-4 md:gap-8 mt-10">
           {programs.map((p) => (
             <div key={p.title}>
               <div className="card-premium p-10 h-full">
@@ -53,7 +53,7 @@ const Academics = () => (
           <h2 id="admission" className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep scroll-mt-28">Admission</h2>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-12 gap-4 lg:gap-10">
           <div className="lg:col-span-7 space-y-10">
             <div className="space-y-4">
               <h3 className="text-2xl font-heading font-bold text-agri-deep flex items-center gap-2">
@@ -162,7 +162,7 @@ const Academics = () => (
           <p className="text-muted-foreground max-w-2xl">Semester examinations are conducted in three splits as per TNAU rules to continuously assess and evaluate student progress.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
           <div className="p-8 rounded-3xl bg-white border border-border shadow-sm hover:shadow-md transition-all">
             <h3 className="font-heading text-xl font-bold text-agri-deep mb-4 flex items-center gap-3">
               <span className="w-10 h-10 rounded-full bg-agri-soft flex items-center justify-center">
