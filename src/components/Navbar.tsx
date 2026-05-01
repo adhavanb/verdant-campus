@@ -89,7 +89,7 @@ const Dropdown = ({ children }: { children: NavChild[] }) => (
     animate={{ opacity: 1, y: 0, scale: 1 }}
     exit={{ opacity: 0, y: -8, scale: 0.97 }}
     transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
-    className="absolute z-50 top-full left-0 mt-2 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] overflow-hidden py-2"
+    className="absolute z-50 top-full left-0 mt-2 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] py-2"
   >
     {children.map((child, i) => (
       <DropdownEntry key={child.label} child={child} index={i} />
@@ -133,7 +133,7 @@ const DropdownEntry = ({ child, index }: { child: NavChild; index: number }) => 
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -6 }}
             transition={{ duration: 0.15 }}
-            className="absolute z-50 top-0 left-full ml-1 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] overflow-hidden py-2"
+            className="absolute z-50 top-0 left-full ml-1 min-w-[220px] bg-white/95 backdrop-blur-xl border border-emerald-100/60 rounded-2xl shadow-[0_8px_40px_rgba(5,80,40,0.13)] py-2"
           >
             {child.children!.map((sub) => (
               <Link

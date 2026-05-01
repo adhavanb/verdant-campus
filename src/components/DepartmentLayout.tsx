@@ -1,5 +1,7 @@
 import { useState, ReactNode } from "react";
 import { motion } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import g1 from "@/assets/gallery/g1.jpg";
 import g2 from "@/assets/gallery/g2.jpg";
@@ -56,6 +58,14 @@ const galleryCaptions = [
   "Entomology Lab",
 ];
 
+const departmentsList = [
+  { path: "/academics/departments/crop-management", name: "Crop Management" },
+  { path: "/academics/departments/crop-improvement", name: "Crop Improvement" },
+  { path: "/academics/departments/crop-protection", name: "Crop Protection" },
+  { path: "/academics/departments/horticulture", name: "Horticulture" },
+  { path: "/academics/departments/social-science", name: "Social Science" },
+];
+
 const DepartmentLayout = ({
   eyebrow = "Department",
   title,
@@ -66,6 +76,11 @@ const DepartmentLayout = ({
   galleryEyebrow = "Life at the Department",
 }: DepartmentLayoutProps) => {
   const [activeTab, setActiveTab] = useState(subjects[0]?.id);
+  const { pathname } = useLocation();
+
+  const currentIndex = departmentsList.findIndex((d) => d.path === pathname);
+  const prevDept = currentIndex > 0 ? departmentsList[currentIndex - 1] : null;
+  const nextDept = currentIndex !== -1 && currentIndex < departmentsList.length - 1 ? departmentsList[currentIndex + 1] : null;
 
   return (
     <>
@@ -304,6 +319,49 @@ const DepartmentLayout = ({
           </div>
         </div>
       </section>
+
+      {/* Department Navigation */}
+      {(prevDept || nextDept) && (
+        <section className="py-12 border-t border-border/40 bg-white">
+          <div className="container mx-auto px-6 lg:px-10">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 max-w-5xl mx-auto">
+              {prevDept ? (
+                <Link
+                  to={prevDept.path}
+                  className="group flex flex-col w-full sm:w-1/2 items-start p-6 rounded-2xl hover:bg-agri-soft/20 transition-colors border border-transparent hover:border-border/40"
+                >
+                  <span className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-agri-leaf mb-2">
+                    <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+                    Previous Department
+                  </span>
+                  <span className="font-heading font-bold text-xl text-agri-deep group-hover:text-agri-green transition-colors">
+                    {prevDept.name}
+                  </span>
+                </Link>
+              ) : (
+                <div className="w-full sm:w-1/2" />
+              )}
+
+              {nextDept ? (
+                <Link
+                  to={nextDept.path}
+                  className="group flex flex-col w-full sm:w-1/2 items-end text-right p-6 rounded-2xl hover:bg-agri-soft/20 transition-colors border border-transparent hover:border-border/40"
+                >
+                  <span className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-agri-leaf mb-2">
+                    Next Department
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </span>
+                  <span className="font-heading font-bold text-xl text-agri-deep group-hover:text-agri-green transition-colors">
+                    {nextDept.name}
+                  </span>
+                </Link>
+              ) : (
+                <div className="w-full sm:w-1/2" />
+              )}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 };
