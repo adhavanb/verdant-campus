@@ -32,10 +32,11 @@ const SectionReveal = forwardRef<HTMLDivElement, Props>(
           delay,
           ease: "power3.out",
           stagger: stagger ? 0.12 : 0,
+          clearProps: "all",
           scrollTrigger: {
             trigger: el,
             start: "top 85%",
-            toggleActions: "play none none none",
+            once: true,
           },
         });
       }, el);

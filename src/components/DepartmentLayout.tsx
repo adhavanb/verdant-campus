@@ -89,10 +89,6 @@ const DepartmentLayout = ({
         title={title}
         subtitle={subtitle}
         image={heroImage}
-        quickLinks={[
-          ...subjects.map((s) => ({ label: s.title, href: `#${s.id}` })),
-          { label: "Gallery", href: "#gallery" },
-        ]}
       />
 
       {/* Intro + sub-discipline tabs */}
