@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-contact.jpg";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { LocationMap } from "@/components/ui/expand-map";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -50,6 +51,14 @@ const Contact = () => {
                 </p>
               </div>
             </div>
+          </div>
+          <div className="pt-6">
+            <LocationMap 
+              location="Erode, Tamil Nadu" 
+              coordinates="11.4589° N, 77.3486° E" 
+              href="https://maps.app.goo.gl/h9RASaspNLeWhkx86"
+              className="w-full max-w-md" 
+            />
           </div>
         </SectionReveal>
 

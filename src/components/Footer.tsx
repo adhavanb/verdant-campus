@@ -1,4 +1,5 @@
 import { GraduationCap, MapPin, Phone, Mail } from "lucide-react";
+import { LocationMap } from "@/components/ui/expand-map";
 
 const quickLinks = [
   ["Home", "Admission", "Facilities", "Gallery", "Contact"],
@@ -39,11 +40,13 @@ const Footer = () => (
         <div>
           <h4 className="font-heading font-semibold mb-5 text-accent">Get In Touch</h4>
           <ul className="space-y-4">
-            <li className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-secondary mt-0.5 shrink-0" />
-              <span className="text-sm" style={{ color: "hsla(0,0%,100%,0.6)" }}>
-                J.K.K Munirajah College of Agricultural Science, TN Palayam, Gobichettipalayam (TK), Erode – 638 506, Tamil Nadu, INDIA.
-              </span>
+            <li className="flex items-start gap-3 w-full">
+              <LocationMap 
+                location="Erode, Tamil Nadu" 
+                coordinates="11.4589° N, 77.3486° E" 
+                href="https://maps.app.goo.gl/h9RASaspNLeWhkx86"
+                className="w-full"
+              />
             </li>
             <li className="flex items-start gap-3">
               <Phone className="w-5 h-5 text-secondary shrink-0 mt-0.5" />

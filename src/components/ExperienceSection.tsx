@@ -1,4 +1,3 @@
-
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useInView, useTransform } from "framer-motion";
@@ -6,6 +5,7 @@ import founderImg from "@/assets/founder.jpg";
 import chairpersonImg from "@/assets/chairperson.jpg";
 import secretaryImg from "@/assets/secretary.jpg";
 import principalImg from "@/assets/principl.jpg";
+
 interface SectionProps {
   id: string;
   children: React.ReactNode;
@@ -44,365 +44,29 @@ const FloatingShape = ({
   />
 );
 
-const GlowAccent = ({ className }: { className?: string }) => (
-  <div
-    className={`absolute rounded-full bg-gradient-to-r from-emerald-400/20 via-green-300/10 to-teal-400/20 blur-3xl pointer-events-none ${className}`}
-  />
-);
-
-interface FounderSectionProps {
-  content: {
-    name: string;
-    role: string;
-    message: string;
-  };
-}
-
-const FounderSection = ({ content }: FounderSectionProps) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const imageX = useTransform(scrollYProgress, [0, 1], [-100, 50]);
-  const imageOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [0, 1, 1]);
-
-  return (
-    <ExperienceSection id="founder-trustee" className="bg-gradient-to-br from-slate-50 via-white to-green-50/30">
-      <FloatingShape className="w-96 h-96 -top-20 -left-20 bg-emerald-200/40" delay={0} />
-      <GlowAccent className="w-[500px] h-[50px] top-1/2 -left-32" />
-
-      <div ref={ref} className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <motion.div
-          className="relative order-2 lg:order-1"
-          initial={{ opacity: 0, x: -100 }}
-          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          style={{ x: imageX, opacity: imageOpacity }}
-        >
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-600 rounded-[2.5rem] blur-xl opacity-30 group-hover:opacity-40 transition-opacity duration-500" />
-            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-500/20">
-              <motion.img
-                src={founderImg}
-                alt={content.name}
-                className="w-full h-[400px] lg:h-[500px] object-cover"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.6 }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-            </div>
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 shadow-xl flex items-center justify-center">
-              <span className="text-white font-heading font-bold text-xl">JKK</span>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="order-1 lg:order-2 space-y-6"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100/80 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-emerald-700 font-medium text-sm tracking-wide">Founder & Trustee</span>
-          </motion.div>
-
-          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-slate-900 leading-[1.1]">
-            {content.name}
-          </h2>
-
-          <p className="text-emerald-600 font-medium text-lg">{content.role}</p>
-
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full" />
-
-          <p className="text-slate-600 text-lg leading-relaxed max-w-xl">{content.message}</p>
-
-          <motion.div
-            className="pt-4"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            <Link
-              to="/founder-story"
-              className="inline-flex items-center gap-2 text-emerald-600 font-medium hover:text-emerald-700 transition-colors group"
-            >
-              Learn More
-              <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </motion.div>
-
-          <div className="pt-4">
-            <motion.div
-              className="flex items-center gap-4 text-slate-500 text-sm"
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              <span className="flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                Est. 2013
-              </span>
-              <span className="w-1 h-1 rounded-full bg-slate-300" />
-              <span>Visionary Leadership</span>
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
-    </ExperienceSection>
-  );
-};
-
-interface ChairpersonSectionProps {
-  content: {
-    name: string;
-    role: string;
-    message: string;
-  };
-}
-
-const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const imageX = useTransform(scrollYProgress, [0, 1], [100, -50]);
-  const imageOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [0, 1, 1]);
-
-  const messageLines = content.message.split(". ").filter(Boolean);
-
-  return (
-    <ExperienceSection id="chairperson-message" className="bg-gradient-to-bl from-white via-slate-50 to-emerald-50/20">
-      <FloatingShape className="w-80 h-80 top-20 -right-20 bg-green-200/40" delay={1} />
-      <GlowAccent className="w-[400px] h-[400px] bottom-1/3 -right-32" />
-
-      <div ref={ref} className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <motion.div
-          className="order-1 space-y-6"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100/80 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span className="text-amber-700 font-medium text-sm tracking-wide">Chairperson Message</span>
-          </motion.div>
-
-          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-slate-900 leading-[1.1]">
-            {content.name}
-          </h2>
-
-          <p className="text-amber-600 font-medium text-lg">{content.role}</p>
-
-          <div className="w-20 h-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" />
-
-          <div className="space-y-4">
-            {messageLines.map((line, i) => (
-              <motion.p
-                key={i}
-                className="text-slate-600 text-lg leading-relaxed max-w-xl"
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                transition={{ duration: 0.5, delay: 0.1 * i + 0.3 }}
-              >
-                {line.endsWith(".") ? line : line + "."}
-              </motion.p>
-            ))}
-          </div>
-
-          <motion.div
-            className="pt-4"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            <Link
-              to="/chairperson-message"
-              className="inline-flex items-center gap-2 text-amber-600 font-medium hover:text-amber-700 transition-colors group"
-            >
-              Learn More
-              <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="order-2 relative"
-          initial={{ opacity: 0, x: 100 }}
-          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          style={{ x: imageX, opacity: imageOpacity }}
-        >
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600 rounded-[2.5rem] blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
-            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-amber-500/10">
-              <motion.img
-                src={chairpersonImg}
-                alt={content.name}
-                className="w-full h-[400px] lg:h-[500px] object-cover"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.6 }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8">
-                <p className="text-white/90 text-sm font-medium">"</p>
-              </div>
-            </div>
-            <div className="absolute -top-6 -left-6 w-24 h-24 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 shadow-xl flex items-center justify-center">
-              <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </ExperienceSection>
-  );
-};
-
-interface SecretarySectionProps {
-  content: {
-    name: string;
-    role: string;
-    message: string;
-  };
-}
-
-const SecretarySection = ({ content }: SecretarySectionProps) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <ExperienceSection
-      id="secretary-message"
-      className="bg-gradient-to-b from-white via-blue-50/20 to-slate-50"
-    >
-      <FloatingShape
-        className="w-72 h-72 bottom-20 left-10 bg-blue-200/40"
-        delay={0.5}
-      />
-
-      <GlowAccent className="w-[500px] h-[500px] top-1/2 left-0 -translate-y-1/2" />
-
-      <div
-        ref={ref}
-        className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 items-center"
-      >
-        {/* LEFT IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, x: -80 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="relative"
-        >
-          <div className="relative group">
-            <div className="absolute inset-0 bg-blue-500/20 blur-2xl rounded-[30px]" />
-
-            <div className="relative overflow-hidden rounded-[30px] shadow-2xl">
-              <img
-                src={secretaryImg}
-                alt={content.name}
-                className="w-full h-[420px] lg:h-[520px] object-cover"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-            </div>
-
-            {/* Badge */}
-            <div className="absolute -bottom-5 -right-5 bg-blue-600 text-white px-8 py-6 rounded-2xl text-2xl font-bold shadow-xl">
-              JKK
-            </div>
-          </div>
-        </motion.div>
-
-        {/* RIGHT TEXT */}
-        <motion.div
-          initial={{ opacity: 0, x: 80 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="space-y-6"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-            <span className="text-blue-700 font-medium text-sm">
-              Secretary Message
-            </span>
-          </div>
-
-          <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 leading-tight">
-            {content.name}
-          </h2>
-
-          <p className="text-blue-600 text-xl font-semibold">
-            {content.role}
-          </p>
-
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"></div>
-
-          <p className="text-slate-600 text-lg leading-relaxed">
-            {content.message}
-          </p>
-
-          <Link
-            to="/secretary-message"
-            className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition"
-          >
-            Learn More →
-          </Link>
-
-          <div className="flex gap-6 text-sm text-slate-500 pt-4">
-            <span>Administrative Excellence</span>
-            <span>•</span>
-            <span>Student Welfare</span>
-          </div>
-        </motion.div>
-      </div>
-    </ExperienceSection>
-  );
-};
-
-interface PrincipalSectionProps {
-  content: {
-    name: string;
-    role: string;
-    message: string;
-  };
-}
-
-const PrincipalSection = ({ content }: PrincipalSectionProps) => {
+const DarkProfileSection = ({
+  id,
+  content,
+  imageSrc,
+  linkTo,
+  tagText,
+  floatingLetter,
+  badgeTitle,
+  badgeSubtitle,
+  reverse = false,
+  children,
+}: {
+  id: string;
+  content: { name: string; role: string; message: string };
+  imageSrc: string;
+  linkTo: string;
+  tagText: string;
+  floatingLetter: string;
+  badgeTitle: string;
+  badgeSubtitle: string;
+  reverse?: boolean;
+  children?: React.ReactNode;
+}) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const containerRef = useRef(null);
@@ -416,15 +80,15 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
   const textOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   return (
-    <ExperienceSection id="principal-message" className="relative">
+    <ExperienceSection id={id} className="relative">
       <div ref={containerRef} className="absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute inset-0"
           style={{ y: bgY }}
         >
           <img
-            src={principalImg}
-            alt="Campus background"
+            src={imageSrc}
+            alt="Background"
             className="w-full h-[120%] object-cover"
           />
         </motion.div>
@@ -438,6 +102,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
       <div ref={ref} className="max-w-7xl w-full relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <motion.div
           style={{ y: textY, opacity: textOpacity }}
+          className={reverse ? "lg:order-2" : "lg:order-1"}
         >
           <motion.div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20"
@@ -446,10 +111,10 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-300 font-medium text-sm tracking-wide">Principal Message</span>
+            <span className="text-emerald-300 font-medium text-sm tracking-wide">{tagText}</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-1xl lg:text-2xl text-white mt-6 leading-[1.1]">
+          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-white mt-6 leading-[1.1]">
             {content.name}
           </h2>
 
@@ -466,7 +131,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <Link
-              to="/principal-message"
+              to={linkTo}
               className="inline-flex items-center gap-2 text-emerald-400 font-medium hover:text-emerald-300 transition-colors group"
             >
               Learn More
@@ -481,44 +146,11 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             </Link>
           </motion.div>
 
-          <motion.div
-            className="flex flex-wrap gap-4 mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                <span className="text-emerald-400 font-heading font-bold text-lg">A+</span>
-              </div>
-              <div>
-                <p className="text-white font-medium text-sm">ICAR Grade</p>
-                <p className="text-slate-400 text-xs">Accredited</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-              <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                <span className="text-blue-400 font-heading font-bold text-lg">ICAR</span>
-              </div>
-              <div>
-                <p className="text-white font-medium text-sm">TNAU</p>
-                <p className="text-slate-400 text-xs">Affiliated</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
-                <span className="text-amber-400 font-heading font-bold text-lg">TNAU</span>
-              </div>
-              <div>
-                <p className="text-white font-medium text-sm">Affiliation</p>
-                <p className="text-slate-400 text-xs">University</p>
-              </div>
-            </div>
-          </motion.div>
+          {children}
         </motion.div>
 
         <motion.div
-          className="hidden lg:block"
+          className={`hidden lg:block ${reverse ? "lg:order-1" : "lg:order-2"}`}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
           transition={{ duration: 0.8, delay: 0.5 }}
@@ -527,9 +159,9 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-[2.5rem] blur-2xl" />
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
               <img
-                src={principalImg}
+                src={imageSrc}
                 alt={content.name}
-                className="w-full h-[400px] object-cover"
+                className="w-full h-[550px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-slate-900/20" />
               <div className="absolute bottom-8 left-8 right-8">
@@ -540,23 +172,142 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-white font-medium">Academic Excellence</p>
-                    <p className="text-slate-300 text-sm">Guiding since 2013</p>
+                    <p className="text-white font-medium">{badgeTitle}</p>
+                    <p className="text-slate-300 text-sm">{badgeSubtitle}</p>
                   </div>
                 </div>
               </div>
             </div>
             <motion.div
-              className="absolute -top-4 -right-4 w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 shadow-xl flex items-center justify-center"
+              className={`absolute -top-4 ${reverse ? "-left-4" : "-right-4"} w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 shadow-xl flex items-center justify-center`}
               animate={{ rotate: [0, 10, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              <span className="text-white font-heading font-bold">Q</span>
+              <span className="text-white font-heading font-bold">{floatingLetter}</span>
             </motion.div>
           </div>
         </motion.div>
       </div>
     </ExperienceSection>
+  );
+};
+
+interface FounderSectionProps {
+  content: { name: string; role: string; message: string; };
+}
+
+const FounderSection = ({ content }: FounderSectionProps) => {
+  return (
+    <DarkProfileSection
+      id="founder-trustee"
+      content={content}
+      imageSrc={founderImg}
+      linkTo="/founder-story"
+      tagText="Founder & Trustee"
+      floatingLetter="F"
+      badgeTitle="Visionary Leadership"
+      badgeSubtitle="Established in 1971"
+      reverse={true}
+    />
+  );
+};
+
+interface ChairpersonSectionProps {
+  content: { name: string; role: string; message: string; };
+}
+
+const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
+  return (
+    <DarkProfileSection
+      id="chairperson-message"
+      content={content}
+      imageSrc={chairpersonImg}
+      linkTo="/chairperson-message"
+      tagText="Chairperson Message"
+      floatingLetter="C"
+      badgeTitle="Educational Excellence"
+      badgeSubtitle="Guiding the Future"
+      reverse={false}
+    />
+  );
+};
+
+interface SecretarySectionProps {
+  content: { name: string; role: string; message: string; };
+}
+
+const SecretarySection = ({ content }: SecretarySectionProps) => {
+  return (
+    <DarkProfileSection
+      id="secretary-message"
+      content={content}
+      imageSrc={secretaryImg}
+      linkTo="/secretary-message"
+      tagText="Secretary Message"
+      floatingLetter="S"
+      badgeTitle="Administrative Excellence"
+      badgeSubtitle="Student Welfare"
+      reverse={true}
+    />
+  );
+};
+
+interface PrincipalSectionProps {
+  content: { name: string; role: string; message: string; };
+}
+
+const PrincipalSection = ({ content }: PrincipalSectionProps) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <DarkProfileSection
+      id="principal-message"
+      content={content}
+      imageSrc={principalImg}
+      linkTo="/principal-message"
+      tagText="Principal Message"
+      floatingLetter="Q"
+      badgeTitle="Academic Excellence"
+      badgeSubtitle="Guiding since 2013"
+      reverse={false}
+    >
+      <motion.div
+        ref={ref}
+        className="flex flex-wrap gap-4 mt-8"
+        initial={{ opacity: 0, y: 20 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, delay: 0.8 }}
+      >
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
+          <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+            <span className="text-emerald-400 font-heading font-bold text-lg">A+</span>
+          </div>
+          <div>
+            <p className="text-white font-medium text-sm">ICAR Grade</p>
+            <p className="text-slate-400 text-xs">Accredited</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
+          <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+            <span className="text-blue-400 font-heading font-bold text-lg">ICAR</span>
+          </div>
+          <div>
+            <p className="text-white font-medium text-sm">TNAU</p>
+            <p className="text-slate-400 text-xs">Affiliated</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
+          <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+            <span className="text-amber-400 font-heading font-bold text-lg">TNAU</span>
+          </div>
+          <div>
+            <p className="text-white font-medium text-sm">Affiliation</p>
+            <p className="text-slate-400 text-xs">University</p>
+          </div>
+        </div>
+      </motion.div>
+    </DarkProfileSection>
   );
 };
 
