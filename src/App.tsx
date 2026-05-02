@@ -13,6 +13,7 @@ import VisionMission from "./pages/VisionMission";
 import Governance from "./pages/Governance";
 import Academics from "./pages/Academics";
 import Faculty from "./pages/Faculty";
+import FacultyProfile from "./pages/FacultyProfile";
 import Students from "./pages/Students";
 import Newsletter from "./pages/Newsletter";
 import Campus from "./pages/Campus";
@@ -57,6 +58,7 @@ const App = () => {
                   <Route path="/academics/departments/horticulture" element={<Horticulture />} />
                   <Route path="/academics/departments/social-science" element={<SocialScience />} />
                   <Route path="/faculty" element={<Faculty />} />
+                  <Route path="/faculty/:name" element={<FacultyProfile />} />
                   <Route path="/students" element={<Students />} />
                   <Route path="/students/ward-counseling" element={<WardCounseling />} />
                   <Route path="/students/study-link" element={<StudyLink />} />

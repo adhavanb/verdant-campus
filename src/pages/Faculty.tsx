@@ -2,8 +2,9 @@ import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-faculty.jpg";
 import { Mail, Linkedin, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const facultyData = [
+export const facultyData = [
   {
     department: "Agronomy & Agro-Forestry",
     members: [
@@ -105,12 +106,27 @@ const facultyData = [
   }
 ];
 
-const getInitials = (name: string) => {
-  const parts = name.replace(/Dr\.|Mr\.|Mrs\./g, "").trim().split(" ");
-  if (parts.length > 1) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
+const facultyImages = import.meta.glob<{ default: string }>('@/assets/faculty/*.{jpg,jpeg,png,webp}', { eager: true });
+
+const imageList = Object.entries(facultyImages).map(([path, module]) => {
+  const filename = path.split('/').pop() || '';
+  const cleanFilename = filename.replace(/\.(jpg|jpeg|png|webp)$/i, '').replace(/Dr\.|Mr\.|Mrs\./gi, '').replace(/[^a-zA-Z]/g, '').toLowerCase();
+  return { cleanFilename, url: module.default };
+});
+
+export const getImage = (name: string) => {
+  let cleanName = name.replace(/Dr\.|Mr\.|Mrs\./gi, "").replace(/[^a-zA-Z]/g, "").toLowerCase();
+  
+  if (cleanName.includes("manickasundaram")) cleanName = cleanName.replace("manicka", "manika");
+  if (cleanName.includes("sakthivel")) cleanName = cleanName.replace("psakthivel", "ksakthivel");
+
+  let match = imageList.find(img => img.cleanFilename === cleanName);
+  if (!match) {
+    match = imageList.find(img => cleanName.includes(img.cleanFilename) || img.cleanFilename.includes(cleanName));
   }
-  return parts[0].substring(0, 2).toUpperCase();
+  
+  const seedName = encodeURIComponent(name.replace(/Dr\.|Mr\.|Mrs\./gi, "").trim());
+  return match?.url || `https://api.dicebear.com/7.x/initials/svg?seed=${seedName}&backgroundColor=e5e7eb&textColor=000000`;
 };
 
 const Faculty = () => (
@@ -129,7 +145,7 @@ const Faculty = () => (
     <section id="profiles" className="container mx-auto px-6 lg:px-10 py-24 space-y-32">
       {facultyData.map((dept, deptIndex) => (
         <div key={deptIndex} id={dept.department.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32">
-          
+
           <SectionReveal>
             <div className="flex items-center gap-4 mb-12">
               <div className="h-px bg-border flex-1 max-w-[50px] sm:max-w-[100px]" />
@@ -147,36 +163,38 @@ const Faculty = () => (
                   Profile Card Layout - Compact Version
                   Maintains the overlapping aesthetic but in a much smaller footprint.
                 */}
-                <div className="relative w-full group isolate flex items-center">
-                  
+                <div className="relative w-full group isolate flex flex-col items-center">
+
                   {/* Image Container (Background) */}
-                  <div className="w-[60%] aspect-[3/4] rounded-2xl overflow-hidden bg-agri-soft/30 shadow-md relative flex-shrink-0">
-                    <img 
-                      src={`https://api.dicebear.com/7.x/notionists/svg?seed=${member.name.replace(/[^a-zA-Z]+/g, "")}&backgroundColor=e2e8f0`} 
+                  <div className="w-[85%] sm:w-[75%] aspect-[4/5] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-agri-soft/30 shadow-md relative">
+                    <img
+                      src={getImage(member.name)}
                       alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
 
                   {/* Overlapping Info Card (Dark Panel) */}
-                  <div className="absolute right-0 w-[55%] bg-[#1a1a1a] rounded-2xl p-4 sm:p-5 shadow-xl transition-transform duration-500 group-hover:-translate-y-1 z-10">
-                    <h3 className="text-white font-bold text-sm leading-snug mb-1">
+                  <Link 
+                    to={`/faculty/${encodeURIComponent(member.name)}`}
+                    className="block w-[95%] sm:w-[90%] -mt-8 sm:-mt-12 relative bg-agri-deep rounded-2xl p-4 sm:p-5 shadow-xl transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl z-10 cursor-pointer"
+                  >
+                    <h3 className="text-white font-bold text-sm leading-snug mb-1 group-hover:text-agri-leaf transition-colors">
                       {member.name}
                     </h3>
                     <p className="text-[#a1a1aa] text-xs font-medium mb-3 pb-3 border-b border-white/10 leading-tight">
                       {member.role}
                     </p>
-                    
-                    <div className="flex gap-2">
-                      <button className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-agri-leaf hover:text-white transition-all duration-300">
-                         <Mail className="w-3.5 h-3.5" />
-                      </button>
-                      <button className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-agri-leaf hover:text-white transition-all duration-300">
-                         <BookOpen className="w-3.5 h-3.5" />
-                      </button>
+
+                    <div className="flex gap-2 mt-auto">
+                      <div className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-agri-leaf transition-all duration-300">
+                        <Mail className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-agri-leaf transition-all duration-300">
+                        <BookOpen className="w-3.5 h-3.5" />
+                      </div>
                     </div>
-                  </div>
+                  </Link>
 
                 </div>
               </div>
@@ -201,7 +219,7 @@ const Faculty = () => (
           <BookOpen className="w-8 h-8 text-agri-leaf" />
           <h3 className="font-heading text-2xl font-bold text-agri-deep">Books & Test Papers</h3>
         </div>
-        
+
         <div className="grid gap-4">
           {[
             {
