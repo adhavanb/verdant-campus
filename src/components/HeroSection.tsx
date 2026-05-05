@@ -4,7 +4,7 @@ import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 
-const slides = [
+const DEFAULT_SLIDES = [
   {
     image: hero1,
     title: "Cultivating Tomorrow's",
@@ -25,13 +25,23 @@ const slides = [
   },
 ];
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  slides?: Array<{
+    image: string;
+    title: string;
+    highlight: string;
+    subtitle: string;
+  }>;
+}
+
+const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
   const [current, setCurrent] = useState(0);
+  const slides = propSlides && propSlides.length > 0 ? propSlides : DEFAULT_SLIDES;
 
   useEffect(() => {
     const timer = setInterval(() => setCurrent((c) => (c + 1) % slides.length), 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">

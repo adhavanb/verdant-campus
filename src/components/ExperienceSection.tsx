@@ -47,7 +47,7 @@ const FloatingShape = ({
 const DarkProfileSection = ({
   id,
   content,
-  imageSrc,
+  imageSrc, // This can now be a dynamic URL
   linkTo,
   tagText,
   floatingLetter,
@@ -57,8 +57,8 @@ const DarkProfileSection = ({
   children,
 }: {
   id: string;
-  content: { name: string; role: string; message: string };
-  imageSrc: string;
+  content: { name: string; role: string; message: string; image_url?: string };
+  imageSrc: string; // The fallback local asset
   linkTo: string;
   tagText: string;
   floatingLetter: string;
@@ -75,9 +75,11 @@ const DarkProfileSection = ({
     offset: ["start end", "end start"],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 100]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -20]);
+
+  // Use the database image URL if provided, otherwise fallback to the local asset
+  const finalImage = content.image_url || imageSrc;
 
   return (
     <ExperienceSection id={id} className="relative">
@@ -87,25 +89,21 @@ const DarkProfileSection = ({
           style={{ y: bgY }}
         >
           <img
-            src={imageSrc}
+            src={finalImage}
             alt="Background"
-            className="w-full h-[120%] object-cover"
+            className="w-full h-[110%] object-cover"
           />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/80 to-slate-900/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40" />
       </div>
-
-      <FloatingShape className="w-[600px] h-[600px] -top-40 right-0 bg-emerald-500/20" delay={0} />
-      <FloatingShape className="w-[400px] h-[400px] bottom-0 left-0 bg-blue-500/10" delay={1.5} />
 
       <div ref={ref} className="max-w-7xl w-full relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         <motion.div
-          style={{ y: textY, opacity: textOpacity }}
+          style={{ y: textY }}
           className={reverse ? "lg:order-2" : "lg:order-1"}
         >
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -159,7 +157,7 @@ const DarkProfileSection = ({
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-[2.5rem] blur-2xl" />
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
               <img
-                src={imageSrc}
+                src={finalImage}
                 alt={content.name}
                 className="w-full h-[550px] object-cover"
               />
@@ -193,7 +191,7 @@ const DarkProfileSection = ({
 };  
 
 interface FounderSectionProps {
-  content: { name: string; role: string; message: string; };
+  content: { name: string; role: string; message: string; image_url?: string };
 }
 
 const FounderSection = ({ content }: FounderSectionProps) => {
@@ -213,7 +211,7 @@ const FounderSection = ({ content }: FounderSectionProps) => {
 };
 
 interface ChairpersonSectionProps {
-  content: { name: string; role: string; message: string; };
+  content: { name: string; role: string; message: string; image_url?: string };
 }
 
 const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
@@ -233,7 +231,7 @@ const ChairpersonSection = ({ content }: ChairpersonSectionProps) => {
 };
 
 interface SecretarySectionProps {
-  content: { name: string; role: string; message: string; };
+  content: { name: string; role: string; message: string; image_url?: string };
 }
 
 const SecretarySection = ({ content }: SecretarySectionProps) => {
@@ -253,7 +251,7 @@ const SecretarySection = ({ content }: SecretarySectionProps) => {
 };
 
 interface PrincipalSectionProps {
-  content: { name: string; role: string; message: string; };
+  content: { name: string; role: string; message: string; image_url?: string };
 }
 
 const PrincipalSection = ({ content }: PrincipalSectionProps) => {
@@ -272,6 +270,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
       badgeSubtitle="Guiding since 2013"
       reverse={false}
     >
+
       <motion.div
         ref={ref}
         className="flex flex-wrap gap-4 mt-8"

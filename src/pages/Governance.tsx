@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Users, Landmark, BookOpenCheck, ShieldCheck } from "lucide-react";
 import {
@@ -7,13 +8,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import PageHero from "@/components/PageHero";
+import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/page-governance.jpg";
+
 import m1 from "@/assets/member-1.jpg";
 import m2 from "@/assets/member-2.jpg";
 import m3 from "@/assets/member-3.jpg";
 import m4 from "@/assets/member-4.jpg";
 
-const advisory = [
+const DEFAULT_ADVISORY = [
   { 
     name: "Dr. C. Ramasamy", 
     title: "Former Vice Chancellor, Tamil Nadu Agricultural University", 
@@ -28,61 +31,12 @@ const advisory = [
     gradient: "from-purple-500 to-indigo-700",
     description: "Dr. P.G. Chengappa is a leading agricultural economist and former Vice-Chancellor of the University of Agricultural Sciences, Bengaluru. A policy expert in agri-business and trade, he has served as a visiting professor at renowned universities including Reading, Wales, Iowa State, and Purdue, and was honored as a National Professor by ICAR. He has published over 100 research papers and held key leadership roles in professional bodies such as the Indian Society of Agricultural Economics. He has also served as a consultant to major international organizations, including IFPRI, FAO, and IRRI, and as an independent director in prominent agri-business companies."
   },
-  { 
-    name: "Dr.S.Prabhukumar", 
-    title: "Former Director, ATARI- ICAR, Benagluru&Ludhiana", 
-    img: m3, 
-    gradient: "from-amber-500 to-orange-600",
-    description: "Dr. S. Prabukumar is a former Director of ATARI, ICAR (Bangalore and Ludhiana), with a Ph.D. in Agricultural Extension. He has overseen Krishi Vigyan Kendras (KVKs) across 11 states and played a key role in strengthening agricultural extension systems.During his tenure, he established 42 new KVKs, with several receiving national and zonal Best KVK awards. A distinguished academic, he has earned multiple honors including University Gold Medal, prestigious subject medals, and Fellowship of the Society of Extension Education."
-  },
-  { 
-    name: "Dr.V.Puhazhendhi", 
-    title: "Former Professor, Konkuk University, Seoul, South Korea", 
-    img: m4, 
-    gradient: "from-rose-500 to-pink-700",
-    description: "Dr. Puhazhendhi holds a Ph.D. in Agricultural Economics and is an independent consultant in development economics. He has served as a Professor at Konkuk University, Seoul, and spent over 25 years with NABARD.He has worked as a consultant for leading international organizations, including IFPRI (Washington), UNDP (Kuala Lumpur), IFAD, and CIDA, contributing to major global development and agricultural projects.."
-  },
 ];
 
-const governingCouncil = [
+const DEFAULT_COUNCIL = [
   { name: "Mrs. Kasturi Priya Krupakar Murali", role: "Chairperson", designation: "Secretary, AJKKSCT" },
   { name: "Dr. S. Krupakar Murali", role: "Member", designation: "Director of Research, AJKKSCT" },
   { name: "Dr. R. P. Murthy", role: "Member", designation: "M.B.B.S., Arakankottai" },
-  { name: "T.N. Ramachandran", role: "Member", designation: "Chartered Accountant, Komarapalayam" },
-  { name: "Mr. N. Myilsamy", role: "Member", designation: "Whole Time Director, Numax Foods Pvt. Ltd., Annur" },
-  { name: "Mr. S. Chinnasamy", role: "Member", designation: "Joint Director of Agriculture, Erode" },
-  { name: "Dr. P. Alagesan", role: "Member", designation: "Senior Scientist and Head, KVK, Gobichettipalayam" },
-  { name: "Dr. P. G. Chengappa", role: "Member", designation: "Former Vice Chancellor, UAS, Bengaluru" },
-  { name: "Dr. V. Puhazhendhi", role: "Member", designation: "Former Professor, Konkuk University" },
-  { name: "Dr. J. S. Kennedy", role: "Member", designation: "Dean, SPGS, TNAU, Coimbatore" },
-  { name: "Dr. M. Kalyanasundaram", role: "Member Secretary", designation: "Principal, JKKMCAS" },
-];
-
-const boardOfStudies = [
-  { name: "Dr. M. Kalyanasundaram", role: "Chairman", designation: "Principal" },
-  { name: "Member Secretary", role: "Member Secretary", designation: "Senior most Assistant Professor" },
-  { name: "Heads of Departments", role: "Members", designation: "All HODs" },
-  { name: "Assistant Professor (Senior most)", role: "Members", designation: "Assistant Professor (Senior most)" },
-  { name: "Assistant Professor (Senior most)", role: "Members", designation: "Assistant Professor (Senior most)" },
-  { name: "External Expert 1", role: "External Expert", designation: "Subject Expert" },
-  { name: "External Expert 2", role: "External Expert", designation: "Academic Expert" },
-];
-
-const womenCommittee = [
-  { name: "Chairperson", role: "Chairperson", designation: "Secretary, JKKM Institutions" },
-  { name: "One Head of Departments", role: "Member", designation: "Women" },
-  { name: "One Staff Advisor", role: "Member", designation: "Women" },
-  { name: "One Assistant Professor", role: "Member", designation: "Women" },
-  { name: "One Non-teaching Staff", role: "Member", designation: "Women" },
-  { name: "Four Students", role: "Members", designation: "One from each year (Women)" },
-  { name: "One External Member", role: "External Member", designation: "Women" },
-];
-
-const sections = [
-  { id: "advisory", icon: Users, label: "Advisory Committee" },
-  { id: "council", icon: Landmark, label: "Governing Council" },
-  { id: "bos", icon: BookOpenCheck, label: "Board of Studies" },
-  { id: "icc", icon: ShieldCheck, label: "Prevention of Women Sexual Harassment Committee" },
 ];
 
 const MemberTable = ({ data }: { data: { name: string; role: string; designation?: string }[] }) => (
@@ -96,7 +50,7 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
         </tr>
       </thead>
       <tbody>
-        {data.map((m, i) => (
+        {data?.map((m, i) => (
           <tr key={m.name} className="border-t border-border/40 hover:bg-agri-soft/30 transition-colors">
             <td className="px-6 py-4 text-sm text-muted-foreground font-mono">{String(i + 1).padStart(2, "0")}</td>
             <td className="px-6 py-4 font-semibold text-agri-deep">{m.name}</td>
@@ -109,17 +63,47 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
 );
 
 const Governance = () => {
+  const [page, setPage] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchPage() {
+      const { data } = await supabase.from("pages").select("*").eq("slug", "governance").maybeSingle();
+      if (data) setPage(data);
+      setLoading(false);
+    }
+    fetchPage();
+  }, []);
+
+  if (loading) {
+    return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
+  }
+
+  const body = page?.body || {};
+  
+  // Merge with defaults or provide empty arrays
+  const advisory = body.advisory || DEFAULT_ADVISORY;
+  const governingCouncil = body.governingCouncil || DEFAULT_COUNCIL;
+  const boardOfStudies = body.boardOfStudies || [];
+  const womenCommittee = body.womenCommittee || [];
+
+  const sections = [
+    { id: "advisory", icon: Users, label: "Advisory Committee" },
+    { id: "council", icon: Landmark, label: "Governing Council" },
+    { id: "bos", icon: BookOpenCheck, label: "Board of Studies" },
+    { id: "icc", icon: ShieldCheck, label: "Prevention of Women Sexual Harassment Committee" },
+  ];
+
   return (
     <>
       <PageHero
-        eyebrow="Leadership & Oversight"
-        title="Governance"
-        subtitle="The committees, councils and boards that uphold transparency, accountability and academic excellence at JKKMCAS."
-        image={heroImg}
+        eyebrow={page?.hero_eyebrow || "Leadership & Oversight"}
+        title={page?.title || "Governance"}
+        subtitle={page?.hero_subtitle || "The committees, councils and boards that uphold transparency, accountability and academic excellence at JKKMCAS."}
+        image={page?.hero_image_url || heroImg}
         quickLinks={sections.map((s) => ({ label: s.label, href: `#${s.id}` }))}
       />
 
-      {/* ───────── ADVISORY COMMITTEE ───────── */}
       <section id="advisory" className="py-16 lg:py-20 bg-gradient-to-b from-background to-agri-soft/20">
         <div className="container mx-auto px-6 lg:px-10">
           <motion.div
@@ -138,7 +122,7 @@ const Governance = () => {
           </motion.div>
 
           <div className="flex flex-col gap-8 lg:gap-12">
-            {advisory.map((m, i) => (
+            {advisory?.map((m: any, i: number) => (
               <motion.div
                 key={m.name}
                 initial={{ opacity: 0, y: 30 }}
@@ -149,20 +133,26 @@ const Governance = () => {
                   i % 2 === 1 ? "md:flex-row-reverse" : ""
                 }`}
               >
-                {/* Image */}
                 <div className="flex-shrink-0 w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden shadow-xl ring-4 ring-white/50">
                   <img
-                    src={m.img}
+                    src={m.image_url || m.img || m.photo_url || `https://api.dicebear.com/7.x/initials/svg?seed=${m.name}`}
                     alt={m.name}
                     className="w-full h-full object-cover"
                   />
                 </div>
-
-                {/* Content */}
-                <div className={`flex-1 p-6 md:p-8 rounded-2xl bg-gradient-to-br ${m.gradient} text-white shadow-lg`}>
-                  <h3 className="text-xl md:text-2xl font-bold">{m.name}</h3>
-                  <p className="text-sm opacity-80 mt-1 mb-4">{m.title}</p>
-                  <p className="text-sm md:text-base leading-relaxed opacity-90">
+                <div 
+                  className={`flex-1 p-6 md:p-10 rounded-[2rem] shadow-2xl text-white transition-all duration-500 hover:scale-[1.02] ${
+                    i === 0 ? "bg-[#10B981]" : // Emerald
+                    i === 1 ? "bg-[#8B5CF6]" : // Violet
+                    i === 2 ? "bg-[#F97316]" : // Orange
+                    "bg-[#EC4899]"             // Rose
+                  }`}
+                >
+                  <h3 className="text-2xl md:text-3xl font-bold mb-2">{m.name}</h3>
+                  <p className="text-white/90 font-medium text-sm md:text-base mb-6 border-b border-white/20 pb-4">
+                    {m.title}
+                  </p>
+                  <p className="text-sm md:text-base leading-relaxed text-white/95 font-medium">
                     {m.description}
                   </p>
                 </div>
@@ -171,7 +161,7 @@ const Governance = () => {
           </div>
         </div>
       </section>
-      {/* ───────── GOVERNING COUNCIL ───────── */}
+
       <section id="council" className="relative py-20 lg:py-24 bg-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-5xl">
           <motion.div
@@ -188,18 +178,19 @@ const Governance = () => {
               Governing Council
             </h2>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <MemberTable data={governingCouncil} />
-          </motion.div>
+          {governingCouncil.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <MemberTable data={governingCouncil} />
+            </motion.div>
+          )}
         </div>
       </section>
 
-      {/* ───────── BOARD OF STUDIES ───────── */}
       <section id="bos" className="relative py-20 lg:py-28 bg-gradient-to-b from-agri-soft/30 to-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div
@@ -227,12 +218,15 @@ const Governance = () => {
               </p>
               <p className="text-sm font-semibold text-agri-deep mt-4">The Composition of the BoS is given below:</p>
             </div>
-            <MemberTable data={boardOfStudies} />
+            {boardOfStudies.length > 0 ? (
+              <MemberTable data={boardOfStudies} />
+            ) : (
+              <p className="text-center py-8 text-muted-foreground italic">Board of Studies details will be updated soon.</p>
+            )}
           </div>
         </div>
       </section>
 
-      {/* ───────── PREVENTION OF WOMEN SEXUAL HARASSMENT COMMITTEE ───────── */}
       <section id="icc" className="relative py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div
@@ -256,7 +250,11 @@ const Governance = () => {
                 Composition of the Committee for prevention of Sexual Harassment of Women at Workplace:
               </p>
             </div>
-            <MemberTable data={womenCommittee} />
+            {womenCommittee.length > 0 ? (
+              <MemberTable data={womenCommittee} />
+            ) : (
+              <p className="text-center py-8 text-muted-foreground italic">Committee details will be updated soon.</p>
+            )}
           </div>
         </div>
       </section>

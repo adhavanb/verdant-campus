@@ -1,43 +1,34 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
-import PageHero from "@/components/PageHero";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
-interface OrderDoc {
-  title: string;
-  subtitle: string;
-  tag: string;
-  href: string;
-}
-
-const orders: OrderDoc[] = [
-  {
-    tag: "G.O.",
-    title: "Government Order",
-    subtitle: "Official permission from the Government of Tamil Nadu authorising the establishment of the institution.",
-    href: "/pdfs/government-order.pdf",
-  },
-  {
-    tag: "MOU",
-    title: "Memorandum of Understanding",
-    subtitle: "Strategic agreement defining academic collaboration, research partnerships and shared resources.",
-    href: "/pdfs/mou.pdf",
-  },
-  {
-    tag: "AFFL.",
-    title: "Affiliation Order",
-    subtitle: "Formal affiliation issued by Tamil Nadu Agricultural University recognising the B.Sc. (Hons.) programme.",
-    href: "/pdfs/affiliation.pdf",
-  },
-  {
-    tag: "ICAR",
-    title: "ICAR Approval",
-    subtitle: "Indian Council of Agricultural Research accreditation confirming national-level academic standards.",
-    href: "/pdfs/icar-approval.pdf",
-  },
-];
-
 const ApprovalOrders = () => {
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      const { data: result } = await supabase.from("pages").select("*").eq("slug", "approval-orders").maybeSingle();
+      if (result) {
+        setData(result);
+      }
+      setLoading(false);
+    };
+    fetchOrders();
+  }, []);
+
+  if (loading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+
+  const orders = data?.body?.orders || [];
+  const hero = {
+    eyebrow: data?.hero_eyebrow || "Official Documents",
+    title: data?.title || "Verified & Accredited",
+    subtitle: data?.hero_subtitle || "Every order below is publicly accessible. Click any card to view or download the original PDF."
+  };
   return (
     <>
 
@@ -55,13 +46,13 @@ const ApprovalOrders = () => {
             className="text-center max-w-2xl mx-auto mb-16"
           >
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
-              Official Documents
+              {hero.eyebrow}
             </p>
             <h2 className="font-heading font-black text-4xl lg:text-5xl text-agri-deep mb-4">
-              Verified & Accredited
+              {hero.title}
             </h2>
             <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
-              Every order below is publicly accessible. Click any card to view or download the original PDF.
+              {hero.subtitle}
             </p>
           </motion.div>
 

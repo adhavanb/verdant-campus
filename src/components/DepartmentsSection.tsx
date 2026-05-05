@@ -6,17 +6,50 @@ import deptPest from "../assets/dept-pest.jpg";
 import deptHorti from "../assets/dept-horti.jpg";
 import deptSocial from "../assets/dept-social.jpg";
 import deptBreeding from "../assets/improve.jpg";
+import { supabase } from "@/integrations/supabase/client";
 
-const departments = [
-  { name: "Crop Management", image: deptCrop },
-  { name: "Crop Improvement", image: deptBreeding },
-  { name: "Crop Protection", image: deptPest },
-  { name: "Horticulture", image: deptHorti },
-  { name: "Social Science", image: deptSocial },
-  { name: "Research Lab", image: deptLab },
-];
+const LOCAL_IMAGES: Record<string, string> = {
+  "Crop Management": deptCrop,
+  "Crop Improvement": deptBreeding,
+  "Crop Protection": deptPest,
+  "Horticulture": deptHorti,
+  "Social Science": deptSocial,
+  "Research Lab": deptLab,
+};
 
-const DepartmentsSection = () => {
+interface DepartmentsSectionProps {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const DepartmentsSection = ({ 
+  eyebrow: propEyebrow, 
+  title: propTitle, 
+  subtitle: propSubtitle 
+}: DepartmentsSectionProps) => {
+  const eyebrow = propEyebrow || "Our Departments";
+  const title = propTitle || "Centers of Excellence";
+  const subtitle = propSubtitle || "Six interconnected pillars driving innovation in agricultural sciences.";
+  const [departments, setDepartments] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchDepts = async () => {
+      const { data } = await supabase.from("departments").select("name").order("sort_order");
+      if (data) {
+        const list = data.map(d => ({
+          name: d.name,
+          image: LOCAL_IMAGES[d.name] || deptCrop
+        }));
+        // Add Research Lab as 6th pillar if not already there
+        if (!list.find(d => d.name === "Research Lab")) {
+          list.push({ name: "Research Lab", image: deptLab });
+        }
+        setDepartments(list);
+      }
+    };
+    fetchDepts();
+  }, []);
   const [hovered, setHovered] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [size, setSize] = useState({ orbit: 160, item: 160 });
@@ -61,13 +94,17 @@ const DepartmentsSection = () => {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-3">
-            Our Departments
+            {eyebrow}
           </p>
           <h2 className="font-heading font-bold text-3xl md:text-5xl mb-4 text-white">
-            Centers of <span className="text-gradient-gold">Excellence</span>
+            {title.includes("Excellence") ? (
+              <>
+                {title.split("Excellence")[0]} <span className="text-gradient-gold">Excellence</span>
+              </>
+            ) : title}
           </h2>
           <p className="text-lg text-white/70">
-            Six interconnected pillars driving innovation in agricultural sciences.
+            {subtitle}
           </p>
         </motion.div>
 
@@ -114,7 +151,7 @@ const DepartmentsSection = () => {
               }}
             />
 
-            {/* Center node — FIXED: was size.item * 0 */}
+            {/* Center node */}
             <motion.div
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
@@ -131,7 +168,7 @@ const DepartmentsSection = () => {
               <div className="px-4">
                 <p className="text-accent text-[10px] font-heading tracking-[0.2em] uppercase mb-1">JKKMCAS</p>
                 <p className="text-white font-heading font-bold text-sm leading-tight">
-                  Centers of<br />Excellence
+                  {title.split(" ").slice(0, 2).join(" ")}<br />{title.split(" ").slice(2).join(" ")}
                 </p>
               </div>
             </motion.div>

@@ -117,10 +117,12 @@ export type Database = {
           department_id: string | null
           designation: string | null
           email: string | null
+          experience: string | null
           id: string
           name: string
           phone: string | null
           photo_url: string | null
+          profile_details: Json
           publications: Json
           slug: string
           sort_order: number
@@ -132,10 +134,12 @@ export type Database = {
           department_id?: string | null
           designation?: string | null
           email?: string | null
+          experience?: string | null
           id?: string
           name: string
           phone?: string | null
           photo_url?: string | null
+          profile_details?: Json
           publications?: Json
           slug: string
           sort_order?: number
@@ -147,10 +151,12 @@ export type Database = {
           department_id?: string | null
           designation?: string | null
           email?: string | null
+          experience?: string | null
           id?: string
           name?: string
           phone?: string | null
           photo_url?: string | null
+          profile_details?: Json
           publications?: Json
           slug?: string
           sort_order?: number

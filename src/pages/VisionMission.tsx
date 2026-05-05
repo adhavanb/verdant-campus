@@ -1,12 +1,15 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, Target, Trophy } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { supabase } from "@/integrations/supabase/client";
+import heroImg from "@/assets/page-academics.jpg"; // Using a generic fallback
 
 import vm1 from "@/assets/vm-1.jpg";
 import vm2 from "@/assets/vm-2.jpg";
 import vm3 from "@/assets/vm-3.jpg";
 
-const pillars = [
+const DEFAULT_PILLARS = [
   {
     icon: Eye,
     title: "Vision",
@@ -25,19 +28,47 @@ const pillars = [
 ];
 
 const VisionMission = () => {
+  const [page, setPage] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchPage() {
+      const { data } = await supabase.from("pages").select("*").eq("slug", "vision-mission").maybeSingle();
+      if (data) setPage(data);
+      setLoading(false);
+    }
+    fetchPage();
+  }, []);
+
+  if (loading) {
+    return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
+  }
+
+  const body = page?.body || {};
+  const pillarsData = body.pillars || [];
+  
+  // Map icons back to the dynamic data
+  const icons = [Eye, Target, Trophy];
+  const pillars = pillarsData.length > 0 
+    ? pillarsData.map((p: any, i: number) => ({ ...p, icon: icons[i % icons.length] }))
+    : DEFAULT_PILLARS;
+
   return (
     <>
-
+      <PageHero
+        eyebrow={page?.hero_eyebrow || "Our Mission"}
+        title={page?.title || "Sowing knowledge. Reaping impact."}
+        subtitle={page?.hero_subtitle || "Committed to fostering lifelong learning and intellectual growth in agricultural sciences."}
+        image={page?.hero_image_url || heroImg}
+      />
 
       <section className="relative py-24 lg:py-32 overflow-hidden">
-        {/* Background depth */}
         <div className="absolute inset-0 bg-gradient-to-br from-background via-agri-soft/40 to-background" />
         <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full bg-agri-leaf/10 blur-3xl" />
         <div className="absolute -bottom-40 -right-40 w-[32rem] h-[32rem] rounded-full bg-agri-yellow/10 blur-3xl" />
 
         <div className="container relative mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* LEFT — text pillars */}
             <div className="lg:col-span-7 space-y-8">
               <motion.div
                 initial={{ opacity: 0, x: -40 }}
@@ -88,15 +119,12 @@ const VisionMission = () => {
               </div>
             </div>
 
-            {/* RIGHT — image collage */}
             <div className="lg:col-span-5 relative h-[520px] lg:h-[640px]">
               <motion.div
                 initial={{ opacity: 0, scale: 0.85, y: 40 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                animate={{ y: [0, -10, 0] }}
-                style={{ animation: "" }}
                 className="absolute top-0 left-4 lg:left-0 w-[60%] aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(5,80,40,0.25)] z-10"
               >
                 <img src={vm1} alt="Hands holding seedlings" loading="lazy" className="w-full h-full object-cover" />
@@ -109,7 +137,6 @@ const VisionMission = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-16 right-0 w-[58%] aspect-square rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(5,80,40,0.25)] z-20"
-                style={{ animationDelay: "1.5s" }}
               >
                 <img src={vm2} alt="Scientist examining crops" loading="lazy" className="w-full h-full object-cover" />
               </motion.div>
@@ -124,7 +151,6 @@ const VisionMission = () => {
                 <img src={vm3} alt="Aerial view of fields" loading="lazy" className="w-full h-full object-cover" />
               </motion.div>
 
-              {/* Floating gold accent */}
               <motion.div
                 animate={{ y: [0, -14, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}

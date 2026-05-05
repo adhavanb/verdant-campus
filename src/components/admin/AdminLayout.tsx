@@ -2,7 +2,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import {
   LayoutDashboard, FileText, GraduationCap, Users, Newspaper,
-  Image, FileWarning, Settings, LogOut, Mail
+  Image, FileWarning, Settings, LogOut, Mail, BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -11,6 +11,7 @@ const links = [
   { to: "/admin/pages", icon: FileText, label: "Pages" },
   { to: "/admin/departments", icon: GraduationCap, label: "Departments" },
   { to: "/admin/faculty", icon: Users, label: "Faculty" },
+  { to: "/admin/academics", icon: BookOpen, label: "Academics Page" },
   { to: "/admin/news", icon: Newspaper, label: "News & Newsletter" },
   { to: "/admin/gallery", icon: Image, label: "Campus Gallery" },
   { to: "/admin/tenders", icon: FileWarning, label: "Tenders" },

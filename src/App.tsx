@@ -20,11 +20,7 @@ import Campus from "./pages/Campus";
 import Tender from "./pages/Tender";
 import Contact from "./pages/Contact";
 import CoCurricular from "./pages/CoCurricular";
-import CropManagement from "./pages/departments/CropManagement";
-import CropImprovement from "./pages/departments/CropImprovement";
-import CropProtection from "./pages/departments/CropProtection";
-import Horticulture from "./pages/departments/Horticulture";
-import SocialScience from "./pages/departments/SocialScience";
+import DepartmentProfile from "./pages/DepartmentProfile";
 import WardCounseling from "./pages/students/WardCounseling";
 import StudyLink from "./pages/students/StudyLink";
 import NotFound from "./pages/NotFound";
@@ -41,6 +37,7 @@ import AdminGallery from "./pages/admin/Gallery";
 import AdminTenders from "./pages/admin/Tenders";
 import AdminMessages from "./pages/admin/Messages";
 import AdminSettings from "./pages/admin/Settings";
+import AdminAcademics from "./pages/admin/Academics";
 
 const queryClient = new QueryClient();
 
@@ -66,11 +63,7 @@ const App = () => {
                     <Route path="/governance" element={<Governance />} />
                     <Route path="/academics" element={<Academics />} />
                     <Route path="/academics/co-curricular" element={<CoCurricular />} />
-                    <Route path="/academics/departments/crop-management" element={<CropManagement />} />
-                    <Route path="/academics/departments/crop-improvement" element={<CropImprovement />} />
-                    <Route path="/academics/departments/crop-protection" element={<CropProtection />} />
-                    <Route path="/academics/departments/horticulture" element={<Horticulture />} />
-                    <Route path="/academics/departments/social-science" element={<SocialScience />} />
+                    <Route path="/academics/departments/:slug" element={<DepartmentProfile />} />
                     <Route path="/faculty" element={<Faculty />} />
                     <Route path="/faculty/:name" element={<FacultyProfile />} />
                     <Route path="/students" element={<Students />} />
@@ -93,6 +86,7 @@ const App = () => {
                       <Route path="/admin/tenders" element={<AdminTenders />} />
                       <Route path="/admin/messages" element={<AdminMessages />} />
                       <Route path="/admin/settings" element={<AdminSettings />} />
+                      <Route path="/admin/academics" element={<AdminAcademics />} />
                     </Route>
                   </Route>
                   <Route path="*" element={<NotFound />} />

@@ -36,7 +36,13 @@ export default function ImageUpload({ value, onChange, bucket = "public-media", 
   return (
     <div className="space-y-2">
       {value && bucket === "public-media" && (
-        <img src={value} alt="" className="h-32 w-auto rounded-lg border object-cover" />
+        value.toLowerCase().endsWith(".pdf") ? (
+          <a href={value} target="_blank" rel="noreferrer" className="text-sm font-semibold text-agri-primary hover:underline block pb-2">
+            View Current PDF
+          </a>
+        ) : (
+          <img src={value} alt="" className="h-32 w-auto rounded-lg border object-cover" />
+        )
       )}
       {value && bucket === "tender-files" && (
         <a href={value} target="_blank" rel="noreferrer" className="text-sm text-primary underline">View current file</a>

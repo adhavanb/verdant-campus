@@ -96,15 +96,39 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
 @layer base {
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    min-height: 100vh;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+
+  /* Premium Stylized Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary/30 rounded-full border-2 border-background transition-colors;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary/60;
   }
 }
 
@@ -235,7 +259,4 @@
   100% { transform: translateX(-50%); }
 }
 
-/* Hide native cursor on desktop (custom cursor system) */
-@media (hover: hover) and (pointer: fine) {
-  .custom-cursor-enabled, .custom-cursor-enabled *, .custom-cursor-enabled *::before, .custom-cursor-enabled *::after { cursor: none !important; }
-}
+

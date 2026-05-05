@@ -2,23 +2,31 @@ import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X } from "lucide-react";
-
-const NOTICE_IMAGE = "/news.jpeg";
-const STORAGE_KEY = "notice-viewer-seen-v2";
+import { supabase } from "@/integrations/supabase/client";
 
 const NotificationDrawer = () => {
   const [open, setOpen] = useState(false);
+  const [config, setConfig] = useState<{ image_url: string; enabled: boolean } | null>(null);
 
-  // Auto-open once
   useEffect(() => {
-    if (!localStorage.getItem(STORAGE_KEY)) {
+    const fetchConfig = async () => {
+      const { data } = await supabase.from("settings").select("value").eq("key", "popup_notice").maybeSingle();
+      if (data?.value) {
+        setConfig(data.value as { image_url: string; enabled: boolean });
+      }
+    };
+    fetchConfig();
+  }, []);
+
+  // Auto-open on every load if enabled
+  useEffect(() => {
+    if (config?.enabled) {
       const t = setTimeout(() => {
         setOpen(true);
-        localStorage.setItem(STORAGE_KEY, "1");
       }, 1200);
       return () => clearTimeout(t);
     }
-  }, []);
+  }, [config]);
 
   // Lock body scroll + ESC to close
   useEffect(() => {
@@ -34,6 +42,8 @@ const NotificationDrawer = () => {
   }, [open]);
 
   const close = useCallback(() => setOpen(false), []);
+
+  if (!config?.enabled || !config?.image_url) return null;
 
   return (
     <>
@@ -96,7 +106,7 @@ const NotificationDrawer = () => {
                   </motion.button>
 
                   <motion.img
-                    src={NOTICE_IMAGE}
+                    src={config.image_url}
                     alt="Latest college notice"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

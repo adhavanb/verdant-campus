@@ -6,49 +6,46 @@ import f3 from "../assets/facility-3.jpg";
 import f4 from "../assets/facility-4.jpg";
 import f5 from "../assets/facility-5.jpg";
 import f6 from "../assets/facility-6.jpg";
-const facilities = [
-  {
-    image: f1,
-    title: "Research Farms",
-    desc: "100+ acres of experimental fields",
-  },
-  {
-    image: f2,
-    title: "Modern Laboratories",
-    desc: "State-of-the-art research equipment",
-  },
-  {
-    image: f3,
-    title: "Central Library",
-    desc: "50,000+ volumes and digital resources",
-  },
-  {
-    image: f4,
-    title: "Sports Complex",
-    desc: "Indoor and outdoor sports facilities",
-  },
-  {
-    image: f5,
-    title: "Hostel Facilities",
-    desc: "Comfortable accommodation for students",
-  },
-  {
-    image: f6,
-    title: "Transport",
-    desc: "1000+ seating capacity event hall",
-  },
+const LOCAL_IMAGES = [f1, f2, f3, f4, f5, f6];
+
+const DEFAULT_FACILITIES = [
+  { title: "Research Farms", desc: "100+ acres of experimental fields" },
+  { title: "Modern Laboratories", desc: "State-of-the-art research equipment" },
+  { title: "Central Library", desc: "50,000+ volumes and digital resources" },
+  { title: "Sports Complex", desc: "Indoor and outdoor sports facilities" },
+  { title: "Hostel Facilities", desc: "Comfortable accommodation for students" },
+  { title: "Transport", desc: "1000+ seating capacity event hall" },
 ];
 
-const InfrastructureSection = () => (
+interface InfrastructureSectionProps {
+  items?: Array<{ title: string; desc: string }>;
+  eyebrow?: string;
+  title?: string;
+}
+
+const InfrastructureSection = ({ 
+  items: propItems,
+  eyebrow: propEyebrow,
+  title: propTitle
+}: InfrastructureSectionProps) => {
+  const facilities = propItems && propItems.length > 0 ? propItems : DEFAULT_FACILITIES;
+  const eyebrow = propEyebrow || "World-Class Facilities";
+  const title = propTitle || "Our Infrastructure";
+
+  return (
   <section id="infrastructure" className="py-24" style={{ background: "var(--gradient-section)" }}>
     <div className="container mx-auto px-4">
       <ScrollReveal>
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
-            World-Class Facilities
+            {eyebrow}
           </p>
           <h2 className="font-heading font-bold text-3xl md:text-5xl text-foreground">
-            Our <span className="text-gradient-green">Infrastructure</span>
+            {title.includes("Infrastructure") ? (
+              <>
+                {title.split("Infrastructure")[0]} <span className="text-gradient-green">Infrastructure</span>
+              </>
+            ) : title}
           </h2>
         </div>
       </ScrollReveal>
@@ -61,7 +58,7 @@ const InfrastructureSection = () => (
               className="relative rounded-xl overflow-hidden group cursor-pointer h-72"
             >
               <img
-                src={item.image}
+                src={LOCAL_IMAGES[i % LOCAL_IMAGES.length]}
                 alt={item.title}
                 loading="lazy"
                 width={600}
@@ -83,6 +80,7 @@ const InfrastructureSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default InfrastructureSection;

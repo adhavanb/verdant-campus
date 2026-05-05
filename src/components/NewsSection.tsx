@@ -1,45 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Calendar, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-
-const newsItems = [
-  {
-    title: "Annual Agricultural Research Symposium 2025",
-    date: "March 20, 2025",
-    description: "Join leading researchers and scientists for our annual symposium on sustainable agriculture practices.",
-    category: "Event",
-  },
-  {
-    title: "New Biotechnology Lab Inaugurated",
-    date: "February 15, 2025",
-    description: "State-of-the-art biotechnology research laboratory equipped with advanced gene-editing facilities.",
-    category: "News",
-  },
-  {
-    title: "Campus Placement: 95% Students Placed",
-    date: "January 28, 2025",
-    description: "Record-breaking placement season with top agri-tech companies visiting our campus.",
-    category: "Achievement",
-  },
-  {
-    title: "International Collaboration with Netherlands",
-    date: "January 10, 2025",
-    description: "MOU signed with Wageningen University for joint research on precision agriculture.",
-    category: "News",
-  },
-  {
-    title: "Farmers' Field Day 2025",
-    date: "December 12, 2024",
-    description: "Hands-on demonstrations of new crop varieties and sustainable farming techniques for local farmers.",
-    category: "Event",
-  },
-  {
-    title: "Best Agri-University Award",
-    date: "November 5, 2024",
-    description: "Recognized as one of India's top agricultural institutions for research excellence and innovation.",
-    category: "Achievement",
-  },
-];
+import { supabase } from "@/integrations/supabase/client";
 
 const categoryColors: Record<string, string> = {
   Event: "bg-secondary/20 text-secondary border-secondary/30",
@@ -47,7 +9,28 @@ const categoryColors: Record<string, string> = {
   Achievement: "bg-primary/20 text-primary-foreground border-primary/30",
 };
 
-const NewsSection = () => {
+interface NewsSectionProps {
+  eyebrow?: string;
+  title?: string;
+}
+
+const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProps) => {
+  const eyebrow = propEyebrow || "Stay Updated";
+  const title = propTitle || "News & Events";
+  const [items, setItems] = React.useState<any[]>([]);
+
+  React.useEffect(() => {
+    const fetchNews = async () => {
+      const { data } = await supabase
+        .from("news_events")
+        .select("*")
+        .eq("published", true)
+        .order("issue_date", { ascending: false })
+        .limit(6);
+      if (data) setItems(data);
+    };
+    fetchNews();
+  }, []);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -104,10 +87,14 @@ const NewsSection = () => {
           className="text-center max-w-2xl mx-auto mb-12"
         >
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
-            Stay Updated
+            {eyebrow}
           </p>
           <h2 className="font-heading font-bold text-3xl md:text-5xl text-foreground">
-            News & <span className="text-gradient-green">Events</span>
+            {title.includes("Events") ? (
+              <>
+                {title.split("Events")[0]} <span className="text-gradient-green">Events</span>
+              </>
+            ) : title}
           </h2>
         </motion.div>
 
@@ -135,9 +122,9 @@ const NewsSection = () => {
           className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 px-2 scrollbar-hide"
           style={{ scrollbarWidth: "none" }}
         >
-          {newsItems.map((item, i) => (
+          {items.map((item, i) => (
             <motion.article
-              key={item.title}
+              key={item.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -148,20 +135,20 @@ const NewsSection = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
               <div className="relative flex items-center justify-between mb-4">
                 <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.category]}`}
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.vol_label] || categoryColors.News}`}
                 >
-                  {item.category}
+                  {item.vol_label || "News"}
                 </span>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Calendar className="w-3 h-3" />
-                  {item.date}
+                  {item.issue_date && new Date(item.issue_date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}
                 </div>
               </div>
               <h3 className="relative font-heading font-semibold text-lg text-foreground mb-3 leading-snug">
                 {item.title}
               </h3>
               <p className="relative text-sm text-muted-foreground flex-1 mb-4 leading-relaxed">
-                {item.description}
+                {item.summary}
               </p>
               <div className="relative flex items-center gap-1 text-sm text-secondary font-medium group/link">
                 Read More{" "}

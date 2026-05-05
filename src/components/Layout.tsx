@@ -30,17 +30,16 @@ const Layout = () => {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground custom-cursor-enabled">
-      <CustomCursor />
+    <div className="min-h-screen bg-background text-foreground">
       <ScrollProgress />
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.main
           key={location.pathname}
-          initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <Outlet />
         </motion.main>

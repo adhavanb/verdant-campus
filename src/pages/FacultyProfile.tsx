@@ -1,24 +1,47 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, User, GraduationCap, Award, BookOpen, Briefcase, FileText, CalendarDays, Mail } from "lucide-react";
-import { facultyData, getImage } from "./Faculty";
+import { supabase } from "@/integrations/supabase/client";
 import SectionReveal from "@/components/SectionReveal";
-import { facultyProfilesData } from "@/data/facultyProfiles";
+import { getImage } from "./Faculty";
 
-const FacultyProfile = () => {
+export default function FacultyProfile() {
   const { name } = useParams();
-  
-  // Find the faculty member
-  let currentMember: { name: string; role: string; department: string } | null = null;
-  
-  for (const dept of facultyData) {
-    const member = dept.members.find(m => m.name === decodeURIComponent(name || ''));
-    if (member) {
-      currentMember = { ...member, department: dept.department };
-      break;
-    }
+  const decodedName = decodeURIComponent(name || "");
+  const [profile, setProfile] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from("faculty")
+        .select("*, department:departments(name)")
+        .eq("slug", name) // Searching by slug
+        .maybeSingle();
+      
+      if (!error && data) {
+        setProfile(data);
+      } else if (!data) {
+        // Fallback for older links or unsaved slugs
+        const decodedName = decodeURIComponent(name || "");
+        const { data: fallbackData } = await supabase
+          .from("faculty")
+          .select("*, department:departments(name)")
+          .eq("name", decodedName)
+          .maybeSingle();
+        if (fallbackData) setProfile(fallbackData);
+      }
+      setLoading(false);
+    };
+    if (name) fetchProfile();
+  }, [name]);
+
+  if (loading) {
+    return <div className="min-h-[60vh] flex items-center justify-center">Loading...</div>;
   }
 
-  if (!currentMember) {
+  if (!profile) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center">
         <h2 className="text-2xl font-bold text-agri-deep mb-4">Faculty not found</h2>
@@ -29,30 +52,28 @@ const FacultyProfile = () => {
     );
   }
 
-  let cleanName = currentMember.name.replace(/Dr\.|Mr\.|Mrs\./gi, "").replace(/[^a-zA-Z]/g, "").toLowerCase();
-  if (cleanName.includes("manickasundaram")) cleanName = cleanName.replace("manicka", "manika");
-  
-  const exactProfile = facultyProfilesData[cleanName];
+  const p = profile.profile_details || {};
+  const deptName = profile.department?.name || "Unknown Department";
 
   const profileDetails = {
-    dob: exactProfile?.dob || "-",
-    qualification: exactProfile?.qualification || "-",
-    additionalQualifications: exactProfile?.additionalQualifications || "-",
-    specialization: exactProfile?.specialization || currentMember.role,
-    studentsGuided: exactProfile?.studentsGuided || "-",
-    experience: exactProfile?.experience || "-",
-    coursesHandled: exactProfile?.coursesHandled || "-",
-    achievements: exactProfile?.achievements || "-",
-    books: exactProfile?.books || "-",
-    articles: exactProfile?.articles || "-",
-    manuals: exactProfile?.manuals || "-",
-    varieties: exactProfile?.varieties || "-",
-    awards: exactProfile?.awards || "-",
-    responsibilities: exactProfile?.responsibilities || "-",
-    workshopsOrganized: exactProfile?.workshopsOrganized || "-",
-    workshopsAttended: exactProfile?.workshopsAttended || "-",
-    memberships: exactProfile?.memberships || "-",
-    others: exactProfile?.others || "-"
+    dob: p.dob || "-",
+    qualification: p.qualification || "-",
+    additionalQualifications: p.additionalQualifications || "-",
+    specialization: p.specialization || profile.designation || "-",
+    studentsGuided: p.studentsGuided || "-",
+    experience: profile.experience || "-",
+    coursesHandled: p.coursesHandled || "-",
+    achievements: p.achievements || "-",
+    books: p.books || "-",
+    articles: p.articles || "-",
+    manuals: p.manuals || "-",
+    varieties: p.varieties || "-",
+    awards: p.awards || "-",
+    responsibilities: p.responsibilities || "-",
+    workshopsOrganized: p.workshopsOrganized || "-",
+    workshopsAttended: p.workshopsAttended || "-",
+    memberships: p.memberships || "-",
+    others: p.others || "-"
   };
 
   return (
@@ -80,24 +101,24 @@ const FacultyProfile = () => {
             <div className="w-full lg:w-[30%] xl:w-[25%] bg-agri-soft/30 p-8 flex flex-col items-center text-center border-r border-border shrink-0">
               <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden shadow-xl mb-6 border-4 border-white bg-white">
                 <img 
-                  src={getImage(currentMember.name)} 
-                  alt={currentMember.name} 
+                  src={profile.photo_url || getImage(profile.name)} 
+                  alt={profile.name} 
                   className="w-full h-full object-cover object-top"
                 />
               </div>
               <h1 className="text-2xl font-bold text-agri-deep mb-2 font-heading leading-tight">
-                {currentMember.name}
+                {profile.name}
               </h1>
               <span className="px-4 py-1.5 bg-agri-leaf text-white text-xs font-bold uppercase tracking-wider rounded-full mb-4">
-                Asst. Professor
+                {profile.designation || "Faculty"}
               </span>
-              <p className="text-muted-foreground font-medium mb-1">{currentMember.department}</p>
+              <p className="text-muted-foreground font-medium mb-1">{deptName}</p>
               <p className="text-sm text-muted-foreground">JKKMCAS</p>
 
               <div className="mt-8 w-full space-y-3">
-                <button className="w-full py-3 px-4 bg-agri-deep text-white rounded-xl font-medium hover:bg-agri-green transition-colors flex items-center justify-center gap-2">
+                <a href={`mailto:${profile.email}`} className="w-full py-3 px-4 bg-agri-deep text-white rounded-xl font-medium hover:bg-agri-green transition-colors flex items-center justify-center gap-2">
                   <Mail className="w-4 h-4" /> Email Professor
-                </button>
+                </a>
                 <button className="w-full py-3 px-4 bg-white text-agri-deep border border-agri-deep/20 rounded-xl font-medium hover:bg-agri-soft/50 transition-colors flex items-center justify-center gap-2">
                   <FileText className="w-4 h-4" /> Download Resume
                 </button>
@@ -130,7 +151,7 @@ const FacultyProfile = () => {
                     <p className="font-semibold text-agri-deep">{profileDetails.specialization}</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Experience (Years)</p>
+                    <p className="text-sm text-muted-foreground">Experience</p>
                     <p className="font-semibold text-agri-deep">{profileDetails.experience}</p>
                   </div>
                 </div>
@@ -221,6 +242,4 @@ const FacultyProfile = () => {
       </div>
     </div>
   );
-};
-
-export default FacultyProfile;
+}
