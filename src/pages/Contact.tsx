@@ -80,10 +80,7 @@ const Contact = () => {
         </SectionReveal>
 
         <SectionReveal>
-          <form
-            onSubmit={(e) => { e.preventDefault(); alert("Thanks — we'll be in touch."); }}
-            className="card-premium p-8 space-y-5"
-          >
+          <form onSubmit={submit} className="card-premium p-8 space-y-5">
             <h3 className="font-heading font-bold text-2xl text-agri-deep">Enquiry</h3>
             <input
               required
@@ -108,11 +105,8 @@ const Contact = () => {
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-agri-leaf focus:outline-none focus:ring-2 focus:ring-agri-leaf/20 transition resize-none"
             />
-            <button
-              type="submit"
-              className="btn-primary-glow inline-flex items-center gap-2"
-            >
-              Send message <Send className="w-4 h-4" />
+            <button type="submit" disabled={busy} className="btn-primary-glow inline-flex items-center gap-2 disabled:opacity-60">
+              {busy ? "Sending..." : "Send message"} <Send className="w-4 h-4" />
             </button>
           </form>
         </SectionReveal>
