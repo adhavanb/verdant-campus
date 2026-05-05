@@ -1,6 +1,10 @@
+import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-campus.jpg";
+import { supabase } from "@/integrations/supabase/client";
+
+type Photo = { id: string; image_url: string; title: string | null; category: string | null };
 
 const facilities = [
   "Farm",
@@ -13,7 +17,14 @@ const facilities = [
   "Transport",
 ];
 
-const Campus = () => (
+const Campus = () => {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    supabase.from("campus_gallery").select("*").order("sort_order").then(({ data }) => {
+      setPhotos((data as Photo[]) ?? []);
+    });
+  }, []);
+  return (
   <>
     <PageHero
       eyebrow="Campus Life"
@@ -73,6 +84,22 @@ const Campus = () => (
       </SectionReveal>
     </section>
 
+    {/* ================= GALLERY ================= */}
+    {photos.length > 0 && (
+      <section id="gallery" className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28">
+        <SectionReveal>
+          <h2 className="font-heading text-4xl font-bold text-agri-deep mb-12">Gallery</h2>
+        </SectionReveal>
+        <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {photos.map((p) => (
+            <div key={p.id} className="aspect-square rounded-2xl overflow-hidden border border-border group">
+              <img src={p.image_url} alt={p.title ?? "Campus"} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+          ))}
+        </SectionReveal>
+      </section>
+    )}
+
     {/* ================= MEDIA ================= */}
     <section
       id="media"
@@ -105,6 +132,7 @@ const Campus = () => (
       </SectionReveal>
     </section>
   </>
-);
+  );
+};
 
 export default Campus;
