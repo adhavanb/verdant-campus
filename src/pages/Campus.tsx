@@ -1,6 +1,10 @@
+import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-campus.jpg";
+import { supabase } from "@/integrations/supabase/client";
+
+type Photo = { id: string; image_url: string; title: string | null; category: string | null };
 
 const facilities = [
   "Farm",
@@ -13,7 +17,14 @@ const facilities = [
   "Transport",
 ];
 
-const Campus = () => (
+const Campus = () => {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    supabase.from("campus_gallery").select("*").order("sort_order").then(({ data }) => {
+      setPhotos((data as Photo[]) ?? []);
+    });
+  }, []);
+  return (
   <>
     <PageHero
       eyebrow="Campus Life"
