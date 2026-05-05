@@ -4,9 +4,26 @@ import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-contact.jpg";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.from("contact_messages").insert({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim(),
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Thanks — we'll be in touch.");
+    setForm({ name: "", email: "", message: "" });
+  };
 
   return (
     <>
