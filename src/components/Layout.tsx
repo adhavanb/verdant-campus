@@ -30,7 +30,7 @@ const Layout = () => {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground custom-cursor-enabled">
       <CustomCursor />
       <ScrollProgress />
       <Navbar />
