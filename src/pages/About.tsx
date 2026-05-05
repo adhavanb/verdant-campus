@@ -1,63 +1,63 @@
-import PageHero from "@/components/PageHero";
-import ExperienceSectionContainer from "@/components/ExperienceSection";
-import heroImg from "@/assets/page-about.jpg";
+  import PageHero from "@/components/PageHero";
+  import ExperienceSectionContainer from "@/components/ExperienceSection";
+  import heroImg from "@/assets/page-about.jpg";
+  
+  const founderContent = {
+    name: "Shri J.K.K.Munirajah",
+    role: "Founder & Trustee",
+    message:
+      "Annai J.K.K. Sampoorani Ammal Charitable Trust, founded in 1971 by Shri J.K.K. Munirajah, stands as a symbol of service in education, healthcare, and social welfare. With over four decades of industrial and administrative experience, he established institutions ranging from hospitals and paramedical colleges to polytechnic and ITI campuses across Tamil Nadu. The Trust is also widely recognized for its humanitarian initiatives, including free education and care for differently-abled individuals, health camps, and rehabilitation programs.",
+  };
 
-const founderContent = {
-  name: "Shri J.K.K.Munirajah",
-  role: "Founder & Trustee",
-  message:
-    "Annai J.K.K. Sampoorani Ammal Charitable Trust, founded in 1971 by Shri J.K.K. Munirajah, stands as a symbol of service in education, healthcare, and social welfare. With over four decades of industrial and administrative experience, he established institutions ranging from hospitals and paramedical colleges to polytechnic and ITI campuses across Tamil Nadu. The Trust is also widely recognized for its humanitarian initiatives, including free education and care for differently-abled individuals, health camps, and rehabilitation programs.",
-};
+  const chairpersonContent = {
+    name: "Mrs.M.Vasanthakumari Munirajah",
+    role: "Chairperson",
+    message:
+      "With over 45 years of educational excellence, the JKKM Group of Institutions continues its commitment to quality education.Recognizing the growing importance of agriculture, J.K.K.Munirajah College of Agricultural Science was established in 2014 to develop skilled professionals and support farming communities through scientific knowledge and innovation.Set within a serene 250-acre green campus, the college provides an ideal environment for learning and research.With continuous improvements in infrastructure, curriculum, and industry exposure, we strive to shape the future careers of our students. “You don't have to be great to start, but you have to start to be great.”",
+  };
 
-const chairpersonContent = {
-  name: "Mrs.M.Vasanthakumari Munirajah",
-  role: "Chairperson",
-  message:
-    "With over 45 years of educational excellence, the JKKM Group of Institutions continues its commitment to quality education.Recognizing the growing importance of agriculture, J.K.K.Munirajah College of Agricultural Science was established in 2014 to develop skilled professionals and support farming communities through scientific knowledge and innovation.Set within a serene 250-acre green campus, the college provides an ideal environment for learning and research.With continuous improvements in infrastructure, curriculum, and industry exposure, we strive to shape the future careers of our students. “You don't have to be great to start, but you have to start to be great.”",
-};
+  const secretaryContent = {
+    name: "Mrs.M.Kasthuri Priya Krupakar Murali MBA.,",
+    role: "Secretary",
+    message:
+      "In a rapidly changing world, education must nurture growth in every dimension. JKKM Group of Institutions stands as a center of learning that promotes self-discipline, self-learning, and confidence in every student. We believe true education goes beyond academics—it is a collective effort of students, faculty, and management working together towards empowering a stronger India. We warmly welcome students to be part of our growing family and build a successful future through knowledge, values, and opportunity.",
+  };
 
-const secretaryContent = {
-  name: "Mrs.M.Kasthuri Priya Krupakar Murali MBA.,",
-  role: "Secretary",
-  message:
-    "In a rapidly changing world, education must nurture growth in every dimension. JKKM Group of Institutions stands as a center of learning that promotes self-discipline, self-learning, and confidence in every student. We believe true education goes beyond academics—it is a collective effort of students, faculty, and management working together towards empowering a stronger India. We warmly welcome students to be part of our growing family and build a successful future through knowledge, values, and opportunity.",
-};
+  const principalContent = {
+    name: "Dr.M.Kalyanasundaram, Ph.D.,",
+    role: "Principal",
+    message:
+      "The agricultural sector today faces a critical need for skilled and quality human resources to address growing global challenges. With increasing food demand, limited natural resources, and climate uncertainties, the role of education in agriculture has become more important than ever. At JKKMCAS, the B.Sc. (Hons.) Agriculture programme is designed to equip students with scientific knowledge, practical skills, and innovative thinking. Our goal is to nurture future professionals who can drive sustainable agricultural growth and emerge as job creators rather than job seekers.",
+  };
 
-const principalContent = {
-  name: "Dr.M.Kalyanasundaram, Ph.D.,",
-  role: "Principal",
-  message:
-    "The agricultural sector today faces a critical need for skilled and quality human resources to address growing global challenges. With increasing food demand, limited natural resources, and climate uncertainties, the role of education in agriculture has become more important than ever. At JKKMCAS, the B.Sc. (Hons.) Agriculture programme is designed to equip students with scientific knowledge, practical skills, and innovative thinking. Our goal is to nurture future professionals who can drive sustainable agricultural growth and emerge as job creators rather than job seekers.",
-};
+  const About = () => {
+    return (
+      <>
+        <PageHero
+          eyebrow="About Us"
+          title="Rooted in heritage. Growing the future."
+          subtitle="A decade of cultivating excellence in agricultural science, research and rural transformation across Tamil Nadu and beyond."
+          image={heroImg}
+          quickLinks={[
+            { label: "Founder & Trustee", href: "#founder-trustee" },
+            { label: "Vision & Mission", href: "/vision-mission" },
+            { label: "Approval Orders", href: "/approval-orders" },
+            { label: "Chairperson Message", href: "#chairperson-message" },
+            { label: "Secretary Message", href: "#secretary-message" },
+            { label: "Principal Message", href: "#principal-message" },
+            { label: "News and Events", href: "#news-events" },
+            { label: "Governance", href: "/governance" }
+          ]}
+        />
 
-const About = () => {
-  return (
-    <>
-      <PageHero
-        eyebrow="About Us"
-        title="Rooted in heritage. Growing the future."
-        subtitle="A decade of cultivating excellence in agricultural science, research and rural transformation across Tamil Nadu and beyond."
-        image={heroImg}
-        quickLinks={[
-          { label: "Founder & Trustee", href: "#founder-trustee" },
-          { label: "Vision & Mission", href: "/vision-mission" },
-          { label: "Approval Orders", href: "/approval-orders" },
-          { label: "Chairperson Message", href: "#chairperson-message" },
-          { label: "Secretary Message", href: "#secretary-message" },
-          { label: "Principal Message", href: "#principal-message" },
-          { label: "News and Events", href: "#news-events" },
-          { label: "Governance", href: "/governance" }
-        ]}
-      />
+        <ExperienceSectionContainer
+          founder={founderContent}
+          chairperson={chairpersonContent}
+          secretary={secretaryContent}
+          principal={principalContent}
+        />
+      </>
+    );
+  };
 
-      <ExperienceSectionContainer
-        founder={founderContent}
-        chairperson={chairpersonContent}
-        secretary={secretaryContent}
-        principal={principalContent}
-      />
-    </>
-  );
-};
-
-export default About;
+  export default About;

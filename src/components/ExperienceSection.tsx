@@ -190,7 +190,7 @@ const DarkProfileSection = ({
       </div>
     </ExperienceSection>
   );
-};
+};  
 
 interface FounderSectionProps {
   content: { name: string; role: string; message: string; };

@@ -1,8 +1,8 @@
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import hero1 from "@/assets/hero-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
+import img1 from "@/assets/new1.jpg";
+import img2 from "@/assets/new2.jpg";
+import img3 from "@/assets/new3.jpg";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -36,7 +36,7 @@ const WelcomeSection = () => (
             transition={{ type: "spring", stiffness: 150, damping: 20 }}
             className="absolute top-0 left-0 w-[78%] h-[78%] rounded-3xl overflow-hidden shadow-2xl"
           >
-            <img src={hero1} alt="Campus fields" className="w-full h-full object-cover" />
+            <img src={img1} alt="Campus fields" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 via-transparent to-transparent" />
           </motion.div>
 
@@ -48,7 +48,7 @@ const WelcomeSection = () => (
             transition={{ type: "spring", stiffness: 150, damping: 18 }}
             className="absolute bottom-0 right-0 w-[55%] h-[48%] rounded-3xl overflow-hidden shadow-2xl border-4 border-background"
           >
-            <img src={hero2} alt="Research lab" className="w-full h-full object-cover" />
+            <img src={img2} alt="Research lab" className="w-full h-full object-cover" />
           </motion.div>
 
           {/* Floating small image — top right */}
@@ -59,7 +59,7 @@ const WelcomeSection = () => (
             transition={{ type: "spring", stiffness: 150, damping: 18 }}
             className="absolute top-6 right-2 w-[38%] h-[34%] rounded-2xl overflow-hidden shadow-xl border-4 border-background"
           >
-            <img src={hero3} alt="Students" className="w-full h-full object-cover" />
+            <img src={img3} alt="Students" className="w-full h-full object-cover" />
           </motion.div>
 
           {/* Decorative floating dot */}
