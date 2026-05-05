@@ -116,6 +116,7 @@ const Campus = () => {
       </SectionReveal>
     </section>
   </>
-);
+  );
+};
 
 export default Campus;
