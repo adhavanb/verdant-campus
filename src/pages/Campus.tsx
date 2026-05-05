@@ -84,6 +84,22 @@ const Campus = () => {
       </SectionReveal>
     </section>
 
+    {/* ================= GALLERY ================= */}
+    {photos.length > 0 && (
+      <section id="gallery" className="container mx-auto px-6 lg:px-10 py-24 scroll-mt-28">
+        <SectionReveal>
+          <h2 className="font-heading text-4xl font-bold text-agri-deep mb-12">Gallery</h2>
+        </SectionReveal>
+        <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {photos.map((p) => (
+            <div key={p.id} className="aspect-square rounded-2xl overflow-hidden border border-border group">
+              <img src={p.image_url} alt={p.title ?? "Campus"} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+          ))}
+        </SectionReveal>
+      </section>
+    )}
+
     {/* ================= MEDIA ================= */}
     <section
       id="media"
