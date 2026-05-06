@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-academics.jpg";
 import { CheckCircle2, FileText, ClipboardList, BookOpen, AlertCircle, FlaskConical, Target } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 
 const DEFAULT_ACADEMICS_DATA = {
   programmes: [
@@ -62,29 +60,7 @@ const DEFAULT_ACADEMICS_DATA = {
 };
 
 export default function Academics() {
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      const { data: result } = await supabase.from("settings").select("value").eq("key", "academics_page").maybeSingle();
-      
-      // Merge fetched data with defaults to avoid missing fields
-      const fetchedValue = result?.value as object | null;
-      const mergedData = {
-        ...DEFAULT_ACADEMICS_DATA,
-        ...(fetchedValue || {})
-      };
-      
-      setData(mergedData);
-      setLoading(false);
-    };
-    fetchSettings();
-  }, []);
-
-  if (loading || !data) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  }
+  const data = DEFAULT_ACADEMICS_DATA;
 
   return (
     <>

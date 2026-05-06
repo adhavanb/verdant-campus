@@ -1,41 +1,30 @@
-import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import PageHeader from "@/components/admin/PageHeader";
+import { messages } from "@/data/adminMock";
+import { Mail, Trash2 } from "lucide-react";
 
-type Msg = { id: string; name: string; email: string; phone?: string | null; subject?: string | null; message: string; created_at: string };
-
-export default function AdminMessages() {
-  const [items, setItems] = useState<Msg[]>([]);
-  const load = async () => {
-    const { data, error } = await supabase.from("contact_messages").select("*").order("created_at", { ascending: false });
-    if (error) toast.error(error.message); else setItems(data as Msg[]);
-  };
-  useEffect(() => { load(); }, []);
-  const remove = async (id: string) => {
-    if (!confirm("Delete?")) return;
-    const { error } = await supabase.from("contact_messages").delete().eq("id", id);
-    if (error) toast.error(error.message); else load();
-  };
+export default function Messages() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-3xl font-bold">Contact Messages</h1>
-      {items.length === 0 && <p className="text-muted-foreground">No messages yet.</p>}
-      {items.map((m) => (
-        <Card key={m.id} className="p-4">
-          <div className="flex justify-between">
-            <div>
-              <div className="font-semibold">{m.name} <span className="text-sm text-muted-foreground font-normal">&lt;{m.email}&gt;</span></div>
-              <div className="text-xs text-muted-foreground">{new Date(m.created_at).toLocaleString()} {m.phone && `· ${m.phone}`}</div>
-              {m.subject && <div className="text-sm font-medium mt-2">{m.subject}</div>}
-              <p className="text-sm mt-2 whitespace-pre-wrap">{m.message}</p>
+    <div>
+      <PageHeader title="Contact Messages" subtitle="Enquiries received from the website contact form." />
+      <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
+        {messages.map((m) => (
+          <div key={m.id} className="p-5 flex gap-4">
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${m.read ? "bg-slate-100 text-slate-500" : "bg-indigo-100 text-indigo-600"}`}>
+              <Mail className="w-4 h-4" />
             </div>
-            <Button variant="destructive" size="sm" onClick={() => remove(m.id)}><Trash2 className="w-4 h-4" /></Button>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <p className="font-semibold text-slate-900">{m.name}</p>
+                <span className="text-xs text-slate-500">&lt;{m.email}&gt;</span>
+                {!m.read && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">NEW</span>}
+              </div>
+              <p className="text-sm font-medium text-slate-700 mt-1">{m.subject}</p>
+              <p className="text-xs text-slate-400 mt-0.5">{m.date}</p>
+            </div>
+            <button className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg shrink-0"><Trash2 className="w-4 h-4" /></button>
           </div>
-        </Card>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

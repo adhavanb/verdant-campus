@@ -1,29 +1,10 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 const ApprovalOrders = () => {
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchOrders = async () => {
-      const { data: result } = await supabase.from("pages").select("*").eq("slug", "approval-orders").maybeSingle();
-      if (result) {
-        setData(result);
-      }
-      setLoading(false);
-    };
-    fetchOrders();
-  }, []);
-
-  if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  }
-
-  const orders = data?.body?.orders || [];
+  const data: any = null;
+  const orders: any[] = [];
   const hero = {
     eyebrow: data?.hero_eyebrow || "Official Documents",
     title: data?.title || "Verified & Accredited",

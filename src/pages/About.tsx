@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import ExperienceSectionContainer from "@/components/ExperienceSection";
-import BlockRenderer from "@/components/BlockRenderer";
-import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/page-about.jpg";
 
 const DEFAULT_FOUNDER = {
@@ -34,30 +31,11 @@ const DEFAULT_PRINCIPAL = {
 };
 
 const About = () => {
-  const [page, setPage] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchPage() {
-      const { data } = await supabase.from("pages").select("*").eq("slug", "about").maybeSingle();
-      if (data) setPage(data);
-      setLoading(false);
-    }
-    fetchPage();
-  }, []);
-
-  if (loading) {
-    return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
-  }
-
-  const body = page?.body || {};
-  const blocks = body.blocks || [];
-
-  // Use dynamic content if available in the 'body' JSON, otherwise fallback to defaults
-  const founder = body.founder || DEFAULT_FOUNDER;
-  const chairperson = body.chairperson || DEFAULT_CHAIRPERSON;
-  const secretary = body.secretary || DEFAULT_SECRETARY;
-  const principal = body.principal || DEFAULT_PRINCIPAL;
+  const page: any = null;
+  const founder = DEFAULT_FOUNDER;
+  const chairperson = DEFAULT_CHAIRPERSON;
+  const secretary = DEFAULT_SECRETARY;
+  const principal = DEFAULT_PRINCIPAL;
 
   return (
     <>
@@ -83,12 +61,6 @@ const About = () => {
         secretary={secretary}
         principal={principal}
       />
-
-      {blocks.length > 0 && (
-        <section className="container mx-auto px-6 lg:px-10 py-24">
-          <BlockRenderer blocks={blocks} />
-        </section>
-      )}
     </>
   );
 };
