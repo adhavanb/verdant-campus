@@ -1,45 +1,25 @@
-import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
-import BlockRenderer from "@/components/BlockRenderer";
 import heroImg from "@/assets/page-campus.jpg";
-import { supabase } from "@/integrations/supabase/client";
-
-type Photo = { id: string; image_url: string; title: string | null; category: string | null };
 
 const DEFAULT_FACILITIES = [
   "Farm", "Lab Facility", "Hostel", "Library", "Exam Cell", "Internet Facility", "Play Ground", "Transport"
 ];
 
+const MOCK_PHOTOS = [
+  { id: "1", image_url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800", title: "Convocation" },
+  { id: "2", image_url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800", title: "Field Visit" },
+  { id: "3", image_url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800", title: "Annual Day" },
+  { id: "4", image_url: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800", title: "Library" },
+];
+
 const Campus = () => {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [page, setPage] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadData() {
-      const [pRes, gRes] = await Promise.all([
-        supabase.from("pages").select("*").eq("slug", "campus").maybeSingle(),
-        supabase.from("campus_gallery").select("*").order("sort_order")
-      ]);
-      
-      if (pRes.data) setPage(pRes.data);
-      if (gRes.data) setPhotos(gRes.data as Photo[]);
-      setLoading(false);
-    }
-    loadData();
-  }, []);
-
-  if (loading) {
-    return <div className="min-h-[70vh] flex items-center justify-center">Loading Campus...</div>;
-  }
-
-  const body = page?.body || {};
-  const facilities = body.facilities || DEFAULT_FACILITIES;
-  const activitiesText = body.activities_text || "Students actively participate in workshops, field visits, cultural events, and agricultural innovation programs that enrich both academic and personal growth.";
-  const mediaText = body.media_text || "Explore how our institution is featured across media platforms for achievements, research contributions, and student success stories.";
-  const videosText = body.videos_text || "Watch campus life, academic activities, and success journeys through our curated video gallery.";
-  const blocks = body.blocks || [];
+  const photos = MOCK_PHOTOS;
+  const page: any = null;
+  const facilities = DEFAULT_FACILITIES;
+  const activitiesText = "Students actively participate in workshops, field visits, cultural events, and agricultural innovation programs that enrich both academic and personal growth.";
+  const mediaText = "Explore how our institution is featured across media platforms for achievements, research contributions, and student success stories.";
+  const videosText = "Watch campus life, academic activities, and success journeys through our curated video gallery.";
 
   return (
     <>
@@ -123,11 +103,6 @@ const Campus = () => {
         </SectionReveal>
       </section>
 
-      {blocks.length > 0 && (
-        <section className="container mx-auto px-6 lg:px-10 py-24">
-          <BlockRenderer blocks={blocks} />
-        </section>
-      )}
     </>
   );
 };
