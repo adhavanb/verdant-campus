@@ -8,7 +8,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import PageHero from "@/components/PageHero";
-import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/page-governance.jpg";
 
 import m1 from "@/assets/member-1.jpg";
@@ -63,29 +62,11 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
 );
 
 const Governance = () => {
-  const [page, setPage] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchPage() {
-      const { data } = await supabase.from("pages").select("*").eq("slug", "governance").maybeSingle();
-      if (data) setPage(data);
-      setLoading(false);
-    }
-    fetchPage();
-  }, []);
-
-  if (loading) {
-    return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
-  }
-
-  const body = page?.body || {};
-  
-  // Merge with defaults or provide empty arrays
-  const advisory = body.advisory || DEFAULT_ADVISORY;
-  const governingCouncil = body.governingCouncil || DEFAULT_COUNCIL;
-  const boardOfStudies = body.boardOfStudies || [];
-  const womenCommittee = body.womenCommittee || [];
+  const page: any = null;
+  const advisory = DEFAULT_ADVISORY;
+  const governingCouncil = DEFAULT_COUNCIL;
+  const boardOfStudies: any[] = [];
+  const womenCommittee: any[] = [];
 
   const sections = [
     { id: "advisory", icon: Users, label: "Advisory Committee" },

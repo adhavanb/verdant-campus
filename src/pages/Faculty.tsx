@@ -4,57 +4,29 @@ import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-faculty.jpg";
 import { Mail, Linkedin, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 
 export const getImage = (name: string, photo_url?: string | null) => {
   if (photo_url) return photo_url;
-  
   const seedName = encodeURIComponent(name.replace(/Dr\.|Mr\.|Mrs\./gi, "").trim());
   return `https://api.dicebear.com/7.x/initials/svg?seed=${seedName}&backgroundColor=e5e7eb&textColor=000000`;
 };
 
+const FACULTY_MOCK = [
+  { department: "Crop Management", members: [
+    { name: "Dr. R. Kumar", designation: "Professor", email: "kumar@jkkmcas.edu", slug: "r-kumar" },
+    { name: "Dr. K. Suresh", designation: "Assistant Professor", email: "suresh@jkkmcas.edu", slug: "k-suresh" },
+  ]},
+  { department: "Horticulture", members: [
+    { name: "Dr. S. Priya", designation: "Associate Professor", email: "priya@jkkmcas.edu", slug: "s-priya" },
+  ]},
+  { department: "Crop Protection", members: [
+    { name: "Dr. A. Vivek", designation: "Assistant Professor", email: "vivek@jkkmcas.edu", slug: "a-vivek" },
+  ]},
+];
+
 const Faculty = () => {
-  const [facultyData, setFacultyData] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchFaculty() {
-      // Fetch faculty and their departments
-      const { data: faculty, error: fError } = await supabase
-        .from("faculty")
-        .select(`
-          *,
-          departments (
-            name
-          )
-        `)
-        .order("sort_order");
-
-      if (fError) {
-        console.error("Error fetching faculty:", fError);
-        setLoading(false);
-        return;
-      }
-
-      // Group by department
-      const grouped: { [key: string]: any[] } = {};
-      faculty.forEach((member: any) => {
-        const deptName = member.departments?.name || "Other";
-        if (!grouped[deptName]) grouped[deptName] = [];
-        grouped[deptName].push(member);
-      });
-
-      const formatted = Object.keys(grouped).map(dept => ({
-        department: dept,
-        members: grouped[dept]
-      }));
-
-      setFacultyData(formatted);
-      setLoading(false);
-    }
-
-    fetchFaculty();
-  }, []);
+  const [facultyData] = useState<any[]>(FACULTY_MOCK);
+  const [loading] = useState(false);
 
   if (loading) {
     return <div className="min-h-[70vh] flex items-center justify-center">Loading Faculty Profiles...</div>;
