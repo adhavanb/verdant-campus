@@ -122,7 +122,7 @@ export type Database = {
           name: string
           phone: string | null
           photo_url: string | null
-          profile_details: Json
+          profile_details: Json | null
           publications: Json
           slug: string
           sort_order: number
@@ -139,7 +139,7 @@ export type Database = {
           name: string
           phone?: string | null
           photo_url?: string | null
-          profile_details?: Json
+          profile_details?: Json | null
           publications?: Json
           slug: string
           sort_order?: number
@@ -156,7 +156,7 @@ export type Database = {
           name?: string
           phone?: string | null
           photo_url?: string | null
-          profile_details?: Json
+          profile_details?: Json | null
           publications?: Json
           slug?: string
           sort_order?: number
@@ -177,6 +177,7 @@ export type Database = {
           cover_url: string | null
           created_at: string
           id: string
+          is_active: boolean | null
           issue_date: string | null
           pdf_url: string | null
           published: boolean
@@ -190,6 +191,7 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           id?: string
+          is_active?: boolean | null
           issue_date?: string | null
           pdf_url?: string | null
           published?: boolean
@@ -203,6 +205,7 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           id?: string
+          is_active?: boolean | null
           issue_date?: string | null
           pdf_url?: string | null
           published?: boolean
