@@ -3,20 +3,18 @@ import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-tender.jpg";
 import { FileText, Download } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 
 type Tender = { id: string; ref_no: string | null; title: string; deadline: string | null; status: string; file_url: string | null };
 
-const Tender = () => {
-  const [tenders, setTenders] = useState<Tender[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const MOCK_TENDERS: Tender[] = [
+  { id: "1", ref_no: "JKK/2026/04", title: "Lab equipment supply", deadline: "2026-05-30", status: "open", file_url: null },
+  { id: "2", ref_no: "JKK/2026/03", title: "Hostel furniture procurement", deadline: "2026-05-15", status: "open", file_url: null },
+  { id: "3", ref_no: "JKK/2026/02", title: "Library books refresh", deadline: "2026-04-01", status: "closed", file_url: null },
+];
 
-  useEffect(() => {
-    supabase.from("tenders").select("*").order("posted_at", { ascending: false }).then(({ data, error }) => {
-      if (error) setError(error.message);
-      else setTenders(data as Tender[]);
-    });
-  }, []);
+const Tender = () => {
+  const [tenders] = useState<Tender[] | null>(MOCK_TENDERS);
+  const [error] = useState<string | null>(null);
 
   return (
     <>
