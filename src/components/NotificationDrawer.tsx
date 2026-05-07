@@ -2,10 +2,21 @@ import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const NotificationDrawer = () => {
   const [open, setOpen] = useState(false);
-  const config = { image_url: "", enabled: false };
+  const [config, setConfig] = useState<{ image_url: string; enabled: boolean } | null>(null);
+
+  useEffect(() => {
+    const fetchConfig = async () => {
+      const { data } = await supabase.from("settings").select("value").eq("key", "popup_notice").maybeSingle();
+      if (data?.value) {
+        setConfig(data.value as { image_url: string; enabled: boolean });
+      }
+    };
+    fetchConfig();
+  }, []);
 
   // Auto-open on every load if enabled
   useEffect(() => {
