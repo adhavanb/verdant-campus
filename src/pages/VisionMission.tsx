@@ -28,17 +28,8 @@ const DEFAULT_PILLARS = [
 ];
 
 const VisionMission = () => {
-  const [page, setPage] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchPage() {
-      const { data } = await supabase.from("pages").select("*").eq("slug", "vision-mission").maybeSingle();
-      if (data) setPage(data);
-      setLoading(false);
-    }
-    fetchPage();
-  }, []);
+  const page: any = null;
+  const loading = false;
 
   if (loading) {
     return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
