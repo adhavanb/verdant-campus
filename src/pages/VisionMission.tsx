@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, Target, Trophy } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { supabase } from "@/integrations/supabase/client";
+
 import heroImg from "@/assets/page-academics.jpg"; // Using a generic fallback
 
 import vm1 from "@/assets/vm-1.jpg";
