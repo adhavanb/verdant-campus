@@ -1,26 +1,8 @@
-import { useEffect, useState } from "react";
 import { GraduationCap, MapPin, Phone, Mail } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
-import { supabase } from "@/integrations/supabase/client";
 
 const Footer = () => {
-  const [settings, setSettings] = useState<any>(null);
-
-  useEffect(() => {
-    async function fetchSettings() {
-      const { data } = await supabase.from("settings").select("*");
-      if (data) {
-        const mapped = data.reduce((acc: any, item) => {
-          acc[item.key] = item.value;
-          return acc;
-        }, {});
-        setSettings(mapped);
-      }
-    }
-    fetchSettings();
-  }, []);
-
-  const contact = settings?.contact_info || {
+  const contact = {
     phone: "Office: 04285 298080",
     admission: "+91 95243 62293, +91 98429 98741",
     email: "deanjkkmcas@tnau.ac.in, jkkmcas@gmail.com",
@@ -29,7 +11,7 @@ const Footer = () => {
     map_url: "https://maps.app.goo.gl/h9RASaspNLeWhkx86"
   };
 
-  const quickLinks = settings?.footer_links || ["Home", "Admission", "Facilities", "Gallery", "Contact"];
+  const quickLinks = ["Home", "Admission", "Facilities", "Gallery", "Contact"];
 
   return (
     <footer className="gradient-hero pt-20 pb-8">
