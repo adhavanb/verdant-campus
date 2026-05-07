@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Calendar, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const categoryColors: Record<string, string> = {
   Event: "bg-secondary/20 text-secondary border-secondary/30",
@@ -8,21 +9,28 @@ const categoryColors: Record<string, string> = {
   Achievement: "bg-primary/20 text-primary-foreground border-primary/30",
 };
 
-const MOCK_ITEMS = [
-  { id: 1, title: "Annual Research Symposium 2026", summary: "Faculty and students present breakthroughs across crop sciences.", vol_label: "Event", issue_date: "2026-04-15" },
-  { id: 2, title: "Newsletter Vol. 12 Released", summary: "Annual research highlights now available for download.", vol_label: "News", issue_date: "2026-04-01" },
-  { id: 3, title: "Best Agricultural Innovation Award", summary: "JKKMCAS recognized at the state innovation awards.", vol_label: "Achievement", issue_date: "2026-03-20" },
-  { id: 4, title: "Field Visit — Erode District", summary: "Students explore organic farming clusters with industry mentors.", vol_label: "Event", issue_date: "2026-03-05" },
-  { id: 5, title: "Convocation 2025", summary: "150+ graduates honored at our 9th annual convocation ceremony.", vol_label: "News", issue_date: "2026-02-12" },
-  { id: 6, title: "Placement Drive Results", summary: "Top recruiters offer 80+ roles to final year students.", vol_label: "Achievement", issue_date: "2026-01-28" },
-];
-
-interface NewsSectionProps { eyebrow?: string; title?: string; }
+interface NewsSectionProps {
+  eyebrow?: string;
+  title?: string;
+}
 
 const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProps) => {
   const eyebrow = propEyebrow || "Stay Updated";
   const title = propTitle || "News & Events";
-  const items = MOCK_ITEMS;
+  const [items, setItems] = React.useState<any[]>([]);
+
+  React.useEffect(() => {
+    const fetchNews = async () => {
+      const { data } = await supabase
+        .from("news_events")
+        .select("*")
+        .eq("published", true)
+        .order("issue_date", { ascending: false })
+        .limit(6);
+      if (data) setItems(data);
+    };
+    fetchNews();
+  }, []);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
