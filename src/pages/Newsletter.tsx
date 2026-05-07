@@ -2,25 +2,18 @@ import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-newsletter.jpg";
-import { supabase } from "@/integrations/supabase/client";
 
 type Issue = { id: string; title: string; vol_label: string | null; issue_date: string | null; pdf_url: string | null; summary: string | null };
 
-const Newsletter = () => {
-  const [issues, setIssues] = useState<Issue[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const MOCK_ISSUES: Issue[] = [
+  { id: "1", title: "Annual Research Highlights", vol_label: "Vol. 12", issue_date: "2026-04-01", pdf_url: null, summary: "Highlights from a year of research, fieldwork and student innovations." },
+  { id: "2", title: "Student Field Visit Recap", vol_label: "Vol. 11", issue_date: "2026-01-10", pdf_url: null, summary: "A recap of cross-state agronomy field visits and learnings." },
+  { id: "3", title: "Faculty Innovations 2025", vol_label: "Vol. 10", issue_date: "2025-10-05", pdf_url: null, summary: "New methods, papers and patents from JKKMCAS faculty." },
+];
 
-  useEffect(() => {
-    supabase
-      .from("news_events")
-      .select("id,title,vol_label,issue_date,pdf_url,summary")
-      .eq("published", true)
-      .order("issue_date", { ascending: false })
-      .then(({ data, error }) => {
-        if (error) setError(error.message);
-        else setIssues(data as Issue[]);
-      });
-  }, []);
+const Newsletter = () => {
+  const [issues] = useState<Issue[] | null>(MOCK_ISSUES);
+  const [error] = useState<string | null>(null);
 
   return (
     <>

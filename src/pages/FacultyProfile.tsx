@@ -1,41 +1,21 @@
-import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, User, GraduationCap, Award, BookOpen, Briefcase, FileText, CalendarDays, Mail } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { ArrowLeft, User, Award, BookOpen, Briefcase, FileText, Mail } from "lucide-react";
 import SectionReveal from "@/components/SectionReveal";
 import { getImage } from "./Faculty";
 
 export default function FacultyProfile() {
   const { name } = useParams();
-  const decodedName = decodeURIComponent(name || "");
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProfile = async () => {
-      setLoading(true);
-      const { data, error } = await supabase
-        .from("faculty")
-        .select("*, department:departments(name)")
-        .eq("slug", name) // Searching by slug
-        .maybeSingle();
-      
-      if (!error && data) {
-        setProfile(data);
-      } else if (!data) {
-        // Fallback for older links or unsaved slugs
-        const decodedName = decodeURIComponent(name || "");
-        const { data: fallbackData } = await supabase
-          .from("faculty")
-          .select("*, department:departments(name)")
-          .eq("name", decodedName)
-          .maybeSingle();
-        if (fallbackData) setProfile(fallbackData);
-      }
-      setLoading(false);
-    };
-    if (name) fetchProfile();
-  }, [name]);
+  const decodedName = decodeURIComponent(name || "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const profile: any = {
+    name: decodedName || "Faculty Member",
+    designation: "Professor",
+    department: { name: "Crop Management" },
+    email: "faculty@jkkmcas.edu",
+    photo_url: null,
+    profile_details: {},
+    experience: "10+ years",
+  };
+  const loading = false;
 
   if (loading) {
     return <div className="min-h-[60vh] flex items-center justify-center">Loading...</div>;

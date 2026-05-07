@@ -51,7 +51,7 @@ export default function DepartmentProfile() {
       subtitle={data.summary}
       intro={data.overview}
       heroImage={data.cover}
-      subjects={data.subjects}
+      subjects={data.subjects.map((s, i) => ({ id: `s${i}`, title: s, desc: s }))}
     />
   );
 }

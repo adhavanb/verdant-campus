@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import BlockRenderer from "@/components/BlockRenderer";
 import heroImg from "@/assets/page-campus.jpg";
-import { supabase } from "@/integrations/supabase/client";
 
 type Photo = { id: string; image_url: string; title: string | null; category: string | null };
 
@@ -12,27 +10,8 @@ const DEFAULT_FACILITIES = [
 ];
 
 const Campus = () => {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [page, setPage] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadData() {
-      const [pRes, gRes] = await Promise.all([
-        supabase.from("pages").select("*").eq("slug", "campus").maybeSingle(),
-        supabase.from("campus_gallery").select("*").order("sort_order")
-      ]);
-      
-      if (pRes.data) setPage(pRes.data);
-      if (gRes.data) setPhotos(gRes.data as Photo[]);
-      setLoading(false);
-    }
-    loadData();
-  }, []);
-
-  if (loading) {
-    return <div className="min-h-[70vh] flex items-center justify-center">Loading Campus...</div>;
-  }
+  const photos: Photo[] = [];
+  const page: any = null;
 
   const body = page?.body || {};
   const facilities = body.facilities || DEFAULT_FACILITIES;
