@@ -14,23 +14,17 @@ interface NewsSectionProps {
   title?: string;
 }
 
+const MOCK_NEWS = [
+  { id: "1", title: "Annual Research Highlights", summary: "Highlights from a year of research and innovation.", vol_label: "News", issue_date: "2026-04-01" },
+  { id: "2", title: "Convocation 2025", summary: "Celebrating our graduating class of agricultural scientists.", vol_label: "Event", issue_date: "2026-03-15" },
+  { id: "3", title: "Best Crop Innovation Award", summary: "JKKMCAS faculty wins national recognition.", vol_label: "Achievement", issue_date: "2026-02-20" },
+  { id: "4", title: "Field Visit Recap", summary: "Cross-state agronomy visits and learnings.", vol_label: "News", issue_date: "2026-01-10" },
+];
+
 const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProps) => {
   const eyebrow = propEyebrow || "Stay Updated";
   const title = propTitle || "News & Events";
-  const [items, setItems] = React.useState<any[]>([]);
-
-  React.useEffect(() => {
-    const fetchNews = async () => {
-      const { data } = await supabase
-        .from("news_events")
-        .select("*")
-        .eq("published", true)
-        .order("issue_date", { ascending: false })
-        .limit(6);
-      if (data) setItems(data);
-    };
-    fetchNews();
-  }, []);
+  const [items] = React.useState<any[]>(MOCK_NEWS);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
