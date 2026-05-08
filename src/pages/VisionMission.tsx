@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, Target, Trophy } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import heroImg from "@/assets/page-academics.jpg";
+
+import heroImg from "@/assets/page-academics.jpg"; // Using a generic fallback
 
 import vm1 from "@/assets/vm-1.jpg";
 import vm2 from "@/assets/vm-2.jpg";
@@ -27,7 +29,20 @@ const DEFAULT_PILLARS = [
 
 const VisionMission = () => {
   const page: any = null;
-  const pillars = DEFAULT_PILLARS;
+  const loading = false;
+
+  if (loading) {
+    return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
+  }
+
+  const body = page?.body || {};
+  const pillarsData = body.pillars || [];
+  
+  // Map icons back to the dynamic data
+  const icons = [Eye, Target, Trophy];
+  const pillars = pillarsData.length > 0 
+    ? pillarsData.map((p: any, i: number) => ({ ...p, icon: icons[i % icons.length] }))
+    : DEFAULT_PILLARS;
 
   return (
     <>

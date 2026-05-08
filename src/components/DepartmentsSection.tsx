@@ -3,9 +3,28 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { departmentsData } from "@/data/departmentsData";
 
-interface DepartmentsSectionProps { eyebrow?: string; title?: string; subtitle?: string; }
+const LOCAL_IMAGES: Record<string, string> = {
+  "Crop Management": deptCrop,
+  "Crop Improvement": deptBreeding,
+  "Crop Protection": deptPest,
+  "Horticulture": deptHorti,
+  "Social Science": deptSocial,
+  "Research Lab": deptLab,
+};
 
-const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: propSubtitle }: DepartmentsSectionProps) => {
+const DEFAULT_DEPTS = ["Crop Management", "Crop Improvement", "Crop Protection", "Horticulture", "Social Science", "Research Lab"];
+
+interface DepartmentsSectionProps {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const DepartmentsSection = ({ 
+  eyebrow: propEyebrow, 
+  title: propTitle, 
+  subtitle: propSubtitle 
+}: DepartmentsSectionProps) => {
   const eyebrow = propEyebrow || "Our Departments";
   const title = propTitle || "Centers of Excellence";
   const subtitle = propSubtitle || "Six interconnected pillars driving innovation in agricultural sciences.";

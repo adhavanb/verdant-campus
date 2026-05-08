@@ -1,4 +1,4 @@
-import { GraduationCap, Phone, Mail } from "lucide-react";
+import { GraduationCap, MapPin, Phone, Mail } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
 
 const Footer = () => {
@@ -8,8 +8,9 @@ const Footer = () => {
     email: "deanjkkmcas@tnau.ac.in, jkkmcas@gmail.com",
     address: "Erode, Tamil Nadu",
     coordinates: "11.4589° N, 77.3486° E",
-    map_url: "https://maps.app.goo.gl/h9RASaspNLeWhkx86",
+    map_url: "https://maps.app.goo.gl/h9RASaspNLeWhkx86"
   };
+
   const quickLinks = ["Home", "Admission", "Facilities", "Gallery", "Contact"];
 
   return (
@@ -79,6 +80,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
+
         <div className="border-t pt-6" style={{ borderColor: "hsla(0,0%,100%,0.1)" }}>
           <p className="text-center text-sm" style={{ color: "hsla(0,0%,100%,0.4)" }}>
             © {new Date().getFullYear()} J.K.K. Munirajah College of Agricultural Science. All rights reserved.

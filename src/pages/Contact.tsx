@@ -11,7 +11,7 @@ const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [busy, setBusy] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setTimeout(() => {
@@ -23,7 +23,9 @@ const Contact = () => {
 
   return (
     <>
-      <PageHero eyebrow="Contact Us" title="Let's start a conversation."
+      <PageHero
+        eyebrow="Contact Us"
+        title="Let's start a conversation."
         subtitle="Whether it's an admission enquiry, a partnership proposal or a campus visit — we'd love to hear from you."
         image={heroImg}
         quickLinks={[

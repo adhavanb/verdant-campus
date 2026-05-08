@@ -38,6 +38,11 @@ export default function FacultyProfile() {
             <ArrowLeft className="w-4 h-4" /> Back to Faculty
           </Link>
         </div>
+        
+        {/* Abstract Background Pattern */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none" 
+             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }} 
+        />
       </div>
 
       {/* Profile Card */}

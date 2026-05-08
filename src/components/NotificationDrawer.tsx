@@ -5,7 +5,7 @@ import { Bell, X } from "lucide-react";
 
 const NotificationDrawer = () => {
   const [open, setOpen] = useState(false);
-  const config = { image_url: "", enabled: false };
+  const config: { image_url: string; enabled: boolean } | null = null;
 
   // Auto-open on every load if enabled
   useEffect(() => {
