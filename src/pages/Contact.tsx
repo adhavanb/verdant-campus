@@ -137,6 +137,7 @@ const Contact = () => {
             </button>
           </form>
         </SectionReveal>
+        </div>
       </section>
     </>
   );
