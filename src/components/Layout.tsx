@@ -31,6 +31,7 @@ const Layout = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <CustomCursor />
       <ScrollProgress />
       <Navbar />
       <AnimatePresence mode="wait">
