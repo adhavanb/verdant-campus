@@ -10,6 +10,7 @@ export default function Academics() {
   return (
     <>
       <PageHero
+        slug="academics"
         eyebrow="Academics"
         title="A curriculum cultivated for tomorrow."
         subtitle="Four-year UG programmes designed around ICAR & TNAU standards, balancing rigorous coursework with experiential learning."

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, Target, Trophy } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 import heroImg from "@/assets/page-academics.jpg"; // Using a generic fallback
 
@@ -28,29 +29,48 @@ const DEFAULT_PILLARS = [
 ];
 
 const VisionMission = () => {
-  const page: any = null;
-  const loading = false;
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/home_api.php`)
+      .then(res => res.json())
+      .then(json => {
+        setData(json.about);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
 
   if (loading) {
     return <div className="min-h-[70vh] flex items-center justify-center">Loading...</div>;
   }
 
-  const body = page?.body || {};
-  const pillarsData = body.pillars || [];
-  
-  // Map icons back to the dynamic data
-  const icons = [Eye, Target, Trophy];
-  const pillars = pillarsData.length > 0 
-    ? pillarsData.map((p: any, i: number) => ({ ...p, icon: icons[i % icons.length] }))
-    : DEFAULT_PILLARS;
+  const pillars = [
+    {
+      icon: Eye,
+      title: "Vision",
+      text: data?.vision_content || DEFAULT_PILLARS[0].text,
+    },
+    {
+      icon: Target,
+      title: "Mission",
+      text: data?.mission_content || DEFAULT_PILLARS[1].text,
+    },
+    {
+      icon: Trophy,
+      title: "Goals",
+      text: data?.goals_content || DEFAULT_PILLARS[2].text,
+    },
+  ];
 
   return (
     <>
       <PageHero
-        eyebrow={page?.hero_eyebrow || "Our Mission"}
-        title={page?.title || "Sowing knowledge. Reaping impact."}
-        subtitle={page?.hero_subtitle || "Committed to fostering lifelong learning and intellectual growth in agricultural sciences."}
-        image={page?.hero_image_url || heroImg}
+        eyebrow="Our Mission"
+        title="Sowing knowledge. Reaping impact."
+        subtitle="Committed to fostering lifelong learning and intellectual growth in agricultural sciences."
+        image={heroImg}
       />
 
       <section className="relative py-24 lg:py-32 overflow-hidden">
@@ -118,7 +138,7 @@ const VisionMission = () => {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-0 left-4 lg:left-0 w-[60%] aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(5,80,40,0.25)] z-10"
               >
-                <img src={vm1} alt="Hands holding seedlings" loading="lazy" className="w-full h-full object-cover" />
+                <img src={getFullUrl(data?.image_url || vm1)} alt="Hands holding seedlings" loading="lazy" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-agri-deep/30 to-transparent" />
               </motion.div>
 
@@ -129,7 +149,7 @@ const VisionMission = () => {
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-16 right-0 w-[58%] aspect-square rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(5,80,40,0.25)] z-20"
               >
-                <img src={vm2} alt="Scientist examining crops" loading="lazy" className="w-full h-full object-cover" />
+                <img src={getFullUrl(data?.image_url2 || vm2)} alt="Scientist examining crops" loading="lazy" className="w-full h-full object-cover" />
               </motion.div>
 
               <motion.div
@@ -139,7 +159,7 @@ const VisionMission = () => {
                 transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute bottom-0 left-8 lg:left-12 w-[55%] aspect-[5/4] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(5,80,40,0.25)] z-30"
               >
-                <img src={vm3} alt="Aerial view of fields" loading="lazy" className="w-full h-full object-cover" />
+                <img src={getFullUrl(data?.image_url3 || vm3)} alt="Aerial view of fields" loading="lazy" className="w-full h-full object-cover" />
               </motion.div>
 
               <motion.div

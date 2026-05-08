@@ -60,6 +60,7 @@ export default function Admissions() {
   return (
     <>
       <PageHero
+        slug="admissions"
         eyebrow="Admissions 2026 - 27"
         title="JKKMCAS Admission Enquiry."
         subtitle="B.Sc. (Hons.) Agriculture & B.Sc. (Hons.) Horticulture — submit the form and our admissions team will get in touch."

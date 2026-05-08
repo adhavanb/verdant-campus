@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Sprout, Leaf, Wheat, TreeDeciduous, Tractor, FlaskConical } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { homeData } from "@/data/homeData";
 
@@ -22,7 +23,21 @@ const ScopeSection = ({
   title: propTitle, 
   subtitle: propSubtitle 
 }: ScopeSectionProps) => {
-  const items = propItems && propItems.length > 0 ? propItems : DEFAULT_ITEMS;
+  const [liveItems, setLiveItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("http://localhost/verdant-campus/home_api.php")
+      .then(res => res.json())
+      .then(data => {
+        if (data.careerScope) {
+           setLiveItems(data.careerScope.map((text: string) => ({ text })));
+        } else if (data.career) {
+           setLiveItems(data.career.map((c: any) => ({ text: c.title })));
+        }
+      });
+  }, []);
+
+  const items = liveItems.length > 0 ? liveItems : (propItems && propItems.length > 0 ? propItems : DEFAULT_ITEMS);
   const eyebrow = propEyebrow || "Career Opportunities";
   const title = propTitle || "Your Scope After Graduation";
   const subtitle = propSubtitle || "Diverse career pathways across government, private, and entrepreneurial sectors.";

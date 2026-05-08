@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { departmentsData } from "@/data/departmentsData";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 
 
@@ -20,14 +21,22 @@ const DepartmentsSection = ({
   const title = propTitle || "Centers of Excellence";
   const subtitle = propSubtitle || "Six interconnected pillars driving innovation in agricultural sciences.";
 
-  const getImg = (slug: string) => {
-    return departmentsData[slug]?.cover || "/dept-crop.jpg";
-  };
+  const [depts, setDepts] = useState<any[]>([]);
 
-  const departments = Object.entries(departmentsData).map(([slug, d]) => ({
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/home_api.php`)
+      .then(res => res.json())
+      .then(data => {
+        // Use centers for the "Centers of Excellence" title if available
+        const items = data.depts || data.departments || Object.entries(departmentsData).map(([slug, d]) => ({ name: d.name, slug, image_url: departmentsData[slug]?.cover }));
+        setDepts(items);
+      });
+  }, []);
+
+  const departments = depts.map(d => ({
     name: d.name,
-    image: getImg(slug),
-    slug
+    image: getFullUrl(d.image_url && d.image_url.trim() !== "" ? d.image_url : "/dept-crop.jpg"),
+    slug: d.slug
   }));
   const [hovered, setHovered] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -38,11 +47,11 @@ const DepartmentsSection = ({
       const w = window.innerWidth;
       setIsMobile(w < 768);
       if (w < 768) {
-        setSize({ orbit: 110, item: 90 });
+        setSize({ orbit: 120, item: 90 });
       } else if (w < 1280) {
-        setSize({ orbit: 280, item: 220 });
+        setSize({ orbit: 320, item: 220 });
       } else {
-        setSize({ orbit: 340, item: 260 });
+        setSize({ orbit: 380, item: 300 });
       }
     };
     update();

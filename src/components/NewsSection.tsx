@@ -1,8 +1,10 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Calendar, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { homeData } from "@/data/homeData";
+import { API_BASE_URL } from "@/config";
 
 const categoryColors: Record<string, string> = {
   Event: "bg-secondary/20 text-secondary border-secondary/30",
@@ -13,9 +15,16 @@ const categoryColors: Record<string, string> = {
 interface NewsSectionProps { eyebrow?: string; title?: string; }
 
 const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProps) => {
+  const [items, setItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/home_api.php`)
+      .then(res => res.json())
+      .then(data => setItems(data.news || []));
+  }, []);
+
   const eyebrow = propEyebrow || "Stay Updated";
   const title = propTitle || "News & Events";
-  const items = homeData.news;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -108,38 +117,43 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
           style={{ scrollbarWidth: "none", overflowY: "visible" }}
         >
           {items.map((item, i) => (
-            <motion.article
+            <Link
+              to={`/news/${item.id}`}
               key={item.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -4, scale: 1.02 }}
-              className="snap-start shrink-0 w-[85vw] sm:w-[380px] rounded-3xl p-6 flex flex-col bg-card/70 backdrop-blur-xl border border-white/40 shadow-lg hover:shadow-2xl hover:border-secondary/40 transition-shadow cursor-pointer relative overflow-hidden group"
+              className="snap-start shrink-0"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
-              <div className="relative flex items-center justify-between mb-4">
-                <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.type] || categoryColors.News}`}
-                >
-                  {item.type || "News"}
-                </span>
-                <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Calendar className="w-3 h-3" />
-                  {item.date}
+              <motion.article
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                whileHover={{ y: -4, scale: 1.02 }}
+                className="w-[85vw] sm:w-[380px] h-full rounded-3xl p-6 flex flex-col bg-card/70 backdrop-blur-xl border border-white/40 shadow-lg hover:shadow-2xl hover:border-secondary/40 transition-shadow cursor-pointer relative overflow-hidden group"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
+                <div className="relative flex items-center justify-between mb-4">
+                  <span
+                    className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.type] || categoryColors.News}`}
+                  >
+                    {item.type || "News"}
+                  </span>
+                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <Calendar className="w-3 h-3" />
+                    {item.date}
+                  </div>
                 </div>
-              </div>
-              <h3 className="relative font-heading font-semibold text-lg text-foreground mb-3 leading-snug">
-                {item.title}
-              </h3>
-              <p className="relative text-sm text-muted-foreground flex-1 mb-4 leading-relaxed">
-                {item.summary}
-              </p>
-              <div className="relative flex items-center gap-1 text-sm text-secondary font-medium group/link">
-                Read More{" "}
-                <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </div>
-            </motion.article>
+                <h3 className="relative font-heading font-semibold text-lg text-foreground mb-3 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="relative text-sm text-muted-foreground flex-1 mb-4 leading-relaxed">
+                  {item.summary}
+                </p>
+                <div className="relative flex items-center gap-1 text-sm text-secondary font-medium group/link">
+                  Read More{" "}
+                  <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                </div>
+              </motion.article>
+            </Link>
           ))}
         </div>
       </div>

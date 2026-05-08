@@ -25,6 +25,7 @@ import WardCounseling from "./pages/students/WardCounseling";
 import StudyLink from "./pages/students/StudyLink";
 import NotFound from "./pages/NotFound";
 import Admissions from "./pages/Admissions";
+import NewsDetail from "./pages/NewsDetail";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -37,6 +38,15 @@ import AdminNewsletter from "./pages/admin/Newsletter";
 import AdminAdmins from "./pages/admin/Admins";
 import AdminSettings from "./pages/admin/Settings";
 import GenericPage from "./pages/admin/GenericPage";
+import AdminPublications from "./pages/admin/Publications";
+import HomeManager from "./pages/admin/HomeManager";
+import AboutManager from "./pages/admin/AboutManager";
+import ApprovalOrdersManager from "./pages/admin/ApprovalOrders";
+import GovernanceManager from "./pages/admin/GovernanceManager";
+import AboutPersonsManager from "./pages/admin/AboutPersonsManager";
+import HeroManager from "./pages/admin/HeroManager";
+import HomeSliderManager from "./pages/admin/HomeSliderManager";
+import FooterSettings from "./pages/admin/FooterSettings";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +65,7 @@ const App = () => {
               <Routes>
                 <Route element={<Layout />}>
                   <Route path="/" element={<Index />} />
+                  <Route path="/news/:id" element={<NewsDetail />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/approval-orders" element={<ApprovalOrders />} />
                   <Route path="/vision-mission" element={<VisionMission />} />
@@ -77,12 +88,21 @@ const App = () => {
                 <Route path="/admin/login" element={<Login />} />
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<Dashboard />} />
-                  <Route path="home" element={<GenericPage />} />
+                  <Route path="hero" element={<HeroManager />} />
+                  <Route path="home" element={<HomeManager />} />
+                  <Route path="home/slider" element={<HomeSliderManager />} />
+                  <Route path="about" element={<AboutManager />} />
+                  <Route path="about/approval" element={<ApprovalOrdersManager />} />
+                  <Route path="about/governance" element={<GovernanceManager />} />
+                  <Route path="about/founder" element={<AboutPersonsManager />} />
+                  <Route path="about/chairperson" element={<AboutPersonsManager />} />
+                  <Route path="about/secretary" element={<AboutPersonsManager />} />
+                  <Route path="about/principal" element={<AboutPersonsManager />} />
                   <Route path="about/:section" element={<GenericPage />} />
                   <Route path="academics/department/:slug" element={<GenericPage />} />
                   <Route path="academics/:section" element={<GenericPage />} />
                   <Route path="faculty/profile" element={<AdminFaculty />} />
-                  <Route path="faculty/publication" element={<GenericPage />} />
+                  <Route path="faculty/publication" element={<AdminPublications />} />
                   <Route path="students/:section" element={<GenericPage />} />
                   <Route path="newsletter" element={<AdminNewsletter />} />
                   <Route path="gallery/:category" element={<AdminGallery />} />
@@ -90,6 +110,7 @@ const App = () => {
                   <Route path="messages" element={<AdminMessages />} />
                   <Route path="admins" element={<AdminAdmins />} />
                   <Route path="settings" element={<AdminSettings />} />
+                  <Route path="settings/footer" element={<FooterSettings />} />
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

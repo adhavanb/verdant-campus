@@ -25,6 +25,7 @@ const Contact = () => {
   return (
     <>
       <PageHero
+        slug="contact"
         eyebrow="Contact Us"
         title="Let's start a conversation."
         subtitle="Whether it's an admission enquiry, a partnership proposal or a campus visit — we'd love to hear from you."

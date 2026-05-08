@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard, Home, Info, GraduationCap, Users, UserSquare2,
+  LayoutDashboard, Home, Layout, Info, GraduationCap, Users, UserSquare2,
   Newspaper, Image, FileWarning, Mail, ShieldCheck, Settings, LogOut,
-  ChevronDown, X
+  ChevronDown, X, MapPin
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,10 +17,12 @@ type Item = {
 const menu: Item[] = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/home", label: "Home Management", icon: Home },
+  { to: "/admin/home/slider", label: "Home Slider", icon: Image },
+  { label: "Hero Banners", to: "/admin/hero", icon: Layout },
   {
     label: "About Management", icon: Info, children: [
       { to: "/admin/about/founder", label: "Founder & Trustee" },
-      { to: "/admin/about/vision", label: "Vision & Mission" },
+      { to: "/admin/about", label: "Vision & Mission" },
       { to: "/admin/about/approval", label: "Approval Orders" },
       { to: "/admin/about/chairperson", label: "Chairperson Message" },
       { to: "/admin/about/secretary", label: "Secretary Message" },
@@ -70,6 +72,7 @@ const menu: Item[] = [
   { to: "/admin/messages", label: "Contact Messages", icon: Mail },
   { to: "/admin/admins", label: "Admins", icon: ShieldCheck },
   { to: "/admin/settings", label: "Settings", icon: Settings },
+  { to: "/admin/settings/footer", label: "Footer Settings", icon: MapPin },
 ];
 
 export default function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {

@@ -1,167 +1,220 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, User, Award, BookOpen, Briefcase, GraduationCap, Calendar } from "lucide-react";
+import { ArrowLeft, User, Award, GraduationCap, BookOpen, Star, Briefcase, Mail, ShieldCheck } from "lucide-react";
+import { API_BASE_URL, getFullUrl } from "@/config";
 import SectionReveal from "@/components/SectionReveal";
-import { getImage } from "./Faculty";
-import { facultyData } from "@/data/facultyData";
-import { facultyProfilesData } from "@/data/facultyProfiles";
+import { getImage } from "@/utils/facultyUtils";
 
 export default function FacultyProfile() {
-  const { name: slugParam } = useParams();
+  const { name: slug } = useParams();
+  const [member, setMember] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  // Find member from all departments
-  const member = facultyData.flatMap(d => d.members).find(m => m.slug === slugParam);
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api.php`)
+      .then(res => res.json())
+      .then(data => {
+        const found = data.find((m: any) => m.slug === slug);
+        setMember(found);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Error fetching profile:", err);
+        setLoading(false);
+      });
+  }, [slug]);
 
-  if (!member) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#f8fcf9]">
-        <p className="text-xl font-semibold text-agri-deep">Faculty profile not found.</p>
-        <Link to="/faculty" className="text-agri-leaf underline">← Back to Faculty</Link>
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center bg-[#f0f9f1]">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-16 h-16 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-emerald-900 font-bold animate-pulse">Loading Profile...</p>
       </div>
-    );
-  }
+    </div>
+  );
 
-  // facultyProfilesData keys have no dashes; slugs do — normalize before lookup
-  const profileKey = member.slug.replace(/-/g, "");
-  const p = facultyProfilesData[profileKey] ?? {};
-
-  // Find which department this member belongs to
-  const dept = facultyData.find(d => d.members.some(m => m.slug === member.slug));
+  if (!member) return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-[#f0f9f1]">
+      <h2 className="text-3xl font-bold text-emerald-900">Profile Not Found</h2>
+      <Link to="/faculty" className="bg-emerald-700 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-emerald-800 transition">
+        ← Back to Faculty List
+      </Link>
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-[#f8fcf9] pb-24">
-      {/* Hero Banner */}
-      <div className="bg-agri-deep pt-32 pb-48 px-6 lg:px-10 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: "radial-gradient(circle at 70% 50%, #4ade80 0%, transparent 60%)" }} />
-        <div className="container mx-auto relative z-10">
-          <Link to="/faculty" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-8 transition-colors">
+    <div className="min-h-screen bg-[#f8faf8]">
+      {/* Premium Header Banner */}
+      <div className="h-[400px] bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
+        <div className="container mx-auto px-6 h-full flex items-start pt-32">
+          <Link to="/faculty" className="flex items-center gap-2 text-emerald-100 hover:text-white transition-all bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full text-sm font-bold border border-white/20 shadow-xl">
             <ArrowLeft className="w-4 h-4" /> Back to Faculty
           </Link>
         </div>
-        
-        {/* Abstract Background Pattern */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none" 
-             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }} 
-        />
       </div>
 
-      {/* Profile Card */}
-      <div className="container mx-auto px-6 lg:px-10 -mt-36 relative z-10">
-        <SectionReveal>
-          <div className="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row border border-border">
-
-            {/* Left Sidebar */}
-            <div className="w-full lg:w-[28%] bg-agri-soft/20 p-8 flex flex-col items-center text-center border-r border-border">
-              <div className="w-48 h-56 rounded-2xl overflow-hidden shadow-xl mb-6 border-4 border-white bg-white">
-                <img
-                  src={getImage(member.name, member.photo_url)}
-                  alt={member.name}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <h1 className="text-2xl font-bold text-agri-deep mb-2 font-heading leading-tight">{member.name}</h1>
-              <span className="px-4 py-1.5 bg-agri-leaf text-white text-xs font-bold uppercase tracking-wider rounded-full mb-3">
-                {member.designation}
-              </span>
-              <p className="text-muted-foreground text-sm font-medium mb-1">{dept?.department}</p>
-              {p.dob && (
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2">
-                  <Calendar className="w-3.5 h-3.5" /> {p.dob}
-                </p>
-              )}
-
-              {/* Quick Stats — show numeric counts only */}
-              <div className="mt-6 w-full grid grid-cols-3 gap-2 text-center">
-                {[
-                  { label: "Experience", value: extractNumber(p.experience) || "—" },
-                  { label: "Courses", value: extractNumber(p.coursesHandled) || "—" },
-                  { label: "Manuals", value: extractNumber(p.manuals) || "—" },
-                ].map(s => (
-                  <div key={s.label} className="bg-white rounded-xl px-2 py-3 border border-agri-soft/50 shadow-sm">
-                    <p className="text-xl font-bold text-agri-deep leading-tight">{s.value}</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5 uppercase tracking-wide">{s.label}</p>
+      {/* Profile Container */}
+      <div className="container mx-auto px-6 lg:px-10 -mt-40 pb-24 relative z-20">
+        <div className="flex flex-col lg:flex-row gap-8">
+          
+          {/* Left: Professional Card */}
+          <div className="lg:w-[32%] shrink-0">
+            <SectionReveal>
+              <div className="bg-white rounded-[2rem] shadow-2xl border border-emerald-50 overflow-hidden sticky top-24">
+                <div className="p-8 flex flex-col items-center text-center">
+                  <div className="relative group">
+                    <div className="absolute -inset-2 bg-emerald-600 rounded-[2.5rem] opacity-20 blur-xl group-hover:opacity-40 transition-opacity"></div>
+                    <div className="w-56 h-64 rounded-[2rem] overflow-hidden relative border-4 border-white shadow-xl bg-slate-50">
+                      <img src={getFullUrl(getImage(member.name, member.photo_url))} className="w-full h-full object-cover object-top" />
+                    </div>
                   </div>
-                ))}
+                  
+                  <div className="mt-8 space-y-2">
+                    <h1 className="text-3xl font-black text-emerald-950 leading-tight">{member.name}</h1>
+                    <div className="inline-flex bg-emerald-50 text-emerald-700 px-4 py-1.5 rounded-xl font-bold text-xs uppercase tracking-widest border border-emerald-100">
+                      {member.designation}
+                    </div>
+                    <p className="text-slate-500 font-bold text-sm">{member.department}</p>
+                    <p className="text-emerald-600/70 text-xs font-black uppercase tracking-tighter italic">{member.college}</p>
+                  </div>
+
+                  <div className="w-full h-px bg-slate-100 my-8"></div>
+
+                  <div className="w-full grid grid-cols-2 gap-4">
+                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                      <p className="text-[10px] text-slate-400 font-black uppercase mb-1">Experience</p>
+                      <p className="text-xl font-black text-emerald-900">{member.experience || "0"}+ Yrs</p>
+                    </div>
+                    <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
+                      <p className="text-[10px] text-slate-400 font-black uppercase mb-1">Students</p>
+                      <p className="text-xl font-black text-emerald-900">{member.students_guided || "0"}</p>
+                    </div>
+                  </div>
+
+                  {member.dob_age && (
+                    <div className="mt-6 flex items-center gap-2 text-slate-400 text-xs font-bold">
+                      <Mail className="w-4 h-4" /> {member.email || "No Email Provided"}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-
-            {/* Right Content */}
-            <div className="w-full lg:w-[72%] p-8 lg:p-12 space-y-10">
-
-              <Section icon={User} title="Personal & Academic Overview">
-                <Field label="Qualification" value={p.qualification} />
-                <Field label="Additional Qualifications" value={p.additionalQualifications} />
-                <Field label="Specialization" value={p.specialization} />
-                <Field label="Experience" value={p.experience} />
-              </Section>
-
-              <Section icon={GraduationCap} title="Teaching & Research">
-                <Stat label="Courses Handled" value={p.coursesHandled} />
-                <Stat label="Students Guided" value={p.studentsGuided} />
-                <Stat label="Books / Chapters" value={p.books} />
-                <Stat label="Research Articles" value={p.articles} />
-                <Stat label="Course Manuals" value={p.manuals} />
-                <Stat label="Tech / Varieties" value={p.varieties} />
-              </Section>
-
-              {(p.achievements || p.awards) && (
-                <Section icon={Award} title="Achievements & Awards">
-                  <Field label="Notable Achievements" value={p.achievements} />
-                  <Field label="Awards" value={p.awards} />
-                  <Field label="Additional Responsibilities" value={p.responsibilities} />
-                </Section>
-              )}
-
-              <Section icon={Briefcase} title="Professional Development">
-                <Field label="Workshops Organized" value={p.workshopsOrganized} />
-                <Field label="Workshops / Training Attended" value={p.workshopsAttended} />
-                <Field label="Professional Memberships" value={p.memberships} />
-                {p.others && p.others !== "-" && p.others !== "Nil" && p.others !== "NIL" && (
-                  <Field label="Others" value={p.others} />
-                )}
-              </Section>
-
-            </div>
+            </SectionReveal>
           </div>
-        </SectionReveal>
+
+          {/* Right: Detailed Content */}
+          <div className="flex-1 space-y-8">
+            {/* Academic Highlights */}
+            <SectionReveal delay={0.1}>
+              <div className="bg-white rounded-[2rem] shadow-xl p-8 lg:p-12 border border-slate-50">
+                <div className="flex items-center gap-4 mb-10 pb-4 border-b border-emerald-50">
+                  <div className="p-3 bg-emerald-600 rounded-2xl text-white shadow-lg">
+                    <GraduationCap className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-black text-emerald-950">Academic Credentials</h2>
+                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Educational Background & Specialization</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <InfoCard label="Educational Qualification" value={member.qualification} icon={ShieldCheck} />
+                  <InfoCard label="Additional Qualifications" value={member.additional_quals} icon={Star} />
+                  <InfoCard label="Core Specialization" value={member.specialization} icon={BookOpen} />
+                  <InfoCard label="Date of Birth & Age" value={member.dob_age} icon={User} />
+                </div>
+              </div>
+            </SectionReveal>
+
+            {/* Research & Publications */}
+            <SectionReveal delay={0.2}>
+              <div className="bg-emerald-950 rounded-[2rem] shadow-xl p-8 lg:p-12 text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-600/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-10 pb-4 border-b border-white/10">
+                    <div className="p-3 bg-white text-emerald-950 rounded-2xl shadow-lg">
+                      <BookOpen className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black">Research & Publications</h2>
+                      <p className="text-xs text-emerald-400/70 font-bold uppercase tracking-widest mt-1">Contribution to Academic Science</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                    <StatCard label="Books/Chapters" value={member.books_chapters} />
+                    <StatCard label="Research Articles" value={member.research_articles} />
+                    <StatCard label="Course Manuals" value={member.course_manuals} />
+                    <StatCard label="Tech/Varieties" value={member.varieties_tech} />
+                    <StatCard label="Awards Won" value={member.awards} />
+                    <StatCard label="Students Guided" value={member.students_guided} />
+                  </div>
+                </div>
+              </div>
+            </SectionReveal>
+
+            {/* Extra Details */}
+            <SectionReveal delay={0.3}>
+              <div className="bg-white rounded-[2rem] shadow-xl p-8 lg:p-12 border border-slate-50">
+                <div className="flex items-center gap-4 mb-10 pb-4 border-b border-emerald-50">
+                  <div className="p-3 bg-amber-500 rounded-2xl text-white shadow-lg">
+                    <Award className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-black text-emerald-950">Notable Achievements</h2>
+                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Awards, Honors & Responsibilities</p>
+                  </div>
+                </div>
+
+                <div className="space-y-8">
+                  <TextSection label="Key Achievements" value={member.achievements} />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <TextSection label="Additional Responsibilities" value={member.responsibilities} />
+                    <TextSection label="Workshops Organized" value={member.workshops_organized} />
+                    <TextSection label="Workshops Attended" value={member.workshops_attended} />
+                    <TextSection label="Memberships" value={member.memberships} />
+                  </div>
+                </div>
+              </div>
+            </SectionReveal>
+
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-function extractNumber(v?: string): string {
-  if (!v) return "";
-  const m = String(v).match(/\d+/);
-  return m ? m[0] : "";
-}
-
-function Section({ icon: Icon, title, children }: { icon: any; title: string; children: React.ReactNode }) {
+function InfoCard({ label, value, icon: Icon }: any) {
+  if (!value || value === "—" || value === "Nil") return null;
   return (
-    <div>
-      <h2 className="text-xl font-bold text-agri-deep mb-6 flex items-center gap-3 pb-4 border-b border-border">
-        <Icon className="w-6 h-6 text-agri-leaf" /> {title}
-      </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">{children}</div>
+    <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-4 hover:bg-emerald-50/30 transition-colors">
+      <div className="p-2.5 bg-white rounded-xl shadow-sm border border-slate-100 text-emerald-600">
+        <Icon className="w-5 h-5" />
+      </div>
+      <div>
+        <p className="text-[10px] text-slate-400 font-black uppercase mb-1">{label}</p>
+        <p className="text-emerald-950 font-bold text-sm leading-snug">{value}</p>
+      </div>
     </div>
   );
 }
 
-function Field({ label, value }: { label: string; value?: string }) {
-  if (!value || value === "-" || value === "Nil" || value === "NIL") return null;
+function StatCard({ label, value }: any) {
   return (
-    <div className="space-y-1 col-span-1">
-      <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">{label}</p>
-      <p className="font-semibold text-agri-deep text-sm">{value}</p>
+    <div className="bg-white/5 border border-white/10 p-6 rounded-3xl text-center backdrop-blur-sm">
+      <p className="text-3xl font-black text-white mb-2">{value || "0"}</p>
+      <p className="text-[9px] text-emerald-400 font-black uppercase tracking-widest">{label}</p>
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value?: string }) {
-  const display = (!value || value === "-" || value === "Nil" || value === "NIL") ? "—" : value;
+function TextSection({ label, value }: any) {
+  if (!value || value === "—" || value === "Nil") return null;
   return (
-    <div className="p-4 rounded-xl bg-agri-soft/20 border border-agri-soft/50 text-center">
-      <h4 className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">{label}</h4>
-      <p className="text-xl font-bold text-agri-deep leading-tight">{display}</p>
+    <div className="space-y-2">
+      <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest">{label}</p>
+      <p className="text-emerald-950 font-bold text-sm leading-relaxed">{value}</p>
     </div>
   );
 }

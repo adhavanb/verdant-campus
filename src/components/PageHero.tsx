@@ -1,25 +1,45 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export interface PageHeroProps {
-  title: string;
-  subtitle: string;
-  image: string;
+  slug?: string; // New prop for dynamic fetching
+  title?: string;
+  subtitle?: string;
+  image?: string;
   eyebrow?: string;
   quickLinks?: { label: string; href: string }[];
 }
 
-const PageHero = ({ title, subtitle, image, eyebrow, quickLinks = [] }: PageHeroProps) => {
+const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propImage, eyebrow: propEyebrow, quickLinks = [] }: PageHeroProps) => {
+  const [data, setData] = useState<any>(null);
+  
   const root = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const bgLayer1 = useRef<HTMLDivElement>(null);
   const bgLayer2 = useRef<HTMLDivElement>(null);
+
+  // Fetch dynamic hero data if slug is provided
+  useEffect(() => {
+    if (slug) {
+      fetch(`${API_BASE_URL}/hero_api.php?slug=${slug}`)
+        .then(res => res.json())
+        .then(d => { if (d && d.title) setData(d); })
+        .catch(() => {});
+    }
+  }, [slug]);
+
+  // Use dynamic data if available, otherwise use props
+  const title = data?.title || propTitle;
+  const subtitle = data?.subtitle || propSubtitle;
+  const image = data?.image_url ? getFullUrl(data.image_url) : propImage;
+  const eyebrow = data?.eyebrow || propEyebrow;
 
   useEffect(() => {
     if (!root.current) return;
@@ -63,7 +83,7 @@ const PageHero = ({ title, subtitle, image, eyebrow, quickLinks = [] }: PageHero
     }, root);
 
     return () => ctx.revert();
-  }, []);
+  }, [data]); // Re-run animation when data arrives
 
   return (
     <section
@@ -97,15 +117,17 @@ const PageHero = ({ title, subtitle, image, eyebrow, quickLinks = [] }: PageHero
               aspectRatio: "4 / 3",
             }}
           >
-            <img
-              ref={imgRef}
-              src={image}
-              alt={title}
-              width={1600}
-              height={1200}
-              className="w-full h-full object-cover will-change-transform"
-              style={{ transform: "scale(1.05)" }}
-            />
+            {image && (
+              <img
+                ref={imgRef}
+                src={image}
+                alt={title}
+                width={1600}
+                height={1200}
+                className="w-full h-full object-cover will-change-transform"
+                style={{ transform: "scale(1.05)" }}
+              />
+            )}
             {/* Soft green-to-transparent overlay */}
             <div
               className="absolute inset-0 mix-blend-multiply"

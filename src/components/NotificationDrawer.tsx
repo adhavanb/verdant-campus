@@ -2,10 +2,24 @@ import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X } from "lucide-react";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 const NotificationDrawer = () => {
   const [open, setOpen] = useState(false);
-  const config: { image_url: string; enabled: boolean } | null = null;
+  const [config, setConfig] = useState<{ image_url: string; enabled: any } | null>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/home_api.php`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.notice) {
+          setConfig({
+            image_url: data.notice.image_url,
+            enabled: parseInt(data.notice.enabled) === 1
+          });
+        }
+      });
+  }, []);
 
   // Auto-open on every load if enabled
   useEffect(() => {
@@ -95,7 +109,7 @@ const NotificationDrawer = () => {
                   </motion.button>
 
                   <motion.img
-                    src={config.image_url}
+                    src={getFullUrl(config.image_url)}
                     alt="Latest college notice"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

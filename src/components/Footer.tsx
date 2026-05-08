@@ -1,13 +1,24 @@
 import { GraduationCap, MapPin, Phone, Mail } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/config";
 
 const Footer = () => {
+  const [settings, setSettings] = useState<any>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/footer_api.php`)
+      .then(res => res.json())
+      .then(data => { if (data && data.address_line1) setSettings(data); })
+      .catch(() => {});
+  }, []);
+
   const contact = {
-    phone: "Office: 04285 298080",
-    admission: "+91 95243 62293, +91 98429 98741",
-    email: "deanjkkmcas@tnau.ac.in, jkkmcas@gmail.com",
-    address: "Erode, Tamil Nadu",
+    phone: settings ? `${settings.phone1}, ${settings.phone2}` : "Office: 04285 298080",
+    admission: settings ? "" : "+91 95243 62293, +91 98429 98741", // Admission specific if any
+    email: settings ? `${settings.email1}, ${settings.email2}` : "deanjkkmcas@tnau.ac.in, jkkmcas@gmail.com",
+    address: settings ? `${settings.address_line1} ${settings.address_line2}` : "Erode, Tamil Nadu",
     coordinates: "11.4589° N, 77.3486° E",
     map_url: "https://maps.app.goo.gl/h9RASaspNLeWhkx86"
   };
@@ -43,10 +54,7 @@ const Footer = () => {
             </div>
             <p className="text-sm leading-loose max-w-lg text-left" style={{ color: "hsla(0,0%,100%,0.7)" }}>
               J.K.K. Munirajah College of Agricultural Science is accredited by the Indian Council of Agricultural Research and affiliated with Tamil Nadu Agricultural University.
-              The college is committed to providing quality agricultural education, research, and practical training to nurture skilled agricultural professionals.With modern infrastructure, experienced faculty members, and
-              innovative learning methods, the institution empowers students to
-              contribute towards sustainable agriculture and rural development.
-
+              The college is committed to providing quality agricultural education, research, and practical training to nurture skilled agricultural professionals.
             </p>
           </div>
           <div className="flex flex-col items-center justify-center text-center">
@@ -75,19 +83,30 @@ const Footer = () => {
               <h4 className="font-heading font-semibold mb-6 text-accent text-lg">Get In Touch</h4>
               <ul className="space-y-5">
                 <li className="flex items-start gap-4 w-full">
-                  <LocationMap location={contact.address} coordinates={contact.coordinates} href={contact.map_url} className="w-full" />
+                  {settings ? (
+                    <div className="flex items-start gap-4">
+                      <MapPin className="w-5 h-5 text-secondary shrink-0 mt-1" />
+                      <div className="text-sm space-y-1" style={{ color: "hsla(0,0%,100%,0.6)" }}>
+                        <p>{settings.address_line1}</p>
+                        <p>{settings.address_line2}</p>
+                        <p>{settings.address_line3}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <LocationMap location={contact.address} coordinates={contact.coordinates} href={contact.map_url} className="w-full" />
+                  )}
                 </li>
                 <li className="flex items-start gap-4">
                   <Phone className="w-5 h-5 text-secondary shrink-0 mt-1" />
                   <div className="text-sm space-y-1" style={{ color: "hsla(0,0%,100%,0.6)" }}>
-                    {contact.phone.split(",").map((p) => <p key={p}>{p.trim()}</p>)}
-                    {contact.admission.split(",").map((p) => <p key={p} className="font-medium text-secondary-foreground/80">{p.trim()}</p>)}
+                    {contact.phone.split(",").map((p) => p.trim() && <p key={p}>{p.trim()}</p>)}
+                    {contact.admission && contact.admission.split(",").map((p) => <p key={p} className="font-medium text-secondary-foreground/80">{p.trim()}</p>)}
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <Mail className="w-5 h-5 text-secondary shrink-0 mt-1" />
                   <div className="text-sm space-y-1" style={{ color: "hsla(0,0%,100%,0.6)" }}>
-                    {contact.email.split(",").map((e) => <p key={e} className="break-all">{e.trim()}</p>)}
+                    {contact.email.split(",").map((e) => e.trim() && <p key={e} className="break-all">{e.trim()}</p>)}
                   </div>
                 </li>
               </ul>

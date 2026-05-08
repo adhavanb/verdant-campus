@@ -7,6 +7,7 @@ import f4 from "../assets/facility-4.jpg";
 import f5 from "../assets/facility-5.jpg";
 import f6 from "../assets/facility-6.jpg";
 import { homeData } from "@/data/homeData";
+import { useEffect, useState } from "react";
 
 const LOCAL_IMAGES = [f1, f2, f3, f4, f5, f6];
 
@@ -23,7 +24,15 @@ const InfrastructureSection = ({
   eyebrow: propEyebrow,
   title: propTitle
 }: InfrastructureSectionProps) => {
-  const facilities = propItems && propItems.length > 0 ? propItems : DEFAULT_FACILITIES;
+  const [items, setItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("http://localhost/verdant-campus/home_api.php")
+      .then(res => res.json())
+      .then(data => setItems(data.infrastructure || []));
+  }, []);
+
+  const facilities = items.length > 0 ? items : (propItems && propItems.length > 0 ? propItems : DEFAULT_FACILITIES);
   const eyebrow = propEyebrow || "World-Class Facilities";
   const title = propTitle || "Our Infrastructure";
 
@@ -53,7 +62,7 @@ const InfrastructureSection = ({
               className="relative rounded-xl overflow-hidden group cursor-pointer h-72"
             >
               <img
-                src={LOCAL_IMAGES[i % LOCAL_IMAGES.length]}
+                src={item.image_url || LOCAL_IMAGES[i % LOCAL_IMAGES.length]}
                 alt={item.title}
                 loading="lazy"
                 width={600}
@@ -66,7 +75,7 @@ const InfrastructureSection = ({
                   {item.title}
                 </h3>
                 <p className="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: "hsla(0,0%,100%,0.8)" }}>
-                  {item.desc}
+                  {item.description || item.desc}
                 </p>
               </div>
             </motion.div>

@@ -3,45 +3,56 @@ import { motion, AnimatePresence } from "framer-motion";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 const DEFAULT_SLIDES = [
   {
-    image: hero1,
+    image_url: hero1,
+    eyebrow: "Welcome to JKKMCAS",
     title: "Cultivating Tomorrow's",
     highlight: "Agricultural Leaders",
     subtitle: "World-class education in agriculture sciences with cutting-edge research and innovation",
   },
   {
-    image: hero2,
+    image_url: hero2,
+    eyebrow: "Research & Innovation",
     title: "Excellence in",
-    highlight: "Research & Innovation",
+    highlight: "Scientific Growth",
     subtitle: "State-of-the-art laboratories and hands-on learning experiences",
   },
   {
-    image: hero3,
+    image_url: hero3,
+    eyebrow: "Shaping Futures",
     title: "Shaping Futures,",
     highlight: "Growing Success",
     subtitle: "Join a legacy of agricultural excellence and career-defining opportunities",
   },
 ];
 
-interface HeroSectionProps {
-  slides?: Array<{
-    image: string;
-    title: string;
-    highlight: string;
-    subtitle: string;
-  }>;
-}
-
-const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
+const HeroSection = () => {
   const [current, setCurrent] = useState(0);
-  const slides = propSlides && propSlides.length > 0 ? propSlides : DEFAULT_SLIDES;
+  const [slides, setSlides] = useState<any[]>(DEFAULT_SLIDES);
 
   useEffect(() => {
+    fetch(`${API_BASE_URL}/home_slider_api.php`)
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setSlides(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (slides.length === 0) return;
     const timer = setInterval(() => setCurrent((c) => (c + 1) % slides.length), 6000);
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  if (slides.length === 0) return null;
+
+  const currentSlide = slides[current];
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">
@@ -55,8 +66,8 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
           className="absolute inset-0"
         >
           <img
-            src={slides[current].image}
-            alt={slides[current].title}
+            src={getFullUrl(currentSlide.image_url)}
+            alt={currentSlide.title}
             className="w-full h-full object-cover animate-ken-burns"
             width={1920}
             height={1080}
@@ -71,9 +82,9 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
           <motion.div
             key={i}
             className="absolute text-2xl"
-            initial={{ x: Math.random() * window.innerWidth, y: -50, rotate: 0, opacity: 0.6 }}
+            initial={{ x: Math.random() * 800, y: -50, rotate: 0, opacity: 0.6 }}
             animate={{
-              y: window.innerHeight + 50,
+              y: 800 + 50,
               x: `+=${Math.random() * 200 - 100}`,
               rotate: 360,
             }}
@@ -107,7 +118,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                 }}
                 className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-4"
               >
-                Welcome to JKKMCAS
+                {currentSlide.eyebrow}
               </motion.p>
 
               <motion.h2
@@ -118,7 +129,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                 className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight mb-2"
                 style={{ color: "hsl(0, 0%, 100%)" }}
               >
-                {slides[current].title}
+                {currentSlide.title}
               </motion.h2>
 
               <motion.h2
@@ -128,7 +139,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                 }}
                 className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight text-gradient-gold mb-6"
               >
-                {slides[current].highlight}
+                {currentSlide.highlight}
               </motion.h2>
 
               <motion.p
@@ -139,7 +150,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                 className="text-lg md:text-xl mb-10 max-w-xl"
                 style={{ color: "hsla(0, 0%, 100%, 0.85)" }}
               >
-                {slides[current].subtitle}
+                {currentSlide.subtitle}
               </motion.p>
 
             </motion.div>

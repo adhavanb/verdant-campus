@@ -1,5 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import PageHeader from "@/components/admin/PageHeader";
+import { API_BASE_URL, getFullUrl } from "@/config";
 import { Plus, Search, Pencil, Trash2, X, ChevronDown, BookOpen, FileText, Award, Users, Briefcase, GraduationCap, Calendar, Star } from "lucide-react";
 import { facultyData } from "@/data/facultyData";
 import { facultyProfilesData } from "@/data/facultyProfiles";
@@ -17,108 +18,196 @@ interface FacultyFlat {
 
 const DEPARTMENTS = ["All Departments", ...Array.from(new Set(facultyData.map(d => d.department)))];
 
-function ProfileModal({ faculty, onClose }: { faculty: FacultyFlat; onClose: () => void }) {
-  const profileKey = faculty.slug.replace(/-/g, "");
-  const profile = facultyProfilesData[profileKey] ?? {};
+function FacultyFormModal({ 
+  member, 
+  onClose, 
+  onSave 
+}: { 
+  member: any; 
+  onClose: () => void; 
+  onSave: (data: any) => void 
+}) {
+  const [formData, setFormData] = useState({
+    name: member?.name || "",
+    designation: member?.designation || "",
+    department: member?.department || "",
+    college: member?.college || "JKKMCAS",
+    dob_age: member?.dob_age || "",
+    qualification: member?.qualification || "",
+    additional_quals: member?.additional_quals || "",
+    specialization: member?.specialization || "",
+    students_guided: member?.students_guided || "",
+    experience: member?.experience || "",
+    courses_handled: member?.courses_handled || "",
+    achievements: member?.achievements || "",
+    books_chapters: member?.books_chapters || "",
+    research_articles: member?.research_articles || "",
+    course_manuals: member?.course_manuals || "",
+    varieties_tech: member?.varieties_tech || "",
+    awards: member?.awards || "",
+    responsibilities: member?.responsibilities || "",
+    workshops_organized: member?.workshops_organized || "",
+    workshops_attended: member?.workshops_attended || "",
+    memberships: member?.memberships || "",
+    others: member?.others || "",
+    photo_url: member?.photo_url || ""
+  });
 
-  const stats = [
-    { label: "Books / Chapters", value: profile.books || "-", icon: BookOpen, color: "indigo" },
-    { label: "Research Articles", value: profile.articles || "-", icon: FileText, color: "emerald" },
-    { label: "Course Manuals", value: profile.manuals || "-", icon: GraduationCap, color: "violet" },
-    { label: "Awards", value: profile.awards || "-", icon: Award, color: "amber" },
-    { label: "Students Guided", value: profile.studentsGuided || "-", icon: Users, color: "sky" },
-    { label: "Workshops Organized", value: profile.workshopsOrganized || "-", icon: Star, color: "rose" },
-  ];
-
-  const colorMap: Record<string, string> = {
-    indigo: "bg-indigo-50 text-indigo-700 border-indigo-100",
-    emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
-    violet: "bg-violet-50 text-violet-700 border-violet-100",
-    amber: "bg-amber-50 text-amber-700 border-amber-100",
-    sky: "bg-sky-50 text-sky-700 border-sky-100",
-    rose: "bg-rose-50 text-rose-700 border-rose-100",
+  const handleUpload = async (file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    const res = await fetch(`${API_BASE_URL}/upload.php`, {
+      method: "POST",
+      body: fd
+    });
+    const result = await res.json();
+    if (result.status === "success") {
+      setFormData({ ...formData, photo_url: result.url });
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onClick={onClose}>
-      <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="relative bg-gradient-to-br from-green-700 to-green-900 rounded-t-2xl p-6 text-white">
-          <button onClick={onClose} className="absolute top-4 right-4 p-1.5 hover:bg-white/20 rounded-lg transition">
-            <X className="w-5 h-5" />
-          </button>
-          <div className="flex items-center gap-4">
-            {faculty.photo_url ? (
-              <img
-                src={faculty.photo_url}
-                alt={faculty.name}
-                className="w-20 h-20 rounded-xl object-cover object-top border-2 border-white/30 shadow-lg"
-              />
-            ) : (
-              <div className="w-20 h-20 rounded-xl bg-white/20 flex items-center justify-center text-2xl font-bold">
-                {faculty.name.split(" ").map(n => n[0]).slice(0, 2).join("")}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-green-800 text-white shrink-0">
+          <h2 className="font-bold">{member ? "Edit Professional Profile" : "Add New Faculty"}</h2>
+          <button onClick={onClose}><X className="w-5 h-5" /></button>
+        </div>
+        
+        <div className="p-6 overflow-y-auto space-y-8 bg-slate-50/30">
+          {/* Section 1: Basic & Personal */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest border-b pb-2">1. Basic & Personal Details</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Name & Designation</label>
+                <div className="flex gap-2">
+                   <input className="w-1/2 mt-1 p-2 border rounded-lg text-sm" placeholder="Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                   <input className="w-1/2 mt-1 p-2 border rounded-lg text-sm" placeholder="Designation" value={formData.designation} onChange={e => setFormData({...formData, designation: e.target.value})} />
+                </div>
               </div>
-            )}
-            <div>
-              <h2 className="text-xl font-bold">{faculty.name}</h2>
-              <p className="text-green-200 text-sm mt-0.5">{faculty.designation}</p>
-              <span className="mt-2 inline-block bg-white/20 text-white text-xs px-2.5 py-1 rounded-full">
-                {faculty.department}
-              </span>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Department & College</label>
+                <div className="flex gap-2">
+                   <input className="w-1/2 mt-1 p-2 border rounded-lg text-sm" placeholder="Dept" value={formData.department} onChange={e => setFormData({...formData, department: e.target.value})} />
+                   <input className="w-1/2 mt-1 p-2 border rounded-lg text-sm" placeholder="College" value={formData.college} onChange={e => setFormData({...formData, college: e.target.value})} />
+                </div>
+              </div>
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Photo Upload / URL</label>
+                <div className="flex gap-2">
+                   <input className="flex-1 mt-1 p-2 border rounded-lg text-sm" value={formData.photo_url} onChange={e => setFormData({...formData, photo_url: e.target.value})} />
+                   <input type="file" id="photo-upload" className="hidden" onChange={e => e.target.files?.[0] && handleUpload(e.target.files[0])} />
+                   <label htmlFor="photo-upload" className="mt-1 bg-slate-100 p-2 rounded-lg cursor-pointer hover:bg-slate-200"><Upload className="w-4 h-4" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: Educational */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest border-b pb-2">2. Educational & Specialization</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Educational Qualification</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.qualification} onChange={e => setFormData({...formData, qualification: e.target.value})} />
+              </div>
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Additional Qualifications (NET, PGD, MBA, etc.)</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.additional_quals} onChange={e => setFormData({...formData, additional_quals: e.target.value})} />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Specialization</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.specialization} onChange={e => setFormData({...formData, specialization: e.target.value})} />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Experience (Years)</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.experience} onChange={e => setFormData({...formData, experience: e.target.value})} />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3: Teaching & Guidance */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest border-b pb-2">3. Teaching & Students</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">No. of Students Guided</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.students_guided} onChange={e => setFormData({...formData, students_guided: e.target.value})} />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Courses Handled</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.courses_handled} onChange={e => setFormData({...formData, courses_handled: e.target.value})} />
+              </div>
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Notable Achievements So Far</label>
+                <textarea className="w-full mt-1 p-2 border rounded-lg text-sm" rows={2} value={formData.achievements} onChange={e => setFormData({...formData, achievements: e.target.value})} />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 4: Research Outputs */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest border-b pb-2">4. Research & Publications (Nos.)</h3>
+            <div className="grid grid-cols-3 gap-4">
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Books / Chapters</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.books_chapters} onChange={e => setFormData({...formData, books_chapters: e.target.value})} />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Articles</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.research_articles} onChange={e => setFormData({...formData, research_articles: e.target.value})} />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Manuals</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.course_manuals} onChange={e => setFormData({...formData, course_manuals: e.target.value})} />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Tech / Varieties</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.varieties_tech} onChange={e => setFormData({...formData, varieties_tech: e.target.value})} />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Awards (Nos.)</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.awards} onChange={e => setFormData({...formData, awards: e.target.value})} />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 5: Professional Development */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest border-b pb-2">5. Professional Development</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Additional Responsibilities</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.responsibilities} onChange={e => setFormData({...formData, responsibilities: e.target.value})} />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Workshops Organized (Nos.)</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.workshops_organized} onChange={e => setFormData({...formData, workshops_organized: e.target.value})} />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Workshops Attended (Nos.)</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.workshops_attended} onChange={e => setFormData({...formData, workshops_attended: e.target.value})} />
+              </div>
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Professional Body Memberships</label>
+                <textarea className="w-full mt-1 p-2 border rounded-lg text-sm" rows={2} value={formData.memberships} onChange={e => setFormData({...formData, memberships: e.target.value})} />
+              </div>
+              <div className="col-span-2">
+                <label className="text-[10px] font-bold text-slate-500 uppercase">Others if Any</label>
+                <input className="w-full mt-1 p-2 border rounded-lg text-sm" value={formData.others} onChange={e => setFormData({...formData, others: e.target.value})} />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Body */}
-        <div className="p-6 space-y-6">
-          {/* Quick Stats */}
-          <div className="grid grid-cols-3 gap-3">
-            {stats.map(s => (
-              <div key={s.label} className={`rounded-xl border p-3 ${colorMap[s.color]}`}>
-                <s.icon className="w-4 h-4 mb-1 opacity-70" />
-                <p className="text-lg font-bold leading-tight">{s.value}</p>
-                <p className="text-xs opacity-70 mt-0.5">{s.label}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Info Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { label: "Date of Birth", value: profile.dob, icon: Calendar },
-              { label: "Experience", value: profile.experience, icon: Briefcase },
-              { label: "Qualification", value: profile.qualification, icon: GraduationCap },
-              { label: "Additional Quals.", value: profile.additionalQualifications, icon: Star },
-              { label: "Specialization", value: profile.specialization, icon: BookOpen },
-              { label: "Courses Handled", value: profile.coursesHandled, icon: FileText },
-            ].map(({ label, value, icon: Icon }) => (
-              <div key={label} className="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium mb-1">
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
-                </div>
-                <p className="text-slate-800 text-sm font-medium">{value || "-"}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Extra details */}
-          {[
-            { label: "Additional Responsibilities", value: profile.responsibilities },
-            { label: "Workshops / Training Attended", value: profile.workshopsAttended },
-            { label: "Professional Memberships", value: profile.memberships },
-            { label: "Varieties / Technology Developed", value: profile.varieties },
-            { label: "Notable Achievements", value: profile.achievements },
-            { label: "Others", value: profile.others },
-          ].filter(d => d.value && d.value !== "-" && d.value !== "Nil" && d.value !== "NIL").map(({ label, value }) => (
-            <div key={label} className="border-t border-slate-100 pt-4">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">{label}</p>
-              <p className="text-slate-700 text-sm">{value}</p>
-            </div>
-          ))}
+        <div className="p-6 border-t bg-slate-50 shrink-0">
+          <button 
+            onClick={() => onSave(formData)}
+            className="w-full bg-emerald-700 text-white py-3 rounded-xl font-bold hover:bg-emerald-800 transition shadow-lg"
+          >
+            {member ? "Update Professional Profile" : "Create Faculty Record"}
+          </button>
         </div>
       </div>
     </div>
@@ -130,41 +219,91 @@ export default function FacultyPage() {
   const [selectedDept, setSelectedDept] = useState("All Departments");
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyFlat | null>(null);
   const [expandedDepts, setExpandedDepts] = useState<Set<string>>(new Set());
+  const [facultyList, setFacultyList] = useState<FacultyFlat[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingMember, setEditingMember] = useState<any>(null);
 
-  const flatFaculty: FacultyFlat[] = facultyData.flatMap(dept =>
-    dept.members.map(m => ({
-      ...m,
-      id: m.slug,
-      phone: "-",
-    }))
-  );
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api.php`)
+      .then(res => res.json())
+      .then(data => {
+        // Map DB fields to the expected format if necessary
+        const mappedData = data.map((f: any) => ({
+          ...f,
+          id: f.id.toString(),
+          phone: f.phone || "-",
+        }));
+        setFacultyList(mappedData);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Failed to fetch faculty:", err);
+        setLoading(false);
+      });
+  }, []);
 
   const filtered = useMemo(() => {
-    return flatFaculty.filter(f => {
+    return facultyList.filter(f => {
       const matchSearch =
         f.name.toLowerCase().includes(search.toLowerCase()) ||
         f.department.toLowerCase().includes(search.toLowerCase()) ||
         f.designation.toLowerCase().includes(search.toLowerCase());
-      const matchDept = selectedDept === "All Departments" || f.department === selectedDept ||
-        facultyData.find(d => d.department === selectedDept)?.members.some(m => m.slug === f.slug);
+      const matchDept = selectedDept === "All Departments" || f.department === selectedDept;
       return matchSearch && matchDept;
     });
-  }, [search, selectedDept, flatFaculty]);
+  }, [search, selectedDept, facultyList]);
 
   // Group by department for the table
   const grouped = useMemo(() => {
     const map: Record<string, { deptLabel: string; members: FacultyFlat[] }> = {};
-    facultyData.forEach(dept => {
-      const members = dept.members
-        .map(m => flatFaculty.find(f => f.slug === m.slug)!)
-        .filter(Boolean)
-        .filter(f => filtered.includes(f));
-      if (members.length > 0) {
-        map[dept.department] = { deptLabel: dept.department, members };
+    filtered.forEach(f => {
+      if (!map[f.department]) {
+        map[f.department] = { deptLabel: f.department, members: [] };
       }
+      map[f.department].members.push(f);
     });
     return Object.values(map);
-  }, [filtered, flatFaculty]);
+  }, [filtered]);
+
+  const handleSave = async (data: any) => {
+    const method = editingMember ? "PUT" : "POST";
+    const body = editingMember ? { ...data, id: editingMember.id } : data;
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api.php`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const result = await res.json();
+      
+      if (result.status === "success") {
+        if (editingMember) {
+          setFacultyList(prev => prev.map(f => f.id === editingMember.id ? { ...f, ...data } : f));
+        } else {
+          setFacultyList(prev => [...prev, { ...data, id: result.id.toString(), slug: data.name.toLowerCase().replace(/ /g, "-") }]);
+        }
+        setIsFormOpen(false);
+        setEditingMember(null);
+      }
+    } catch (err) {
+      alert("Error saving faculty member.");
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (window.confirm("Are you sure you want to delete this faculty member?")) {
+      try {
+        await fetch(`${API_BASE_URL}/api.php?id=${id}`, {
+          method: "DELETE",
+        });
+        setFacultyList(prev => prev.filter(f => f.id !== id));
+      } catch (err) {
+        alert("Failed to delete faculty member.");
+      }
+    }
+  };
 
   const toggleDept = (dept: string) => {
     setExpandedDepts(prev => {
@@ -179,9 +318,12 @@ export default function FacultyPage() {
     <div>
       <PageHeader
         title="Faculty Profiles"
-        subtitle={`${flatFaculty.length} faculty members across ${facultyData.length} departments`}
+        subtitle={`${facultyList.length} faculty members stored in database`}
         actions={
-          <button className="bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-800 transition flex items-center gap-2">
+          <button 
+            onClick={() => { setEditingMember(null); setIsFormOpen(true); }}
+            className="bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-800 transition flex items-center gap-2"
+          >
             <Plus className="w-4 h-4" /> Add Faculty
           </button>
         }
@@ -256,7 +398,7 @@ export default function FacultyPage() {
                               <div className="flex items-center gap-3">
                                 {f.photo_url ? (
                                   <img
-                                    src={f.photo_url}
+                                    src={getFullUrl(f.photo_url)}
                                     alt={f.name}
                                     className="w-9 h-9 rounded-lg object-cover object-top border border-slate-200"
                                   />
@@ -294,10 +436,16 @@ export default function FacultyPage() {
                                 >
                                   View
                                 </button>
-                                <button className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition">
+                                <button 
+                                  onClick={() => { setEditingMember(f); setIsFormOpen(true); }}
+                                  className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                                >
                                   <Pencil className="w-3.5 h-3.5" />
                                 </button>
-                                <button className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition">
+                                <button 
+                                  onClick={() => handleDelete(f.id)}
+                                  className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"
+                                >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
                               </div>
@@ -321,9 +469,24 @@ export default function FacultyPage() {
         )}
       </div>
 
+      {/* Form Modal */}
+      {isFormOpen && (
+        <FacultyFormModal 
+          member={editingMember} 
+          onClose={() => setIsFormOpen(false)} 
+          onSave={handleSave} 
+        />
+      )}
+
       {/* Profile Modal */}
       {selectedFaculty && (
-        <ProfileModal faculty={selectedFaculty} onClose={() => setSelectedFaculty(null)} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedFaculty(null)}>
+           <div className="bg-white p-8 rounded-2xl max-w-md w-full" onClick={e => e.stopPropagation()}>
+              <h2 className="text-2xl font-bold mb-4">{selectedFaculty.name}</h2>
+              <p className="text-slate-500 mb-6">{selectedFaculty.designation}</p>
+              <button onClick={() => setSelectedFaculty(null)} className="w-full bg-slate-100 py-2 rounded-lg">Close</button>
+           </div>
+        </div>
       )}
     </div>
   );

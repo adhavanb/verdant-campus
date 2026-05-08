@@ -4,6 +4,8 @@ import img1 from "@/assets/new1.jpg";
 import img2 from "@/assets/new2.jpg";
 import img3 from "@/assets/new3.jpg";
 import { homeData } from "@/data/homeData";
+import { API_BASE_URL, getFullUrl } from "@/config";
+import { useEffect, useState } from "react";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -28,15 +30,23 @@ interface WelcomeSectionProps {
 }
 
 const WelcomeSection = ({ content }: WelcomeSectionProps) => {
-  const eyebrow = content?.eyebrow || homeData.welcome.title;
-  const title = content?.title || homeData.welcome.subtitle;
-  const p1 = content?.paragraph1 || homeData.welcome.content1;
-  const p2 = content?.paragraph2 || homeData.welcome.content2 + " " + homeData.welcome.content3;
+  const [liveData, setLiveData] = useState<any>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/home_api.php`)
+      .then(res => res.json())
+      .then(data => setLiveData(data.welcome));
+  }, []);
+
+  const eyebrow = liveData?.title || content?.eyebrow || homeData.welcome.title;
+  const title = liveData?.subtitle || content?.title || homeData.welcome.subtitle;
+  const p1 = liveData?.content1 || content?.paragraph1 || homeData.welcome.content1;
+  const p2 = (liveData ? (liveData.content2 + " " + liveData.content3) : (content?.paragraph2 || homeData.welcome.content1));
   const stat = content?.statValue || "25+";
   
-  const finalImg1 = content?.image1 || img1;
-  const finalImg2 = content?.image2 || img2;
-  const finalImg3 = content?.image3 || img3;
+  const finalImg1 = liveData?.image_url || content?.image1 || img1;
+  const finalImg2 = liveData?.image_url2 || content?.image2 || img2;
+  const finalImg3 = liveData?.image_url3 || content?.image3 || img3;
 
   return (
     <section className="relative py-12 md:py-28 overflow-hidden bg-background">
@@ -57,7 +67,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
               transition={{ type: "spring", stiffness: 150, damping: 20 }}
               className="absolute top-0 left-0 w-[78%] h-[78%] rounded-3xl overflow-hidden shadow-2xl"
             >
-              <img src={finalImg1} alt="Campus fields" className="w-full h-full object-cover" />
+              <img src={getFullUrl(finalImg1)} alt="Campus fields" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 via-transparent to-transparent" />
             </motion.div>
 
@@ -69,7 +79,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
               transition={{ type: "spring", stiffness: 150, damping: 18 }}
               className="absolute bottom-0 right-0 w-[55%] h-[48%] rounded-3xl overflow-hidden shadow-2xl border-4 border-background"
             >
-              <img src={finalImg2} alt="Research lab" className="w-full h-full object-cover" />
+              <img src={getFullUrl(finalImg2)} alt="Research lab" className="w-full h-full object-cover" />
             </motion.div>
 
             {/* Floating small image — top right */}
@@ -80,7 +90,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
               transition={{ type: "spring", stiffness: 150, damping: 18 }}
               className="absolute top-6 right-2 w-[38%] h-[34%] rounded-2xl overflow-hidden shadow-xl border-4 border-background"
             >
-              <img src={finalImg3} alt="Students" className="w-full h-full object-cover" />
+              <img src={getFullUrl(finalImg3)} alt="Students" className="w-full h-full object-cover" />
             </motion.div>
 
             {/* Decorative floating dot */}
