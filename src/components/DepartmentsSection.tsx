@@ -3,16 +3,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { departmentsData } from "@/data/departmentsData";
 
-const LOCAL_IMAGES: Record<string, string> = {
-  "Crop Management": deptCrop,
-  "Crop Improvement": deptBreeding,
-  "Crop Protection": deptPest,
-  "Horticulture": deptHorti,
-  "Social Science": deptSocial,
-  "Research Lab": deptLab,
-};
 
-const DEFAULT_DEPTS = ["Crop Management", "Crop Improvement", "Crop Protection", "Horticulture", "Social Science", "Research Lab"];
 
 interface DepartmentsSectionProps {
   eyebrow?: string;
