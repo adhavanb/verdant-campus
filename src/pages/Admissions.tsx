@@ -9,7 +9,7 @@ import heroImg from "@/assets/page-contact.jpg";
 const schema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100),
   dob: z.string().trim().min(1, "Date of birth required"),
-  gender: z.enum(["Male", "Female", "Other"], { errorMap: () => ({ message: "Select a gender" }) }),
+  gender: z.enum(["Male", "Female", "Other"] as const, { errorMap: () => ({ message: "Select a gender" }) }),
   email: z.string().trim().email("Invalid email").max(255),
   studentMobile: z.string().trim().regex(/^[0-9+\-\s]{7,15}$/, "Invalid mobile number"),
   fatherName: z.string().trim().min(2, "Father's name required").max(100),
@@ -18,7 +18,7 @@ const schema = z.object({
   hscGroup: z.string().trim().min(1, "HSC group required").max(100),
   schoolName: z.string().trim().min(2, "School name required").max(200),
   hscMarks: z.coerce.number().min(0, "Marks must be ≥ 0").max(600, "Out of 600"),
-  tnauReg: z.enum(["Yes", "No"], { errorMap: () => ({ message: "Select Yes or No" }) }),
+  tnauReg: z.enum(["Yes", "No"] as const, { errorMap: () => ({ message: "Select Yes or No" }) }),
 });
 
 type FormState = z.input<typeof schema>;

@@ -100,7 +100,7 @@ const Contact = () => {
           </div>
         </SectionReveal>
 
-        <SectionReveal id="form">
+        <SectionReveal>
           <form onSubmit={submit} className="card-premium p-8 lg:p-10 space-y-5 bg-white/50 backdrop-blur-sm border-agri-soft/30">
             <div className="mb-6">
               <h3 className="font-heading font-bold text-2xl text-agri-deep">Send an Enquiry</h3>
