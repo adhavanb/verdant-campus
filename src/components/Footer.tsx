@@ -1,5 +1,6 @@
 import { GraduationCap, MapPin, Phone, Mail } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const contact = {
@@ -11,7 +12,20 @@ const Footer = () => {
     map_url: "https://maps.app.goo.gl/h9RASaspNLeWhkx86"
   };
 
-  const quickLinks = ["Home", "Admission", "Facilities", "Gallery", "Contact"];
+  const quickLinks = [
+    { label: "Home", to: "/" },
+    { label: "About Us", to: "/about" },
+    { label: "Vision & Mission", to: "/vision-mission" },
+    { label: "Governance", to: "/governance" },
+    { label: "Admissions", to: "/admissions" },
+    { label: "Academics", to: "/academics" },
+    { label: "Faculty", to: "/faculty" },
+    { label: "Students", to: "/students" },
+    { label: "Campus", to: "/campus" },
+    { label: "Newsletter", to: "/newsletter" },
+    { label: "Tender", to: "/tender" },
+    { label: "Contact", to: "/contact" }
+  ];
 
   return (
     <footer className="gradient-hero pt-20 pb-8">
@@ -41,16 +55,16 @@ const Footer = () => {
                 Quick Links
               </h4>
 
-              <ul className="space-y-3">
+              <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
                 {quickLinks.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="transition-colors hover:text-accent"
                       style={{ color: "hsla(0,0%,100%,0.6)" }}
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
