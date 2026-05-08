@@ -70,16 +70,16 @@ export default function FacultyProfile() {
                 </p>
               )}
 
-              {/* Quick Stats */}
+              {/* Quick Stats — show numeric counts only */}
               <div className="mt-6 w-full grid grid-cols-3 gap-2 text-center">
                 {[
-                  { label: "Articles", value: p.articles || "–" },
-                  { label: "Books", value: p.books || "–" },
-                  { label: "Awards", value: p.awards || "–" },
+                  { label: "Experience", value: extractNumber(p.experience) || "—" },
+                  { label: "Courses", value: extractNumber(p.coursesHandled) || "—" },
+                  { label: "Manuals", value: extractNumber(p.manuals) || "—" },
                 ].map(s => (
-                  <div key={s.label} className="bg-white rounded-xl p-2.5 border border-agri-soft/50 shadow-sm">
-                    <p className="text-lg font-bold text-agri-deep leading-tight">{s.value}</p>
-                    <p className="text-[10px] text-muted-foreground">{s.label}</p>
+                  <div key={s.label} className="bg-white rounded-xl px-2 py-3 border border-agri-soft/50 shadow-sm">
+                    <p className="text-xl font-bold text-agri-deep leading-tight">{s.value}</p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5 uppercase tracking-wide">{s.label}</p>
                   </div>
                 ))}
               </div>
@@ -127,6 +127,12 @@ export default function FacultyProfile() {
       </div>
     </div>
   );
+}
+
+function extractNumber(v?: string): string {
+  if (!v) return "";
+  const m = String(v).match(/\d+/);
+  return m ? m[0] : "";
 }
 
 function Section({ icon: Icon, title, children }: { icon: any; title: string; children: React.ReactNode }) {

@@ -104,8 +104,8 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
         {/* Horizontal scroller */}
         <div
           ref={scrollerRef}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 px-2 scrollbar-hide"
-          style={{ scrollbarWidth: "none" }}
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory pt-6 pb-8 px-2 scrollbar-hide"
+          style={{ scrollbarWidth: "none", overflowY: "visible" }}
         >
           {items.map((item, i) => (
             <motion.article
@@ -114,7 +114,7 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -10, scale: 1.04 }}
+              whileHover={{ y: -4, scale: 1.02 }}
               className="snap-start shrink-0 w-[85vw] sm:w-[380px] rounded-3xl p-6 flex flex-col bg-card/70 backdrop-blur-xl border border-white/40 shadow-lg hover:shadow-2xl hover:border-secondary/40 transition-shadow cursor-pointer relative overflow-hidden group"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />

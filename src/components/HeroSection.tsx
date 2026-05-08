@@ -142,17 +142,6 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                 {slides[current].subtitle}
               </motion.p>
 
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 1 } },
-                }}
-                className="flex flex-wrap gap-4"
-              >
-                <button onClick={() => import("./ApplyModal").then(m => m.openApplyModal())} className="btn-gold-glow">
-                  Apply Now
-                </button>
-              </motion.div>
             </motion.div>
           </AnimatePresence>
 
