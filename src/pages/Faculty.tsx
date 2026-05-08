@@ -4,6 +4,8 @@ import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-faculty.jpg";
 import { Mail, Linkedin, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { facultyData } from "@/data/facultyData";
+import { publicationsData } from "@/data/publicationsData";
 
 export const getImage = (name: string, photo_url?: string | null) => {
   if (photo_url) return photo_url;
@@ -11,21 +13,8 @@ export const getImage = (name: string, photo_url?: string | null) => {
   return `https://api.dicebear.com/7.x/initials/svg?seed=${seedName}&backgroundColor=e5e7eb&textColor=000000`;
 };
 
-const FACULTY_MOCK = [
-  { department: "Crop Management", members: [
-    { name: "Dr. R. Kumar", designation: "Professor", email: "kumar@jkkmcas.edu", slug: "r-kumar" },
-    { name: "Dr. K. Suresh", designation: "Assistant Professor", email: "suresh@jkkmcas.edu", slug: "k-suresh" },
-  ]},
-  { department: "Horticulture", members: [
-    { name: "Dr. S. Priya", designation: "Associate Professor", email: "priya@jkkmcas.edu", slug: "s-priya" },
-  ]},
-  { department: "Crop Protection", members: [
-    { name: "Dr. A. Vivek", designation: "Assistant Professor", email: "vivek@jkkmcas.edu", slug: "a-vivek" },
-  ]},
-];
-
 const Faculty = () => {
-  const [facultyData] = useState<any[]>(FACULTY_MOCK);
+  const [facultyList] = useState<any[]>(facultyData);
   const [loading] = useState(false);
 
   if (loading) {
@@ -39,14 +28,14 @@ const Faculty = () => {
         title="Mentors who shape minds and fields."
         subtitle="Our distinguished faculty bring decades of research, industry expertise and a passion for cultivating agricultural innovation."
         image={heroImg}
-        quickLinks={facultyData.map((d) => ({
+        quickLinks={facultyList.map((d) => ({
           label: d.department.split(" ")[0],
           href: `#${d.department.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
         }))}
       />
 
       <section id="profiles" className="container mx-auto px-6 lg:px-10 py-24 space-y-32">
-        {facultyData.map((dept, deptIndex) => (
+        {facultyList.map((dept, deptIndex) => (
           <div key={deptIndex} id={dept.department.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32">
 
             <SectionReveal>
@@ -102,25 +91,37 @@ const Faculty = () => {
           </div>
         ))}
 
-        {facultyData.length === 0 && (
+        {facultyList.length === 0 && (
           <div className="text-center py-20 text-muted-foreground">
             No faculty profiles found. Please add them in the admin panel.
           </div>
         )}
       </section>
 
-      {/* PUBLICATIONS SECTION (Simplified for Dynamic) */}
+      {/* PUBLICATIONS SECTION */}
       <section id="publications" className="container mx-auto px-6 lg:px-10 pb-24 scroll-mt-28 space-y-16">
         <SectionReveal>
-          <h2 className="font-heading text-4xl font-bold text-agri-deep mb-4">Publications</h2>
+          <h2 className="font-heading text-4xl font-bold text-agri-deep mb-4">Books & Publications</h2>
           <p className="text-muted-foreground max-w-2xl">
-            Research papers, journal articles, books, and conference proceedings authored by our esteemed faculty.
+            Authored works and research publications by our esteemed faculty members.
           </p>
         </SectionReveal>
 
-        <div className="p-10 rounded-2xl border border-dashed border-border bg-agri-soft/10 text-center">
-          <p className="text-muted-foreground italic">Comprehensive publication database will be available soon.</p>
-        </div>
+        <SectionReveal stagger className="grid md:grid-cols-2 gap-6">
+          {publicationsData.map((pub) => (
+            <div key={pub.id} className="flex gap-6 p-6 rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-all group">
+              <div className="w-24 sm:w-32 aspect-[3/4] bg-agri-soft/20 rounded-lg flex items-center justify-center shrink-0 border border-agri-soft group-hover:scale-105 transition-transform">
+                <BookOpen className="w-10 h-10 text-agri-green opacity-40" />
+              </div>
+              <div className="flex flex-col justify-center">
+                <span className="text-[10px] uppercase tracking-widest font-bold text-agri-leaf mb-2">{pub.type}</span>
+                <h3 className="font-heading font-bold text-agri-deep mb-2 line-clamp-2 leading-tight">{pub.title}</h3>
+                <p className="text-xs text-muted-foreground mb-3">{pub.details}</p>
+                <p className="text-xs font-semibold text-agri-deep mt-auto">Author: {pub.author}</p>
+              </div>
+            </div>
+          ))}
+        </SectionReveal>
       </section>
     </>
   );

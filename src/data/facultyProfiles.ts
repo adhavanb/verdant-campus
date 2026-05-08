@@ -818,5 +818,25 @@ export const facultyProfilesData: Record<string, any> = {
     workshopsAttended: "13",
     memberships: "Nil",
     others: "Nil"
+  },
+  "tdjayabal": {
+    dob: "24/09/1993 – 28 years",
+    qualification: "Ph.D. in Entomology",
+    additionalQualifications: "ASRB-NET 2018",
+    specialization: "Insect chemical ecology, Host plant resistance",
+    studentsGuided: "-",
+    experience: "-",
+    coursesHandled: "-",
+    achievements: "-",
+    books: "2 Book chapters",
+    articles: "6",
+    manuals: "-",
+    varieties: "-",
+    awards: "3",
+    responsibilities: "-",
+    workshopsOrganized: "1",
+    workshopsAttended: "13",
+    memberships: "Annual member of Entomological Society of India",
+    others: "-"
   }
 };

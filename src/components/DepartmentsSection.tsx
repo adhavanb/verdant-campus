@@ -1,11 +1,7 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import deptCrop from "../assets/dept-crop.jpg";
-import deptLab from "../assets/dept-lab.jpg";
-import deptPest from "../assets/dept-pest.jpg";
-import deptHorti from "../assets/dept-horti.jpg";
-import deptSocial from "../assets/dept-social.jpg";
-import deptBreeding from "../assets/improve.jpg";
+import { departmentsData } from "@/data/departmentsData";
 
 interface DepartmentsSectionProps { eyebrow?: string; title?: string; subtitle?: string; }
 
@@ -13,14 +9,16 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
   const eyebrow = propEyebrow || "Our Departments";
   const title = propTitle || "Centers of Excellence";
   const subtitle = propSubtitle || "Six interconnected pillars driving innovation in agricultural sciences.";
-  const departments = [
-    { name: "Crop Management", image: deptCrop },
-    { name: "Crop Improvement", image: deptBreeding },
-    { name: "Crop Protection", image: deptPest },
-    { name: "Horticulture", image: deptHorti },
-    { name: "Social Science", image: deptSocial },
-    { name: "Research Lab", image: deptLab },
-  ];
+
+  const getImg = (slug: string) => {
+    return departmentsData[slug]?.cover || "/dept-crop.jpg";
+  };
+
+  const departments = Object.entries(departmentsData).map(([slug, d]) => ({
+    name: d.name,
+    image: getImg(slug),
+    slug
+  }));
   const [hovered, setHovered] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [size, setSize] = useState({ orbit: 160, item: 160 });
@@ -29,9 +27,13 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
     const update = () => {
       const w = window.innerWidth;
       setIsMobile(w < 768);
-      if (w < 1024) setSize({ orbit: 300, item: 140 });
-      else if (w < 1280) setSize({ orbit: 350, item: 150 });
-      else setSize({ orbit: 300, item: 200 });
+      if (w < 768) {
+        setSize({ orbit: 220, item: 150 });
+      } else if (w < 1280) {
+        setSize({ orbit: 340, item: 240 });
+      } else {
+        setSize({ orbit: 420, item: 290 });
+      }
     };
     update();
     window.addEventListener("resize", update);
@@ -83,21 +85,25 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
         {isMobile ? (
           <div className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory -mx-4 px-4 scrollbar-hide">
             {departments.map((d, i) => (
-              <motion.div
+              <Link
+                to={`/academics/departments/${d.slug}`}
                 key={d.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
                 className="snap-center shrink-0 w-44"
               >
-                <div className="relative aspect-square rounded-full overflow-hidden ring-2 ring-white/10 shadow-2xl">
-                  <img src={d.image} alt={d.name} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-                <div className="mt-3 mx-auto bg-white rounded-full px-4 py-1.5 shadow-lg w-fit">
-                  <p className="text-[12px] font-heading font-semibold text-foreground whitespace-nowrap">{d.name}</p>
-                </div>
-              </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                >
+                  <div className="relative aspect-square rounded-full overflow-hidden ring-2 ring-white/10 shadow-2xl">
+                    <img src={d.image} alt={d.name} className="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                  <div className="mt-3 mx-auto bg-white rounded-full px-4 py-1.5 shadow-lg w-fit">
+                    <p className="text-[12px] font-heading font-semibold text-foreground whitespace-nowrap">{d.name}</p>
+                  </div>
+                </motion.div>
+              </Link>
             ))}
           </div>
         ) : (
@@ -130,8 +136,8 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               className="absolute z-20 rounded-full flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 1.1,
-                height: size.item * 1.1,
+                width: size.item * 0.65,
+                height: size.item * 0.65,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
@@ -156,10 +162,11 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
                 const y = Math.sin(angle) * size.orbit;
                 const isHover = hovered === i;
                 return (
-                  <motion.div
+                  <Link
+                    to={`/academics/departments/${d.slug}`}
                     key={d.name}
                     className="absolute top-1/2 left-1/2"
-                    style={{ x, y, marginLeft: -size.item / 2, marginTop: -size.item / 2 }}
+                    style={{ transform: `translate(${x}px, ${y}px)`, marginLeft: -size.item / 2, marginTop: -size.item / 2 }}
                   >
                     {/* Counter-rotate so items stay upright */}
                     <motion.div
@@ -200,7 +207,7 @@ const DepartmentsSection = ({ eyebrow: propEyebrow, title: propTitle, subtitle: 
                         </p>
                       </motion.div>
                     </motion.div>
-                  </motion.div>
+                  </Link>
                 );
               })}
             </motion.div>

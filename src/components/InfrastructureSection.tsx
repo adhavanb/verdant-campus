@@ -6,16 +6,11 @@ import f3 from "../assets/facility-3.jpg";
 import f4 from "../assets/facility-4.jpg";
 import f5 from "../assets/facility-5.jpg";
 import f6 from "../assets/facility-6.jpg";
+import { homeData } from "@/data/homeData";
+
 const LOCAL_IMAGES = [f1, f2, f3, f4, f5, f6];
 
-const DEFAULT_FACILITIES = [
-  { title: "Research Farms", desc: "100+ acres of experimental fields" },
-  { title: "Modern Laboratories", desc: "State-of-the-art research equipment" },
-  { title: "Central Library", desc: "50,000+ volumes and digital resources" },
-  { title: "Sports Complex", desc: "Indoor and outdoor sports facilities" },
-  { title: "Hostel Facilities", desc: "Comfortable accommodation for students" },
-  { title: "Transport", desc: "1000+ seating capacity event hall" },
-];
+const DEFAULT_FACILITIES = homeData.infrastructure;
 
 interface InfrastructureSectionProps {
   items?: Array<{ title: string; desc: string }>;

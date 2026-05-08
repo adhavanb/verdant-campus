@@ -2,12 +2,13 @@ import { useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-contact.jpg";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Send, GraduationCap } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
 import { toast } from "sonner";
+import { contactData } from "@/data/siteData";
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [busy, setBusy] = useState(false);
 
   const submit = (e: React.FormEvent) => {
@@ -16,7 +17,7 @@ const Contact = () => {
     setTimeout(() => {
       setBusy(false);
       toast.success("Thanks — we'll be in touch.");
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
     }, 600);
   };
 
@@ -30,23 +31,95 @@ const Contact = () => {
           { label: "Phone & Email", href: "#details" },
           { label: "Visit Campus", href: "#address" },
         ]} />
-      <section className="container mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-12">
-        <SectionReveal className="space-y-6">
-          <h2 className="font-heading text-4xl font-bold text-agri-deep">Get in touch</h2>
-          <div className="space-y-4">
-            <div className="flex gap-4 items-start"><Phone className="w-5 h-5 text-agri-leaf mt-1" /><div><p className="font-semibold text-agri-deep">Phone</p><p className="text-muted-foreground text-sm">04285 298080 · +91 95243 62293</p></div></div>
-            <div className="flex gap-4 items-start"><Mail className="w-5 h-5 text-agri-leaf mt-1" /><div><p className="font-semibold text-agri-deep">Email</p><p className="text-muted-foreground text-sm">deanjkkmcas@tnau.ac.in · jkkmcas@gmail.com</p></div></div>
-            <div className="flex gap-4 items-start"><MapPin className="w-5 h-5 text-agri-leaf mt-1" /><div><p className="font-semibold text-agri-deep">Address</p><p className="text-muted-foreground text-sm">J.K.K Munirajah College of Agricultural Science, TN Palayam, Gobichettipalayam (TK), Erode 638 506, Tamil Nadu, India.</p></div></div>
+      <section id="details" className="container mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-16">
+        <SectionReveal className="space-y-8">
+          <div>
+            <h2 className="font-heading text-4xl font-bold text-agri-deep mb-4">Get in touch</h2>
+            <p className="text-muted-foreground">Our administrative team is here to assist you with any questions.</p>
           </div>
-          <div className="pt-6"><LocationMap location="Erode, Tamil Nadu" coordinates="11.4589° N, 77.3486° E" href="https://maps.app.goo.gl/h9RASaspNLeWhkx86" className="w-full max-w-md" /></div>
+          
+          <div className="space-y-6">
+            <div className="flex gap-4 items-start group">
+              <div className="w-10 h-10 rounded-xl bg-agri-soft flex items-center justify-center text-agri-green group-hover:bg-agri-green group-hover:text-white transition-all shadow-sm">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-agri-deep">Office Contact</p>
+                <p className="text-muted-foreground text-sm">{contactData.office}</p>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start group">
+              <div className="w-10 h-10 rounded-xl bg-agri-yellow/20 flex items-center justify-center text-agri-yellow group-hover:bg-agri-yellow group-hover:text-white transition-all shadow-sm">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-agri-deep">For Admission</p>
+                <div className="text-muted-foreground text-sm flex flex-col">
+                  {contactData.admission.map((num, i) => <span key={i}>{num}</span>)}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-4 items-start group">
+              <div className="w-10 h-10 rounded-xl bg-agri-soft flex items-center justify-center text-agri-green group-hover:bg-agri-green group-hover:text-white transition-all shadow-sm">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-agri-deep">Email Address</p>
+                <div className="text-muted-foreground text-sm flex flex-col">
+                  {contactData.emails.map((email, i) => <span key={i}>{email}</span>)}
+                </div>
+              </div>
+            </div>
+
+            <div id="address" className="flex gap-4 items-start group">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 group-hover:bg-rose-500 group-hover:text-white transition-all shadow-sm">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-agri-deep">Campus Address</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {contactData.address.line1}<br />
+                  {contactData.address.line2}<br />
+                  {contactData.address.line3}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6">
+            <LocationMap 
+              location="TN Palayam, Erode" 
+              coordinates="11.4589° N, 77.3486° E" 
+              href="https://maps.app.goo.gl/h9RASaspNLeWhkx86" 
+              className="w-full rounded-2xl shadow-xl border border-border" 
+            />
+          </div>
         </SectionReveal>
-        <SectionReveal>
-          <form onSubmit={submit} className="card-premium p-8 space-y-5">
-            <h3 className="font-heading font-bold text-2xl text-agri-deep">Enquiry</h3>
-            <input required placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-agri-leaf focus:outline-none focus:ring-2 focus:ring-agri-leaf/20 transition" />
-            <input required type="email" placeholder="Email address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-agri-leaf focus:outline-none focus:ring-2 focus:ring-agri-leaf/20 transition" />
-            <textarea required rows={5} placeholder="Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:border-agri-leaf focus:outline-none focus:ring-2 focus:ring-agri-leaf/20 transition resize-none" />
-            <button type="submit" disabled={busy} className="btn-primary-glow inline-flex items-center gap-2 disabled:opacity-60">{busy ? "Sending..." : "Send message"} <Send className="w-4 h-4" /></button>
+
+        <SectionReveal id="form">
+          <form onSubmit={submit} className="card-premium p-8 lg:p-10 space-y-5 bg-white/50 backdrop-blur-sm border-agri-soft/30">
+            <div className="mb-6">
+              <h3 className="font-heading font-bold text-2xl text-agri-deep">Send an Enquiry</h3>
+              <p className="text-xs text-muted-foreground mt-1">Please include as much detail as possible.</p>
+            </div>
+            
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input required placeholder="Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none" />
+              <input required type="email" placeholder="Email *" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none" />
+            </div>
+            
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none" />
+              <input placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none" />
+            </div>
+
+            <textarea required rows={5} placeholder="Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none resize-none" />
+            
+            <button type="submit" disabled={busy} className="btn-primary-glow w-full py-4 rounded-xl flex items-center justify-center gap-2 font-bold disabled:opacity-60 shadow-lg shadow-agri-deep/10">
+              {busy ? "Sending..." : "Submit Enquiry"} <Send className="w-4 h-4" />
+            </button>
           </form>
         </SectionReveal>
       </section>

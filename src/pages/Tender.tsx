@@ -1,13 +1,8 @@
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-tender.jpg";
-import { FileText, Download } from "lucide-react";
-
-const TENDERS = [
-  { id: "1", ref_no: "JKK/2026/04", title: "Lab equipment supply", deadline: "2026-05-30", status: "open", file_url: "#" },
-  { id: "2", ref_no: "JKK/2026/03", title: "Hostel furniture procurement", deadline: "2026-05-15", status: "open", file_url: "#" },
-  { id: "3", ref_no: "JKK/2026/02", title: "Library books refresh", deadline: "2026-04-01", status: "closed", file_url: "#" },
-];
+import { FileText, Download, Calendar } from "lucide-react";
+import { tendersData } from "@/data/siteData";
 
 const Tender = () => (
   <>
@@ -17,25 +12,31 @@ const Tender = () => (
       quickLinks={[
         { label: "Active Tenders", href: "#active" },
         { label: "Archive", href: "#archive" },
-        { label: "Guidelines", href: "#guidelines" },
       ]} />
-    <section className="container mx-auto px-6 lg:px-10 py-24">
-      <SectionReveal stagger className="space-y-3 max-w-4xl mx-auto">
-        {TENDERS.map((t) => (
-          <div key={t.id} className="card-premium p-6 flex items-center gap-5">
-            <FileText className="w-8 h-8 text-agri-leaf flex-shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold tracking-widest text-muted-foreground">{t.ref_no}</p>
-              <h3 className="font-heading font-semibold text-lg text-agri-deep truncate">{t.title}</h3>
+    <section id="active" className="container mx-auto px-6 lg:px-10 py-24">
+      <SectionReveal stagger className="space-y-4 max-w-4xl mx-auto">
+        <h2 className="font-heading text-3xl font-bold text-agri-deep mb-8">Active & Recent Tenders</h2>
+        {tendersData.map((t) => (
+          <div key={t.id} className="card-premium p-6 flex flex-col md:flex-row md:items-center gap-6 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-agri-soft/20 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110" />
+            <div className="w-14 h-14 rounded-2xl bg-agri-soft flex items-center justify-center shrink-0 shadow-inner group-hover:bg-agri-green/10 transition-colors">
+              <FileText className="w-7 h-7 text-agri-green" />
             </div>
-            <div className="text-right flex-shrink-0">
-              <p className="text-xs text-muted-foreground">Deadline</p>
-              <p className="font-semibold text-sm text-agri-deep">{t.deadline}</p>
+            <div className="flex-1 min-w-0 relative z-10">
+              <h3 className="font-heading font-bold text-lg text-agri-deep mb-2 leading-tight">{t.description}</h3>
+              <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+                 <div className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-agri-leaf" /> Open: {t.openingDate}</div>
+                 <div className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-rose-500" /> Close: {t.closingDate}</div>
+              </div>
             </div>
-            <a href={t.file_url} className="text-agri-leaf hover:text-agri-primary"><Download className="w-5 h-5" /></a>
-            <span className={`px-3 py-1 rounded-full text-xs font-bold ${t.status === "open" ? "bg-agri-soft text-agri-primary" : "bg-muted text-muted-foreground"}`}>
-              {t.status === "open" ? "Open" : "Closed"}
-            </span>
+            <div className="flex items-center gap-4 relative z-10">
+              <a href={t.fileUrl} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-agri-deep text-white text-sm font-bold hover:bg-agri-primary transition-colors shadow-lg shadow-agri-deep/20">
+                <Download className="w-4 h-4" /> Download
+              </a>
+              <span className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold ${t.status === "open" ? "bg-agri-soft text-agri-primary" : "bg-muted text-muted-foreground"}`}>
+                {t.status}
+              </span>
+            </div>
           </div>
         ))}
       </SectionReveal>

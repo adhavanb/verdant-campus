@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import img1 from "@/assets/new1.jpg";
 import img2 from "@/assets/new2.jpg";
 import img3 from "@/assets/new3.jpg";
+import { homeData } from "@/data/homeData";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -27,10 +28,10 @@ interface WelcomeSectionProps {
 }
 
 const WelcomeSection = ({ content }: WelcomeSectionProps) => {
-  const eyebrow = content?.eyebrow || "Welcome to Our Institution";
-  const title = content?.title || "J.K.K. Munirajah College of Agricultural Science";
-  const p1 = content?.paragraph1 || "J.K.K. Munirajah College of Agricultural Science (JKKMCAS), a part of the esteemed J.K.K.M Educational Institutions, was established in the academic year 2014–2015. The college offers a well-structured four-year B.Sc. (Agriculture) programme that integrates strong theoretical knowledge with practical learning. It is accredited by the Indian Council of Agricultural Research (ICAR), New Delhi, and affiliated to Tamil Nadu Agricultural University, Coimbatore. The institution is located at T.N. Palayam – 638 506, Gobi (Taluk), Erode (District), along the Sathyamangalam–Bhavani main road, just 13 km from Gobichettipalayam, a region known for its rich agricultural production. The campus spans 46.08 hectares (113.87 acres), providing a spacious and resourceful environment for academic excellence and research.";
-  const p2 = content?.paragraph2 || "JKKMCAS focuses on nurturing a diverse community of students, faculty, and staff committed to excellence. The institution promotes holistic development, encouraging innovation, leadership, and responsibility among learners. It aims to equip students with the skills required to meet modern agricultural challenges. With a strong emphasis on sustainability and real-world applications, the college ensures industry-relevant education. JKKMCAS continues to strive towards shaping future professionals who contribute meaningfully to society and the agricultural sector.";
+  const eyebrow = content?.eyebrow || homeData.welcome.title;
+  const title = content?.title || homeData.welcome.subtitle;
+  const p1 = content?.paragraph1 || homeData.welcome.content1;
+  const p2 = content?.paragraph2 || homeData.welcome.content2 + " " + homeData.welcome.content3;
   const stat = content?.statValue || "25+";
   
   const finalImg1 = content?.image1 || img1;

@@ -1,24 +1,11 @@
 import { motion } from "framer-motion";
 import { Sprout, Leaf, Wheat, TreeDeciduous, Tractor, FlaskConical } from "lucide-react";
 
+import { homeData } from "@/data/homeData";
+
 const ICONS = [Sprout, Leaf, Wheat, TreeDeciduous, Tractor, FlaskConical];
 
-const DEFAULT_ITEMS = [
-  { text: "Agriculture Officer in State Department of Agriculture (TNPSC)" },
-  { text: "Agriculture Field Officer in Banking Sector (IBPS)" },
-  { text: "UPSC Exams like IAS, IPS, IFS and other equivalent posts" },
-  { text: "Technical Assistant & Manager in Food Corporation of India (FCI)" },
-  { text: "Technical Assistant in Central & State Warehousing Corporation" },
-  { text: "Young Professionals in State and Central Government" },
-  { text: "JRF in State / Central Government" },
-  { text: "Field Officer - Tea, Coffee, Silk, Spices, Coir, Coconut Boards" },
-  { text: "Roles in Seed, Fertilizer, Drip Irrigation, Tractor, Pesticide companies" },
-  { text: "Farm Manager in Tea Estates, Coffee Estates" },
-  { text: "Landscaping Designer in Private Companies" },
-  { text: "Agri-Clinic & Agriculture Consultancy" },
-  { text: "Plant Protection Officer in Plant Quarantine, Ministry of Agriculture" },
-  { text: "Entrepreneurial Agri Business" },
-];
+const DEFAULT_ITEMS = homeData.careerScope.map(text => ({ text }));
 
 const offsets = [0, 24, 0, 24];
 

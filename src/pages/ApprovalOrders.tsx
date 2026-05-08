@@ -2,14 +2,10 @@ import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import { approvalData } from "@/data/approvalData";
+
 const ApprovalOrders = () => {
-  const data: any = null;
-  const orders: any[] = [];
-  const hero = {
-    eyebrow: data?.hero_eyebrow || "Official Documents",
-    title: data?.title || "Verified & Accredited",
-    subtitle: data?.hero_subtitle || "Every order below is publicly accessible. Click any card to view or download the original PDF."
-  };
+  const { hero, orders } = approvalData;
   return (
     <>
 

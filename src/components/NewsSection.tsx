@@ -2,27 +2,20 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Calendar, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { homeData } from "@/data/homeData";
+
 const categoryColors: Record<string, string> = {
   Event: "bg-secondary/20 text-secondary border-secondary/30",
   News: "bg-accent/20 text-accent-foreground border-accent/30",
   Achievement: "bg-primary/20 text-primary-foreground border-primary/30",
 };
 
-const MOCK_ITEMS = [
-  { id: 1, title: "Annual Research Symposium 2026", summary: "Faculty and students present breakthroughs across crop sciences.", vol_label: "Event", issue_date: "2026-04-15" },
-  { id: 2, title: "Newsletter Vol. 12 Released", summary: "Annual research highlights now available for download.", vol_label: "News", issue_date: "2026-04-01" },
-  { id: 3, title: "Best Agricultural Innovation Award", summary: "JKKMCAS recognized at the state innovation awards.", vol_label: "Achievement", issue_date: "2026-03-20" },
-  { id: 4, title: "Field Visit — Erode District", summary: "Students explore organic farming clusters with industry mentors.", vol_label: "Event", issue_date: "2026-03-05" },
-  { id: 5, title: "Convocation 2025", summary: "150+ graduates honored at our 9th annual convocation ceremony.", vol_label: "News", issue_date: "2026-02-12" },
-  { id: 6, title: "Placement Drive Results", summary: "Top recruiters offer 80+ roles to final year students.", vol_label: "Achievement", issue_date: "2026-01-28" },
-];
-
 interface NewsSectionProps { eyebrow?: string; title?: string; }
 
 const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProps) => {
   const eyebrow = propEyebrow || "Stay Updated";
   const title = propTitle || "News & Events";
-  const items = MOCK_ITEMS;
+  const items = homeData.news;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -127,13 +120,13 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
               <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
               <div className="relative flex items-center justify-between mb-4">
                 <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.vol_label] || categoryColors.News}`}
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.type] || categoryColors.News}`}
                 >
-                  {item.vol_label || "News"}
+                  {item.type || "News"}
                 </span>
                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Calendar className="w-3 h-3" />
-                  {item.issue_date && new Date(item.issue_date).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}
+                  {item.date}
                 </div>
               </div>
               <h3 className="relative font-heading font-semibold text-lg text-foreground mb-3 leading-snug">
