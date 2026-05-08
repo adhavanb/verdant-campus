@@ -28,14 +28,14 @@ const InfrastructureSection = ({
   const title = propTitle || "Our Infrastructure";
 
   return (
-  <section id="infrastructure" className="py-24" style={{ background: "var(--gradient-section)" }}>
+  <section id="infrastructure" className="py-12 md:py-24" style={{ background: "var(--gradient-section)" }}>
     <div className="container mx-auto px-4">
       <ScrollReveal>
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
             {eyebrow}
           </p>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-foreground">
+          <h2 className="font-heading font-bold text-2xl md:text-5xl text-foreground">
             {title.includes("Infrastructure") ? (
               <>
                 {title.split("Infrastructure")[0]} <span className="text-gradient-green">Infrastructure</span>

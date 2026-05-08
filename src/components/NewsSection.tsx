@@ -46,7 +46,7 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
     <motion.section
       ref={sectionRef}
       id="news-events"
-      className="relative py-24 overflow-hidden"
+      className="relative py-12 md:py-24 overflow-hidden"
       style={{ background: bgGradient }}
     >
       {/* Floating blur shapes */}
@@ -74,7 +74,7 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.2em] uppercase mb-3">
             {eyebrow}
           </p>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-foreground">
+          <h2 className="font-heading font-bold text-2xl md:text-5xl text-foreground">
             {title.includes("Events") ? (
               <>
                 {title.split("Events")[0]} <span className="text-gradient-green">Events</span>

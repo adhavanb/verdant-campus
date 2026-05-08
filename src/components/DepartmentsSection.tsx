@@ -38,11 +38,11 @@ const DepartmentsSection = ({
       const w = window.innerWidth;
       setIsMobile(w < 768);
       if (w < 768) {
-        setSize({ orbit: 220, item: 150 });
+        setSize({ orbit: 110, item: 90 });
       } else if (w < 1280) {
-        setSize({ orbit: 340, item: 240 });
+        setSize({ orbit: 280, item: 220 });
       } else {
-        setSize({ orbit: 420, item: 290 });
+        setSize({ orbit: 340, item: 260 });
       }
     };
     update();
@@ -207,15 +207,17 @@ const DepartmentsSection = ({
                       </motion.div>
 
                       {/* Label pill */}
-                      <motion.div
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                        className={`absolute left-1/2 -translate-x-1/2 top-full mt-2 bg-white rounded-full px-3 py-1 shadow-lg whitespace-nowrap transition-all ${isHover ? "shadow-[0_0_20px_hsl(48_100%_50%/0.5)]" : ""}`}
-                      >
-                        <p className="text-[11px] font-heading font-semibold text-foreground">
-                          {d.name}
-                        </p>
-                      </motion.div>
+                      <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-30">
+                        <motion.div
+                          animate={{ y: [0, -4, 0] }}
+                          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                          className={`bg-white rounded-full px-3 py-1.5 shadow-lg whitespace-nowrap transition-all ${isHover ? "shadow-[0_0_20px_hsl(48_100%_50%/0.5)]" : ""}`}
+                        >
+                          <p className="text-[12px] font-heading font-semibold text-foreground">
+                            {d.name}
+                          </p>
+                        </motion.div>
+                      </div>
                     </motion.div>
                   </Link>
                 );

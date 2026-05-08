@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import PageHero from "@/components/PageHero";
+import heroImg from "@/assets/page-approval.jpg";
 
 import { approvalData } from "@/data/approvalData";
 
@@ -8,30 +10,19 @@ const ApprovalOrders = () => {
   const { hero, orders } = approvalData;
   return (
     <>
+      <PageHero
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        subtitle={hero.subtitle}
+        image={heroImg}
+        quickLinks={orders.map((o) => ({
+          label: o.tag,
+          href: `#${o.tag.toLowerCase().replace(/\W/g, "-")}`,
+        }))}
+      />
 
-      <section className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-b from-background via-agri-soft/30 to-background">
-        {/* Soft floating shapes */}
-        <div className="absolute top-20 -left-32 w-[28rem] h-[28rem] rounded-full bg-agri-leaf/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-20 -right-32 w-[28rem] h-[28rem] rounded-full bg-agri-yellow/10 blur-3xl pointer-events-none" />
-
+      <section className="relative py-24 lg:py-32 overflow-hidden bg-background">
         <div className="container relative mx-auto px-6 lg:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-16"
-          >
-            <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
-              {hero.eyebrow}
-            </p>
-            <h2 className="font-heading font-black text-4xl lg:text-5xl text-agri-deep mb-4">
-              {hero.title}
-            </h2>
-            <p className="text-muted-foreground text-base lg:text-lg leading-relaxed">
-              {hero.subtitle}
-            </p>
-          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {orders.map((doc, i) => (

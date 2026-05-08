@@ -15,32 +15,11 @@ import m2 from "@/assets/member-2.jpg";
 import m3 from "@/assets/member-3.jpg";
 import m4 from "@/assets/member-4.jpg";
 
-const DEFAULT_ADVISORY = [
-  { 
-    name: "Dr. C. Ramasamy", 
-    title: "Former Vice Chancellor, Tamil Nadu Agricultural University", 
-    img: m1, 
-    gradient: "from-emerald-500 to-teal-700",
-    description: "Prof. Dr. C. Ramasamy is a former Vice-Chancellor of Tamil Nadu Agricultural University (TNAU), having served two terms from 2002 to 2008. He is also a former member of the Planning Commission, Government of Tamil Nadu, and has contributed to key educational reforms through high-level committees. He has been associated with prestigious institutions such as IARI, New Delhi, and international collaborations led by Cornell University.He earned his Ph.D. in 1980 and was educated at the University of Minnesota, USA, and TNAU. He served as Director of the Centre for Agricultural and Rural Development Studies at TNAU and coordinated major international agricultural projects. He has authored 73 research papers, 6 books, and 51 book chapters."
-  },
-  { 
-    name: "Dr.P.G.Chengappa", 
-    title: "Former Vice Chancellor, University of Agricultural Sciences, Bengaluru", 
-    img: m2, 
-    gradient: "from-purple-500 to-indigo-700",
-    description: "Dr. P.G. Chengappa is a leading agricultural economist and former Vice-Chancellor of the University of Agricultural Sciences, Bengaluru. A policy expert in agri-business and trade, he has served as a visiting professor at renowned universities including Reading, Wales, Iowa State, and Purdue, and was honored as a National Professor by ICAR. He has published over 100 research papers and held key leadership roles in professional bodies such as the Indian Society of Agricultural Economics. He has also served as a consultant to major international organizations, including IFPRI, FAO, and IRRI, and as an independent director in prominent agri-business companies."
-  },
-];
-
-const DEFAULT_COUNCIL = [
-  { name: "Mrs. Kasturi Priya Krupakar Murali", role: "Chairperson", designation: "Secretary, AJKKSCT" },
-  { name: "Dr. S. Krupakar Murali", role: "Member", designation: "Director of Research, AJKKSCT" },
-  { name: "Dr. R. P. Murthy", role: "Member", designation: "M.B.B.S., Arakankottai" },
-];
+import { governanceData } from "@/data/governanceData";
 
 const MemberTable = ({ data }: { data: { name: string; role: string; designation?: string }[] }) => (
-  <div className="overflow-hidden rounded-2xl border border-border/60 bg-white/60 backdrop-blur-sm">
-    <table className="w-full">
+  <div className="overflow-x-auto rounded-2xl border border-border/60 bg-white/60 backdrop-blur-sm">
+    <table className="w-full min-w-[500px]">
       <thead className="bg-agri-soft/60">
         <tr>
           <th className="text-left text-xs tracking-[0.18em] uppercase font-bold text-agri-primary px-6 py-4 w-16">#</th>
@@ -50,7 +29,7 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
       </thead>
       <tbody>
         {data?.map((m, i) => (
-          <tr key={m.name} className="border-t border-border/40 hover:bg-agri-soft/30 transition-colors">
+          <tr key={m.name + i} className="border-t border-border/40 hover:bg-agri-soft/30 transition-colors">
             <td className="px-6 py-4 text-sm text-muted-foreground font-mono">{String(i + 1).padStart(2, "0")}</td>
             <td className="px-6 py-4 font-semibold text-agri-deep">{m.name}</td>
             <td className="px-6 py-4 text-muted-foreground">{m.designation || m.role}</td>
@@ -63,10 +42,10 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
 
 const Governance = () => {
   const page: any = null;
-  const advisory = DEFAULT_ADVISORY;
-  const governingCouncil = DEFAULT_COUNCIL;
-  const boardOfStudies: any[] = [];
-  const womenCommittee: any[] = [];
+  const advisory = governanceData.advisoryCommittee;
+  const governingCouncil = governanceData.governingCouncil;
+  const boardOfStudies = governanceData.boardOfStudies.members;
+  const womenCommittee = governanceData.preventionCommittee.members;
 
   const sections = [
     { id: "advisory", icon: Users, label: "Advisory Committee" },
@@ -85,7 +64,7 @@ const Governance = () => {
         quickLinks={sections.map((s) => ({ label: s.label, href: `#${s.id}` }))}
       />
 
-      <section id="advisory" className="py-16 lg:py-20 bg-gradient-to-b from-background to-agri-soft/20">
+      <section id="advisory" className="py-12 md:py-20 bg-gradient-to-b from-background to-agri-soft/20">
         <div className="container mx-auto px-6 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -97,7 +76,7 @@ const Governance = () => {
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
               Strategic Guidance
             </p>
-            <h2 className="font-heading font-black text-3xl lg:text-4xl text-agri-deep">
+            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">
               Advisory Committee
             </h2>
           </motion.div>
@@ -143,7 +122,7 @@ const Governance = () => {
         </div>
       </section>
 
-      <section id="council" className="relative py-20 lg:py-24 bg-background">
+      <section id="council" className="relative py-12 md:py-20 bg-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-5xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -155,7 +134,7 @@ const Governance = () => {
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
               Decision-Making Body
             </p>
-            <h2 className="font-heading font-black text-3xl lg:text-4xl text-agri-deep">
+            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">
               Governing Council
             </h2>
           </motion.div>
@@ -172,7 +151,7 @@ const Governance = () => {
         </div>
       </section>
 
-      <section id="bos" className="relative py-20 lg:py-28 bg-gradient-to-b from-agri-soft/30 to-background">
+      <section id="bos" className="relative py-12 md:py-24 bg-gradient-to-b from-agri-soft/30 to-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -184,7 +163,7 @@ const Governance = () => {
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
               Academic Welfare
             </p>
-            <h2 className="font-heading font-black text-3xl lg:text-4xl text-agri-deep">
+            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">
               Board of Studies
             </h2>
           </motion.div>
@@ -208,7 +187,7 @@ const Governance = () => {
         </div>
       </section>
 
-      <section id="icc" className="relative py-20 lg:py-28 bg-background">
+      <section id="icc" className="relative py-12 md:py-24 bg-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -220,7 +199,7 @@ const Governance = () => {
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
               Welfare & Safety
             </p>
-            <h2 className="font-heading font-black text-3xl lg:text-4xl text-agri-deep">
+            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">
               Prevention of Women Sexual Harassment Committee
             </h2>
           </motion.div>

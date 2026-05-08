@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-faculty.jpg";
-import { Mail, Linkedin, BookOpen } from "lucide-react";
+import { Mail, Linkedin, BookOpen, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { facultyData } from "@/data/facultyData";
 import { publicationsData } from "@/data/publicationsData";
@@ -29,7 +29,7 @@ const Faculty = () => {
         subtitle="Our distinguished faculty bring decades of research, industry expertise and a passion for cultivating agricultural innovation."
         image={heroImg}
         quickLinks={facultyList.map((d) => ({
-          label: d.department.split(" ")[0],
+          label: d.department.replace("Department of ", "").split(" ").slice(0, 2).join(" "),
           href: `#${d.department.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
         }))}
       />
@@ -108,19 +108,50 @@ const Faculty = () => {
         </SectionReveal>
 
         <SectionReveal stagger className="grid md:grid-cols-2 gap-6">
-          {publicationsData.map((pub) => (
-            <div key={pub.id} className="flex gap-6 p-6 rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-all group">
-              <div className="w-24 sm:w-32 aspect-[3/4] bg-agri-soft/20 rounded-lg flex items-center justify-center shrink-0 border border-agri-soft group-hover:scale-105 transition-transform">
-                <BookOpen className="w-10 h-10 text-agri-green opacity-40" />
+          {publicationsData.map((pub) => {
+            const cardContent = (
+              <>
+                <div className="w-24 sm:w-32 aspect-[3/4] bg-agri-soft/20 rounded-lg flex items-center justify-center shrink-0 border border-agri-soft group-hover:scale-105 transition-transform">
+                  <BookOpen className="w-10 h-10 text-agri-green opacity-40" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-agri-leaf">{pub.type}</span>
+                    {pub.link && (
+                      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-agri-leaf transition-colors" />
+                    )}
+                  </div>
+                  <h3 className="font-heading font-bold text-agri-deep mb-2 line-clamp-2 leading-tight group-hover:text-agri-primary">
+                    {pub.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-3">{pub.details}</p>
+                  <p className="text-xs font-semibold text-agri-deep mt-auto">Author: {pub.author}</p>
+                </div>
+              </>
+            );
+
+            const commonClasses = "flex gap-6 p-6 rounded-2xl bg-white border border-border shadow-sm hover:shadow-md transition-all group";
+
+            if (pub.link) {
+              return (
+                <a
+                  key={pub.id}
+                  href={pub.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${commonClasses} cursor-pointer hover:border-agri-leaf hover:-translate-y-1`}
+                >
+                  {cardContent}
+                </a>
+              );
+            }
+
+            return (
+              <div key={pub.id} className={commonClasses}>
+                {cardContent}
               </div>
-              <div className="flex flex-col justify-center">
-                <span className="text-[10px] uppercase tracking-widest font-bold text-agri-leaf mb-2">{pub.type}</span>
-                <h3 className="font-heading font-bold text-agri-deep mb-2 line-clamp-2 leading-tight">{pub.title}</h3>
-                <p className="text-xs text-muted-foreground mb-3">{pub.details}</p>
-                <p className="text-xs font-semibold text-agri-deep mt-auto">Author: {pub.author}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </SectionReveal>
       </section>
     </>

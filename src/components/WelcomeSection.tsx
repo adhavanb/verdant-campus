@@ -39,7 +39,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
   const finalImg3 = content?.image3 || img3;
 
   return (
-    <section className="relative py-28 overflow-hidden bg-background">
+    <section className="relative py-12 md:py-28 overflow-hidden bg-background">
       <div className="container mx-auto px-4 relative">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* LEFT — Layered images */}
@@ -47,7 +47,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="lg:col-span-6 relative h-[520px] md:h-[580px]"
+            className="lg:col-span-6 relative h-[400px] md:h-[580px]"
           >
             {/* Main large image */}
             <motion.div

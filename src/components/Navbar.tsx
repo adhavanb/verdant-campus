@@ -162,11 +162,11 @@ const DesktopItem = ({ item, scrolled }: { item: NavItem; scrolled: boolean }) =
     <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <NavLink
         to={item.to ?? "#"}
-        className={`relative flex items-center gap-1 px-3 py-2 text-sm font-semibold tracking-wide rounded-xl transition-all duration-300 group ${
+        className={`relative flex items-center gap-1 px-2.5 py-2 text-[13px] xl:text-sm font-semibold tracking-wide rounded-xl transition-all duration-300 group ${
           scrolled ? "text-slate-700 hover:text-agri-primary" : "text-white/90 hover:text-white"
         } ${active ? (scrolled ? "text-agri-primary" : "text-agri-yellow") : ""}`}
       >
-        <span className="relative">
+        <span className="relative whitespace-nowrap">
           {item.label}
           <span
             className={`absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-300 ${
@@ -298,8 +298,8 @@ const Navbar = () => {
           ref={containerRef}
           className={`w-full flex items-center justify-between transition-all duration-500 ease-ease-in-out ${
             scrolled
-              ? "max-w-[1200px] mx-4 mt-3 px-5 py-2.5 bg-white backdrop-blur-xl shadow-[0_4px_32px_rgba(5,80,40,0.14),0_1.5px_8px_rgba(0,0,0,0.07)] rounded-[22px] border border-emerald-100/50"
-              : "max-w-full px-8 py-4 bg-transparent"
+              ? "max-w-[1350px] mx-4 mt-3 px-5 py-2.5 bg-white backdrop-blur-xl shadow-[0_4px_32px_rgba(5,80,40,0.14),0_1.5px_8px_rgba(0,0,0,0.07)] rounded-[22px] border border-emerald-100/50"
+              : "max-w-full px-4 md:px-8 py-4 bg-transparent"
           }`}
           style={{ willChange: "transform" }}
         >

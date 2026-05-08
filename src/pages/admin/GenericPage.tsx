@@ -10,6 +10,7 @@ import { publicationsData } from "@/data/publicationsData";
 import { studentsData } from "@/data/studentsData";
 import { approvalData } from "@/data/approvalData";
 import { homeData } from "@/data/homeData";
+import { governanceData } from "@/data/governanceData";
 
 export function PlaceholderForm({ title, subtitle, children, listTitle, items, initialData }: {
   title: string; subtitle?: string; children?: ReactNode;
@@ -128,6 +129,7 @@ export default function GenericPage() {
     if (pathname.includes("/admin/about/")) {
       if (section === "vision") return { title: "Vision & Mission", subtitle: "Core Values", body: "Edit the institutional vision and mission statements." };
       if (section === "approval") return { title: "Approval Orders", subtitle: "Official Documents", body: "Manage GO, MOU, Affiliation, and ICAR accreditation documents." };
+      if (section === "governance") return { title: "Governance", subtitle: "Committees & Council", body: "Manage the Advisory Committee, Governing Council, and other institutional boards." };
       return { title: section?.charAt(0).toUpperCase() + section!.slice(1), subtitle: "Administrative Section", body: "" };
     }
 
@@ -163,6 +165,15 @@ export default function GenericPage() {
 
     if (pathname.includes("/admin/about/approval")) {
       return approvalData.orders.map((o, i) => ({ id: i, label: o.tag, sub: o.title }));
+    }
+
+    if (pathname.includes("/admin/about/governance")) {
+      return [
+        ...governanceData.advisoryCommittee.map((m, i) => ({ id: `adv-${i}`, label: m.name, sub: "Advisory Committee" })),
+        ...governanceData.governingCouncil.map((m, i) => ({ id: `gov-${i}`, label: m.name, sub: "Governing Council" })),
+        ...governanceData.preventionCommittee.members.map((m, i) => ({ id: `pwsh-${i}`, label: m.name, sub: "Prevention of Women Sexual Harassment" })),
+        ...governanceData.boardOfStudies.members.map((m, i) => ({ id: `bos-${i}`, label: m.name, sub: "Board of Studies" }))
+      ];
     }
 
     if (pathname.includes("/admin/home")) {

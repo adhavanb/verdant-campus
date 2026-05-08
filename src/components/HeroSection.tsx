@@ -115,7 +115,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                   hidden: { opacity: 0, y: 30 },
                   visible: { opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.8 } },
                 }}
-                className="font-heading font-bold text-4xl md:text-6xl lg:text-7xl leading-tight mb-2"
+                className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight mb-2"
                 style={{ color: "hsl(0, 0%, 100%)" }}
               >
                 {slides[current].title}
@@ -126,7 +126,7 @@ const HeroSection = ({ slides: propSlides }: HeroSectionProps) => {
                   hidden: { opacity: 0, y: 30 },
                   visible: { opacity: 1, y: 0, transition: { delay: 0.6, duration: 0.8 } },
                 }}
-                className="font-heading font-bold text-4xl md:text-6xl lg:text-7xl leading-tight text-gradient-gold mb-6"
+                className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight text-gradient-gold mb-6"
               >
                 {slides[current].highlight}
               </motion.h2>
