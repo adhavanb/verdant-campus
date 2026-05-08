@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FileText, Download, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
-import heroImg from "@/assets/page-approval.jpg";
+import heroImg from "@/assets/page-tender.jpg";
 
 import { approvalData } from "@/data/approvalData";
 

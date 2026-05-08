@@ -94,9 +94,9 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
                 height="200"
                 preserveAspectRatio="xMidYMid meet"
                 initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ 
-                  opacity: phase === "logo" || phase === "text" ? 1 : 0, 
-                  scale: phase === "logo" || phase === "text" ? 1 : 0.5 
+                animate={{
+                  opacity: phase === "logo" || phase === "text" ? 1 : 0,
+                  scale: phase === "logo" || phase === "text" ? 1 : 0.5
                 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
               />
@@ -123,7 +123,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
                     >
-                      Agricultural Science
+
                     </motion.p>
                   </>
                 )}

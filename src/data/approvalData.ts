@@ -9,25 +9,25 @@ export const approvalData = {
       tag: "GO",
       title: "Government Orders",
       subtitle: "Official government directives and sanctions for institutional operations.",
-      href: "#"
+      href: "/go.pdf"
     },
     {
       tag: "MOU",
       title: "Memorandum of Understanding",
       subtitle: "Formal agreements with industry partners and research institutions.",
-      href: "#"
+      href: "/mou.pdf"
     },
     {
       tag: "Affiliation",
       title: "University Affiliation",
       subtitle: "Certification and approval from Tamil Nadu Agricultural University.",
-      href: "#"
+      href: "/affiliation.pdf"
     },
     {
       tag: "ICAR",
       title: "ICAR Accreditation",
       subtitle: "Standardization and quality assurance from Indian Council of Agricultural Research.",
-      href: "#"
+      href: "/ICAR.pdf"
     }
   ]
 };

@@ -52,7 +52,7 @@ export const facultyData: DepartmentFaculty[] = [
       { name: "Dr. K. Gunasekaran", designation: "Entomology", department: "Entomology", slug: mkSlug("Dr. K. Gunasekaran"), photo_url: "/images/Dr.K.Gunasekaran.jpg" },
       { name: "Dr. P. Sakthivel", designation: "Entomology", department: "Entomology", slug: mkSlug("Dr. P. Sakthivel"), photo_url: "/images/Dr.K.Sakthivel.jpg" },
       { name: "Dr. R. Gowthami", designation: "Entomology", department: "Entomology", slug: mkSlug("Dr. R. Gowthami"), photo_url: "/images/3.Gowthami.jpg" },
-      { name: "Mr. T. D. Jayabal", designation: "Entomology", department: "Entomology", slug: mkSlug("Mr. T. D. Jayabal"), photo_url: "/images/mr.t.d.jayabal.jpg" },
+      { name: "Mr. T. D. Jayabal", designation: "Entomology", department: "Entomology", slug: mkSlug("Mr. T. D. Jayabal"), photo_url: "/images/Mr.T.D.Jayabal.jpg" },
     ]
   },
   {

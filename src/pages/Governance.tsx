@@ -42,7 +42,10 @@ const MemberTable = ({ data }: { data: { name: string; role: string; designation
 
 const Governance = () => {
   const page: any = null;
-  const advisory = governanceData.advisoryCommittee;
+  const advisory = governanceData.advisoryCommittee.map((m, i) => ({
+    ...m,
+    image: [m1, m2, m3, m4][i]
+  }));
   const governingCouncil = governanceData.governingCouncil;
   const boardOfStudies = governanceData.boardOfStudies.members;
   const womenCommittee = governanceData.preventionCommittee.members;
@@ -95,7 +98,7 @@ const Governance = () => {
               >
                 <div className="flex-shrink-0 w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden shadow-xl ring-4 ring-white/50">
                   <img
-                    src={m.image_url || m.img || m.photo_url || `https://api.dicebear.com/7.x/initials/svg?seed=${m.name}`}
+                    src={m.image || m.image_url || m.img || m.photo_url || `https://api.dicebear.com/7.x/initials/svg?seed=${m.name}`}
                     alt={m.name}
                     className="w-full h-full object-cover"
                   />

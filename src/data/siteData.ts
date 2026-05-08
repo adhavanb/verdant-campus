@@ -65,7 +65,7 @@ export const tendersData = [
     description: "LIVELIHOOD BUSINESS INCUBATOR (LBI)",
     openingDate: "02-09-2024",
     closingDate: "23-09-2024",
-    fileUrl: "#",
+    fileUrl: "/NIT_JKKM-LBI.pdf",
     status: "closed"
   }
 ];
