@@ -24,6 +24,7 @@ import DepartmentProfile from "./pages/DepartmentProfile";
 import WardCounseling from "./pages/students/WardCounseling";
 import StudyLink from "./pages/students/StudyLink";
 import NotFound from "./pages/NotFound";
+import Admissions from "./pages/Admissions";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -70,6 +71,7 @@ const App = () => {
                   <Route path="/campus" element={<Campus />} />
                   <Route path="/tender" element={<Tender />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/admissions" element={<Admissions />} />
                 </Route>
 
                 <Route path="/admin/login" element={<Login />} />

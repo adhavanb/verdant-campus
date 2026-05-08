@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-contact.jpg";
-import { Phone, Mail, MapPin, Send, GraduationCap } from "lucide-react";
+import { Phone, Mail, MapPin, Send, GraduationCap, ArrowRight } from "lucide-react";
 import { LocationMap } from "@/components/ui/expand-map";
 import { toast } from "sonner";
 import { contactData } from "@/data/siteData";
@@ -29,6 +30,7 @@ const Contact = () => {
         subtitle="Whether it's an admission enquiry, a partnership proposal or a campus visit — we'd love to hear from you."
         image={heroImg}
         quickLinks={[
+          { label: "Admission Enquiry", href: "/admissions" },
           { label: "Enquiry Form", href: "#form" },
           { label: "Phone & Email", href: "#details" },
           { label: "Visit Campus", href: "#address" },
@@ -100,7 +102,18 @@ const Contact = () => {
           </div>
         </SectionReveal>
 
-        <SectionReveal id="form">
+        <div id="form">
+        <SectionReveal>
+          <Link to="/admissions" className="block mb-6 p-5 rounded-2xl bg-gradient-to-r from-agri-deep to-agri-primary text-white shadow-lg hover:shadow-xl transition-all group">
+            <p className="text-[10px] uppercase tracking-widest font-bold text-agri-leaf/80 mb-1">Admissions 2026 - 27</p>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h4 className="font-heading font-bold text-lg leading-tight">Apply for B.Sc. (Hons.) Agriculture / Horticulture</h4>
+                <p className="text-xs text-white/70 mt-0.5">Fill out our dedicated admission enquiry form.</p>
+              </div>
+              <ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
           <form onSubmit={submit} className="card-premium p-8 lg:p-10 space-y-5 bg-white/50 backdrop-blur-sm border-agri-soft/30">
             <div className="mb-6">
               <h3 className="font-heading font-bold text-2xl text-agri-deep">Send an Enquiry</h3>
@@ -124,6 +137,7 @@ const Contact = () => {
             </button>
           </form>
         </SectionReveal>
+        </div>
       </section>
     </>
   );

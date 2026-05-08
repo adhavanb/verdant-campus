@@ -79,7 +79,8 @@ const navItems: NavItem[] = [
     ],
   },
   { label: "Tender", to: "/tender" },
-  { label: "Contact", to: "/contact" },
+ { label: "Admissions", to: "/admissions" },
+ { label: "Contact", to: "/contact" },
 ];
 
 // ─── Dropdown ─────────────────────────────────────────────────────────────────
