@@ -47,6 +47,9 @@ import AboutPersonsManager from "./pages/admin/AboutPersonsManager";
 import HeroManager from "./pages/admin/HeroManager";
 import HomeSliderManager from "./pages/admin/HomeSliderManager";
 import FooterSettings from "./pages/admin/FooterSettings";
+import DepartmentManager from "./pages/admin/DepartmentManager";
+import LifeAtDeptManager from "./pages/admin/LifeAtDeptManager";
+import CoCurricularManager from "./pages/admin/CoCurricularManager";
 
 const queryClient = new QueryClient();
 
@@ -99,7 +102,9 @@ const App = () => {
                   <Route path="about/secretary" element={<AboutPersonsManager />} />
                   <Route path="about/principal" element={<AboutPersonsManager />} />
                   <Route path="about/:section" element={<GenericPage />} />
-                  <Route path="academics/department/:slug" element={<GenericPage />} />
+                  <Route path="academics/department/:slug" element={<DepartmentManager />} />
+                  <Route path="academics/department/life" element={<LifeAtDeptManager />} />
+                  <Route path="academics/co-curricular" element={<CoCurricularManager />} />
                   <Route path="academics/:section" element={<GenericPage />} />
                   <Route path="faculty/profile" element={<AdminFaculty />} />
                   <Route path="faculty/publication" element={<AdminPublications />} />

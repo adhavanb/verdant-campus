@@ -44,19 +44,72 @@ export default function HomeManager() {
 
   const handleDelete = async (type: string, id: number) => {
     if (window.confirm("Delete this item?")) {
-      await fetch(`${API_BASE_URL}/home_api.php?action=${type}&id=${id}`, { method: "DELETE" });
+      await fetch(`${API_BASE_URL}/home_api.php?action=${type}&id=${id}`, { 
+        method: "DELETE" 
+      });
       fetchData();
     }
   };
 
   const handleSaveModal = async (formData: any) => {
     const method = editingItem ? "PUT" : "POST";
-    await fetch(`${API_BASE_URL}/home_api.php?action=${activeTab}`, {
+    const url = `${API_BASE_URL}/home_api.php?action=${activeTab}`;
+      
+    await fetch(url, {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editingItem ? { ...formData, id: editingItem.id } : formData)
     });
     setIsModalOpen(false);
+    fetchData();
+  };
+
+  const bulkInsertNews = async () => {
+    if (!window.confirm("This will insert the 4 latest news/events into the database. Continue?")) return;
+    
+    const newsToInsert = [
+      {
+        type: "Event",
+        date: "01 Apr 2026",
+        title: "B.Sc. (Hons.) Horticulture Affiliated to TNAU, CBE",
+        summary: "Approval Order from TNAU, Coimbatore.",
+        image_url: "/news and event/icar_accredited_order.jpg",
+        pdf_url: "/news and event/icar_accredited_order.jpg"
+      },
+      {
+        type: "Event",
+        date: "16 Mar 2026",
+        title: "2 Days Career Guidance Programme",
+        summary: "Two days comprehensive career guidance programme for agricultural students.",
+        image_url: "/news and event/cg-prog_16_17.3.26.JPG",
+        external_link: "https://www.jkkmcas.org/events/72-career-guidance-programme"
+      },
+      {
+        type: "Event",
+        date: "02 Mar 2026",
+        title: "RAWE EXHIBITION 2026",
+        summary: "Rural Agricultural Work Experience exhibition showcasing student innovations.",
+        image_url: "/news and event/rawe_exp_2026.jpeg",
+        external_link: "https://www.jkkmcas.org/events/71-rawe-exhibition-2026"
+      },
+      {
+        type: "Event",
+        date: "06 Jan 2026",
+        title: "College Virtual Tour",
+        summary: "Click here to Watch our college campus virtually.",
+        image_url: "/news and event/2graduation_inv.JPG",
+        external_link: "https://www.youtube.com/watch?v=x2IMZFqlA2g"
+      }
+    ];
+
+    for (const news of newsToInsert) {
+      await fetch(`${API_BASE_URL}/home_api.php?action=news`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(news)
+      });
+    }
+    alert("News items inserted successfully!");
     fetchData();
   };
 
@@ -139,7 +192,12 @@ export default function HomeManager() {
       {/* List Views */}
       {['news', 'infra', 'depts', 'career'].includes(activeTab) && (
         <div className="space-y-4">
-          <div className="flex justify-end">
+          <div className="flex justify-end gap-3">
+            {activeTab === 'news' && (
+              <button onClick={bulkInsertNews} className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+                <Bell className="w-4 h-4" /> Bulk Import Latest News
+              </button>
+            )}
             <button onClick={() => {setEditingItem(null); setIsModalOpen(true);}} className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
               <Plus className="w-4 h-4" /> Add New
             </button>

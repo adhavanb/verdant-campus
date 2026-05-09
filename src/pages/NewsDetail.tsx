@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Calendar, ArrowLeft, ExternalLink, FileText, Share2, Info } from "lucide-react";
-import { API_BASE_URL } from "@/config";
+import { API_BASE_URL, getFullUrl } from "@/config";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -109,7 +109,7 @@ export default function NewsDetail() {
                     )}
                     {news.pdf_url && (
                       <a 
-                        href={news.pdf_url} 
+                        href={getFullUrl(news.pdf_url)} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 bg-white text-emerald-600 border border-emerald-100 rounded-xl font-bold hover:bg-emerald-50 transition-all shadow-sm"

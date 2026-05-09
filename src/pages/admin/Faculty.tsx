@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import PageHeader from "@/components/admin/PageHeader";
 import { API_BASE_URL, getFullUrl } from "@/config";
-import { Plus, Search, Pencil, Trash2, X, ChevronDown, BookOpen, FileText, Award, Users, Briefcase, GraduationCap, Calendar, Star } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, X, ChevronDown, BookOpen, FileText, Award, Users, Image, Briefcase, GraduationCap, Calendar, Star, Upload } from "lucide-react";
 import { facultyData } from "@/data/facultyData";
 import { facultyProfilesData } from "@/data/facultyProfiles";
 
@@ -243,6 +243,44 @@ export default function FacultyPage() {
       });
   }, []);
 
+  const syncImages = async () => {
+    if (!window.confirm("This will match faculty names with local images and update the database. Proceed?")) return;
+    
+    setLoading(true);
+    const flatData = facultyData.flatMap(d => d.members);
+    let updatedCount = 0;
+
+    for (const f of facultyList) {
+      const normalizedDBName = f.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const match = flatData.find(m => m.name.toLowerCase().replace(/[^a-z0-9]/g, "") === normalizedDBName);
+      
+      if (match && match.photo_url && f.photo_url !== match.photo_url) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api.php`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...f, photo_url: match.photo_url })
+          });
+          const result = await res.json();
+          if (result.status === "success") {
+            updatedCount++;
+          }
+        } catch (err) {
+          console.error(`Failed to update ${f.name}:`, err);
+        }
+      }
+    }
+
+    alert(`Sync completed! Updated ${updatedCount} faculty members.`);
+    // Refresh list
+    fetch(`${API_BASE_URL}/api.php`)
+      .then(res => res.json())
+      .then(data => {
+        setFacultyList(data.map((f: any) => ({ ...f, id: f.id.toString(), phone: f.phone || "-" })));
+        setLoading(false);
+      });
+  };
+
   const filtered = useMemo(() => {
     return facultyList.filter(f => {
       const matchSearch =
@@ -320,12 +358,20 @@ export default function FacultyPage() {
         title="Faculty Profiles"
         subtitle={`${facultyList.length} faculty members stored in database`}
         actions={
-          <button 
-            onClick={() => { setEditingMember(null); setIsFormOpen(true); }}
-            className="bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-800 transition flex items-center gap-2"
-          >
-            <Plus className="w-4 h-4" /> Add Faculty
-          </button>
+          <div className="flex gap-2">
+            <button 
+              onClick={syncImages}
+              className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2"
+            >
+              <Image className="w-4 h-4" /> Sync Images
+            </button>
+            <button 
+              onClick={() => { setEditingMember(null); setIsFormOpen(true); }}
+              className="bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-green-800 transition flex items-center gap-2"
+            >
+              <Plus className="w-4 h-4" /> Add Faculty
+            </button>
+          </div>
         }
       />
 

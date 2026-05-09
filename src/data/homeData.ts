@@ -8,6 +8,38 @@ export const homeData = {
   },
   news: [
     {
+      id: 7,
+      type: "Event",
+      date: "1 April 2026",
+      title: "B.Sc. (Hons.) Horticulture Affiliated to TNAU, CBE",
+      summary: "Official Approval Order for Horticulture programme affiliated by Tamil Nadu Agricultural University.",
+      pdf_url: "/images/aboutus/horti2026.pdf"
+    },
+    {
+      id: 8,
+      type: "Event",
+      date: "16 March 2026",
+      title: "2 Days Career Guidance Programme",
+      summary: "Comprehensive career planning and guidance for agricultural students.",
+      external_link: "https://www.jkkmcas.org/events/72-career-guidance-programme"
+    },
+    {
+      id: 9,
+      type: "Event",
+      date: "2 March 2026",
+      title: "RAWE EXHIBITION 2026",
+      summary: "Rural Agricultural Work Experience exhibition showcasing student projects and innovations.",
+      external_link: "https://www.jkkmcas.org/events/71-rawe-exhibition-2026"
+    },
+    {
+      id: 10,
+      type: "Event",
+      date: "6 January 2026",
+      title: "College Virtual Tour",
+      summary: "Experience our campus virtually. Click here to watch the tour video.",
+      external_link: "https://www.youtube.com/watch?v=x2IMZFqlA2g"
+    },
+    {
       id: 1,
       type: "Event",
       date: "15 April 2026",

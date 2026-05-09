@@ -37,6 +37,7 @@ const menu: Item[] = [
       { to: "/admin/academics/department/crop-protection", label: "Crop Protection" },
       { to: "/admin/academics/department/horticulture", label: "Horticulture" },
       { to: "/admin/academics/department/social-science", label: "Social Science" },
+      { to: "/admin/academics/department/life", label: "Life at Dept (Gallery)" },
       { to: "/admin/academics/admission", label: "Admission" },
       { to: "/admin/academics/syllabus", label: "Syllabus" },
       { to: "/admin/academics/exam-cell", label: "Exam Cell" },

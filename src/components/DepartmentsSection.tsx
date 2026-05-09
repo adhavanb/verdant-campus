@@ -62,7 +62,7 @@ const DepartmentsSection = ({
   return (
     <section
       id="departments"
-      className="relative py-24 overflow-hidden"
+      className="relative py-12 overflow-hidden"
       style={{
         background:
           "radial-gradient(ellipse at center, hsl(122 45% 12%) 0%, hsl(153, 82%, 22%) 60%, hsl(0 0% 3%) 100%)",
@@ -83,7 +83,7 @@ const DepartmentsSection = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="text-center max-w-2xl mx-auto mb-6"
         >
           <p className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-3">
             {eyebrow}
@@ -129,7 +129,7 @@ const DepartmentsSection = ({
           /* Desktop: orbit */
           <div
             className="relative mx-auto flex items-center justify-center"
-            style={{ width: (size.orbit + size.item) * 2, height: (size.orbit + size.item) * 2, maxWidth: "100%" }}
+            style={{ width: (size.orbit + size.item / 2) * 2, height: (size.orbit + size.item / 2) * 2, maxWidth: "100%" }}
           >
             {/* Orbit rings */}
             <div className="absolute rounded-full border border-white/10"
@@ -155,15 +155,15 @@ const DepartmentsSection = ({
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               className="absolute z-20 rounded-full flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 0.65,
-                height: size.item * 0.65,
+                width: size.item * 0.85,
+                height: size.item * 0.85,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
             >
               <div className="px-4">
-                <p className="text-accent text-[10px] font-heading tracking-[0.2em] uppercase mb-1">JKKMCAS</p>
-                <p className="text-white font-heading font-bold text-sm leading-tight">
+                <p className="text-accent text-xs font-heading tracking-[0.2em] uppercase mb-1">JKKMCAS</p>
+                <p className="text-white font-heading font-bold text-lg md:text-xl leading-tight">
                   {title.split(" ").slice(0, 2).join(" ")}<br />{title.split(" ").slice(2).join(" ")}
                 </p>
               </div>

@@ -11,7 +11,7 @@ const Footer = () => {
     fetch(`${API_BASE_URL}/footer_api.php`)
       .then(res => res.json())
       .then(data => { if (data && data.address_line1) setSettings(data); })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const contact = {
@@ -57,7 +57,7 @@ const Footer = () => {
               The college is committed to providing quality agricultural education, research, and practical training to nurture skilled agricultural professionals.
             </p>
           </div>
-          <div className="flex flex-col items-center justify-center text-center">
+          <div className="flex flex-col items-center justify-center text-left">
             <div>
               <h4 className="font-heading font-semibold mb-6 text-accent text-lg">
                 Quick Links

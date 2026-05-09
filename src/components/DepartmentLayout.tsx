@@ -3,18 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import g1 from "@/assets/gallery/g1.jpg";
-import g2 from "@/assets/gallery/g2.jpg";
-import g3 from "@/assets/gallery/g3.jpg";
-import g4 from "@/assets/gallery/g4.jpg";
-import g5 from "@/assets/gallery/g5.jpg";
-import g6 from "@/assets/gallery/g6.jpg";
-import g7 from "@/assets/gallery/g7.jpg";
-import g8 from "@/assets/gallery/g8.jpg";
-import g9 from "@/assets/gallery/g9.jpg";
-import g10 from "@/assets/gallery/g10.jpg";
-import g11 from "@/assets/gallery/g11.jpg";
-import g12 from "@/assets/gallery/g12.jpg";
+import { getFullUrl } from "@/config";
 
 export interface Course {
   code: string;
@@ -39,24 +28,10 @@ export interface DepartmentLayoutProps {
   subjects: Subject[];
   /** Optional caption tag for the gallery image set */
   galleryEyebrow?: string;
+  slug?: string;
+  gallery?: { image_url: string; caption: string }[];
 }
 
-const galleryImages = [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12];
-
-const galleryCaptions = [
-  "Field Practicum",
-  "Mechanised Sowing",
-  "Plantation Drive",
-  "Animal Husbandry",
-  "Vermicompost Unit",
-  "Crop Diagnostics",
-  "Dairy Block",
-  "Chemistry Lab",
-  "Trial Plots",
-  "Soil Analytics",
-  "Organic Beds",
-  "Entomology Lab",
-];
 
 const departmentsList = [
   { path: "/academics/departments/crop-management", name: "Crop Management" },
@@ -74,6 +49,8 @@ const DepartmentLayout = ({
   heroImage,
   subjects,
   galleryEyebrow = "Life at the Department",
+  slug,
+  gallery = [],
 }: DepartmentLayoutProps) => {
   const [activeTab, setActiveTab] = useState(subjects[0]?.id);
   const { pathname } = useLocation();
@@ -85,6 +62,7 @@ const DepartmentLayout = ({
   return (
     <>
       <PageHero
+        slug={slug}
         eyebrow={eyebrow}
         title={title}
         subtitle={subtitle}
@@ -260,7 +238,7 @@ const DepartmentLayout = ({
 
           {/* Asymmetric 12-image masonry collage */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 auto-rows-[140px] md:auto-rows-[170px] gap-3 md:gap-4">
-            {galleryImages.map((src, i) => {
+            {gallery.length > 0 ? gallery.map((item, i) => {
               // Curated span pattern: tall/wide variations for editorial feel
               const spans = [
                 "col-span-2 row-span-2",        // 1 — big
@@ -284,11 +262,11 @@ const DepartmentLayout = ({
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.55, delay: (i % 6) * 0.06, ease: "easeOut" }}
                   whileHover={{ scale: 1.02 }}
-                  className={`group relative overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-2xl ${spans[i]}`}
+                  className={`group relative overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-2xl ${spans[i] || "col-span-1"}`}
                 >
                   <img
-                    src={src}
-                    alt={galleryCaptions[i]}
+                    src={getFullUrl(item.image_url)}
+                    alt={item.caption}
                     width={800}
                     height={600}
                     loading="lazy"
@@ -306,12 +284,16 @@ const DepartmentLayout = ({
                       0{((i % 9) + 1)}
                     </span>
                     <p className="font-heading font-semibold text-sm leading-tight">
-                      {galleryCaptions[i]}
+                      {item.caption}
                     </p>
                   </figcaption>
                 </motion.figure>
               );
-            })}
+            }) : (
+              <div className="col-span-full py-20 text-center text-white/20 font-bold border-2 border-dashed border-white/5 rounded-3xl">
+                No images added to gallery yet.
+              </div>
+            )}
           </div>
         </div>
       </section>
