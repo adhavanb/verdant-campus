@@ -5,6 +5,7 @@ import { Send, GraduationCap, Mail, Phone, MapPin, User, Calendar as CalIcon, Sc
 import PageHero from "@/components/PageHero";
 import SectionReveal from "@/components/SectionReveal";
 import heroImg from "@/assets/page-contact.jpg";
+import { API_BASE_URL } from "@/config";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100),
@@ -39,7 +40,7 @@ export default function Admissions() {
     if (errors[k as string]) setErrors((e) => ({ ...e, [k as string]: "" }));
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = schema.safeParse(form);
     if (!result.success) {
@@ -49,12 +50,27 @@ export default function Admissions() {
       toast.error("Please fix the highlighted fields");
       return;
     }
+    
     setBusy(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/admission_api.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json();
+      
+      if (data.status) {
+        toast.success("Enquiry submitted! We'll contact you soon.");
+        setForm(initial);
+      } else {
+        toast.error(data.message || "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Failed to connect to the server.");
+    } finally {
       setBusy(false);
-      toast.success("Enquiry submitted! We'll contact you soon.");
-      setForm(initial);
-    }, 700);
+    }
   };
 
   return (
@@ -79,7 +95,7 @@ export default function Admissions() {
             { code: "B.Sc. (Hons.)", title: "Horticulture", desc: "4-year UG program covering pomology, olericulture, plantation and floriculture.", icon: School },
           ].map((p) => (
             <div key={p.title} className="card-premium p-8 group">
-              <div className="w-14 h-14 rounded-2xl bg-agri-soft flex items-center justify-center text-agri-green mb-6 group-hover:bg-agri-green group-hover:text-white transition-colors">
+              <div className="w-14 h-14 rounded-2xl bg-agri-soft flex items-center justify-center text-agri-leaf mb-6 group-hover:bg-agri-leaf group-hover:text-white transition-colors">
                 <p.icon className="w-7 h-7" />
               </div>
               <p className="text-xs uppercase tracking-widest font-bold text-agri-leaf mb-2">{p.code}</p>

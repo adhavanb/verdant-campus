@@ -6,6 +6,11 @@ import { Save, Eye, Target, Trophy, Upload, Image as ImageIcon } from "lucide-re
 export default function AboutManager() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
 
   useEffect(() => {
     fetchData();
@@ -113,12 +118,14 @@ export default function AboutManager() {
         </div>
 
         <div className="flex justify-end pt-6 border-t">
-          <button 
-            onClick={handleSave} 
-            className="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg hover:bg-indigo-700 active:scale-95 transition-all"
-          >
-            <Save className="w-5 h-5" /> Save All Changes
-          </button>
+          {canEdit && (
+            <button 
+              onClick={handleSave} 
+              className="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg hover:bg-indigo-700 active:scale-95 transition-all"
+            >
+              <Save className="w-5 h-5" /> Save All Changes
+            </button>
+          )}
         </div>
       </div>
     </div>

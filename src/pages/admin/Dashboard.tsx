@@ -1,25 +1,48 @@
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/admin/PageHeader";
-import { recentActivity } from "@/data/adminMock";
 import { 
   Plus, Upload, FileText, Megaphone, FileWarning, Image, 
-  Layout, Mail, Newspaper, FolderOpen, Settings, MapPin 
+  Layout, Mail, Newspaper, FolderOpen, Settings, MapPin, MessageSquare 
 } from "lucide-react";
 import { API_BASE_URL } from "@/config";
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
-  const [counts, setCounts] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+
+  if (!isSuperAdmin) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4">
+        <div className="w-20 h-20 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center mb-4">
+          <Layout className="w-10 h-10" />
+        </div>
+        <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Dashboard Restricted</h1>
+        <p className="text-slate-500 max-w-sm">The administrative dashboard overview is restricted to Super Administrators. Please use the sidebar to access your assigned modules.</p>
+      </div>
+    );
+  }
+
+  const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/dashboard_stats_api.php`)
-      .then(res => res.json())
-      .then(data => setCounts(data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
+    const load = () => {
+      fetch(`${API_BASE_URL}/dashboard_stats_api.php`)
+        .then(res => res.json())
+        .then(resData => setData(resData))
+        .catch(() => {})
+        .finally(() => setLoading(false));
+    };
+
+    load();
+    const interval = setInterval(load, 10000); // Auto-refresh every 10 seconds
+    return () => clearInterval(interval);
   }, []);
+
+  const counts = data?.stats;
+  const recentActivity = data?.recentActivity || [];
 
   const stats = [
     { label: "Active Tenders", value: counts?.tenders || 0, icon: FileWarning, color: "bg-amber-50 text-amber-600" },
@@ -37,6 +60,7 @@ export default function Dashboard() {
     { label: "Publish Newsletter", icon: Newspaper, to: "/admin/newsletter", color: "bg-purple-50 text-purple-600" },
     { label: "Footer & Contact", icon: MapPin, to: "/admin/settings/footer", color: "bg-blue-50 text-blue-600" },
     { label: "View Messages", icon: Mail, to: "/admin/messages", color: "bg-rose-50 text-rose-600" },
+    { label: "Common Feedback", icon: MessageSquare, to: "/admin/feedback", color: "bg-indigo-50 text-indigo-600" },
     { label: "Manage Faculty", icon: Plus, to: "/admin/faculty/profile", color: "bg-slate-50 text-slate-600" },
     { label: "System Settings", icon: Settings, to: "/admin/settings", color: "bg-slate-50 text-slate-600" },
   ];
@@ -66,17 +90,23 @@ export default function Dashboard() {
             Recent Activity
           </h2>
           <div className="space-y-3">
-            {recentActivity.map((a, i) => (
-              <div key={i} className="flex items-start gap-3 pb-3 border-b border-slate-100 last:border-0">
+            {recentActivity.length > 0 ? recentActivity.map((a: any, i: number) => (
+              <div 
+                key={i} 
+                onClick={() => { if(a.link && a.link !== '#') navigate(a.link); }}
+                className="flex items-start gap-3 p-3 border-b border-slate-100 last:border-0 cursor-pointer hover:bg-slate-50 rounded-xl transition-colors group"
+              >
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
-                  {a.who[0]}
+                  {a.who ? a.who[0].toUpperCase() : 'S'}
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm text-slate-700"><span className="font-semibold">{a.who}</span> {a.action}</p>
+                  <p className="text-sm text-slate-700 group-hover:text-indigo-700 transition-colors"><span className="font-semibold">{a.who}</span> {a.action}</p>
                   <p className="text-xs text-slate-400 mt-0.5">{a.time}</p>
                 </div>
               </div>
-            ))}
+            )) : (
+              <p className="text-sm text-slate-500">No recent activity found.</p>
+            )}
           </div>
         </div>
 

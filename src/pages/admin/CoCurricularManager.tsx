@@ -8,6 +8,9 @@ export default function CoCurricularManager() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const canEdit = isSuperAdmin || user.role === "editor";
 
   useEffect(() => { fetchData(); }, []);
 
@@ -103,7 +106,7 @@ export default function CoCurricularManager() {
       <PageHeader 
         title="Co-curricular Management" 
         subtitle="Manage NCC, NSS, Sports and other student activities."
-        actions={
+        actions={canEdit && (
           <div className="flex gap-3">
             <button onClick={addItem} className="bg-indigo-50 text-indigo-600 px-4 py-2 rounded-xl font-bold flex items-center gap-2 hover:bg-indigo-100 transition">
               <Plus className="w-4 h-4" /> Add Activity
@@ -112,18 +115,20 @@ export default function CoCurricularManager() {
               <Save className="w-4 h-4" /> Save Changes
             </button>
           </div>
-        }
+        )}
       />
 
       <div className="grid md:grid-cols-2 gap-6">
         {items.map((item, idx) => (
           <div key={idx} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative group">
-            <button 
-              onClick={() => setItems(items.filter((_, i) => i !== idx))}
-              className="absolute top-4 right-4 p-2 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
+            {isSuperAdmin && (
+              <button 
+                onClick={() => setItems(items.filter((_, i) => i !== idx))}
+                className="absolute top-4 right-4 p-2 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            )}
 
             <div className="flex items-center gap-3 mb-6 text-indigo-600 font-black text-[10px] uppercase tracking-widest">
               {item.category === 'NCC' ? <Shield className="w-4 h-4" /> : item.category === 'Sports' ? <Trophy className="w-4 h-4" /> : <Users className="w-4 h-4" />}

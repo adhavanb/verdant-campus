@@ -17,6 +17,9 @@ export default function LifeAtDeptManager() {
   const [selectedDept, setSelectedDept] = useState(departments[0].slug);
   const [gallery, setGallery] = useState<any[]>(Array(12).fill({ image_url: "", caption: "" }));
   const [loading, setLoading] = useState(false);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const canEdit = isSuperAdmin || user.role === "editor";
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -94,11 +97,11 @@ export default function LifeAtDeptManager() {
         <PageHeader 
           title="Life at the Department" 
           subtitle="Manage the 12-image masonry gallery for each department."
-          actions={
+          actions={canEdit && (
             <button onClick={handleSave} className="bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-lg hover:bg-emerald-700 transition active:scale-95">
               <Save className="w-4 h-4" /> Save Gallery
             </button>
-          }
+          )}
         />
       </div>
 

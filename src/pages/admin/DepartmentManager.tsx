@@ -11,6 +11,12 @@ export default function DepartmentManager() {
   const navigate = useNavigate();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
+  const canDelete = isSuperAdmin || isAdmin;
 
   useEffect(() => {
     fetchData();
@@ -140,14 +146,14 @@ export default function DepartmentManager() {
         <PageHeader 
           title={department.name} 
           subtitle={`Managing content for ${department.name}`} 
-          actions={
+          actions={canEdit && (
             <button 
               onClick={handleSave}
               className="bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-lg hover:bg-emerald-700 transition active:scale-95"
             >
               <Save className="w-4 h-4" /> Save All Department Changes
             </button>
-          }
+          )}
         />
       </div>
 
@@ -185,12 +191,14 @@ export default function DepartmentManager() {
               <h3 className="font-bold text-slate-900 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-emerald-600" /> 2. Subject Areas & Courses
               </h3>
-              <button 
-                onClick={addSubject}
-                className="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 hover:bg-indigo-100 transition"
-              >
-                <Plus className="w-3 h-3" /> Add New Subject Area
-              </button>
+              {canEdit && (
+                <button 
+                  onClick={addSubject}
+                  className="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 hover:bg-indigo-100 transition"
+                >
+                  <Plus className="w-3 h-3" /> Add New Subject Area
+                </button>
+              )}
             </div>
 
             {subjects.map((subject: any, sIndex: number) => (
@@ -208,14 +216,16 @@ export default function DepartmentManager() {
                       }}
                     />
                   </div>
-                  <div className="flex gap-2">
-                    <button 
-                      onClick={() => deleteSubject(subject.id)}
-                      className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                  {canDelete && (
+                    <div className="flex gap-2">
+                      <button 
+                        onClick={() => deleteSubject(subject.id)}
+                        className="p-2 text-rose-500 hover:bg-rose-50 rounded-lg transition"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -236,12 +246,14 @@ export default function DepartmentManager() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Courses Offered</label>
-                    <button 
-                      onClick={() => addCourse(sIndex)}
-                      className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5 hover:underline"
-                    >
-                      <Plus className="w-3 h-3" /> Add Course
-                    </button>
+                    {canEdit && (
+                      <button 
+                        onClick={() => addCourse(sIndex)}
+                        className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5 hover:underline"
+                      >
+                        <Plus className="w-3 h-3" /> Add Course
+                      </button>
+                    )}
                   </div>
                   <div className="border rounded-lg overflow-hidden">
                     <table className="w-full text-xs">
@@ -278,12 +290,14 @@ export default function DepartmentManager() {
                               }} />
                             </td>
                             <td className="px-2">
-                              <button 
-                                onClick={() => deleteCourse(sIndex, cIndex)}
-                                className="p-1.5 text-slate-300 hover:text-rose-500 transition"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
+                                {canDelete && (
+                                  <button 
+                                    onClick={() => deleteCourse(sIndex, cIndex)}
+                                    className="p-1.5 text-slate-300 hover:text-rose-500 transition"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
                             </td>
                           </tr>
                         ))}

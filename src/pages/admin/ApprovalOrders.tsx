@@ -8,6 +8,11 @@ export default function ApprovalOrdersManager() {
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const canEdit = isSuperAdmin || isAdmin;
+  const canDelete = isSuperAdmin;
 
   useEffect(() => { fetchData(); }, []);
 
@@ -50,14 +55,14 @@ export default function ApprovalOrdersManager() {
       <PageHeader
         title="Approval Orders"
         subtitle="Manage official documents, PDFs, and approval certificates."
-        actions={
+        actions={canEdit && (
           <button
             onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
             className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold shadow hover:bg-indigo-700 active:scale-95 transition-all"
           >
             <Plus className="w-4 h-4" /> Add New
           </button>
-        }
+        )}
       />
 
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">
@@ -86,12 +91,16 @@ export default function ApprovalOrdersManager() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={() => { setEditingItem(order); setIsModalOpen(true); }} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
-                <Edit2 className="w-4 h-4" />
-              </button>
-              <button onClick={() => handleDelete(order.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                <Trash2 className="w-4 h-4" />
-              </button>
+              {canEdit && (
+                <button onClick={() => { setEditingItem(order); setIsModalOpen(true); }} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                  <Edit2 className="w-4 h-4" />
+                </button>
+              )}
+              {canDelete && (
+                <button onClick={() => handleDelete(order.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
         ))}

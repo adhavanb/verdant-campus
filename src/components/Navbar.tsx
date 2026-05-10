@@ -11,78 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 type NavChild = { label: string; to?: string; children?: NavChild[] };
 type NavItem = { label: string; to?: string; children?: NavChild[] };
 
-const navItems: NavItem[] = [
-  { label: "Home", to: "/" },
-  {
-    label: "About Us",
-    to: "/about",
-    children: [
-      { label: "Founder & Trustee", to: "/about#founder-trustee" },
-      { label: "Vision & Mission", to: "/vision-mission" },
-      { label: "Approval Orders", to: "/approval-orders" },
-      { label: "Chairperson Message", to: "/about#chairperson-message" },
-      { label: "Secretary Message", to: "/about#secretary-message" },
-      { label: "Principal Message", to: "/about#principal-message" },
-      { label: "Governance", to: "/governance" },
-    ],
-  },
-  {
-    label: "Academics",
-    to: "/academics",
-    children: [
-      {
-        label: "Department",
-        to: "/academics",
-        children: [
-          { label: "Crop Management", to: "/academics/departments/crop-management" },
-          { label: "Crop Improvement", to: "/academics/departments/crop-improvement" },
-          { label: "Crop Protection", to: "/academics/departments/crop-protection" },
-          { label: "Horticulture", to: "/academics/departments/horticulture" },
-          { label: "Social Science", to: "/academics/departments/social-science" },
-        ],
-      },
-      { label: "Admission", to: "/academics#admission" },
-      { label: "Syllabus", to: "/academics#syllabus" },
-      { label: "Exam Cell", to: "/academics#exam" },
-      { label: "Co-curricular", to: "/academics/co-curricular" },
-    ],
-  },
-  {
-    label: "Faculty",
-    to: "/faculty",
-    children: [
-      { label: "Profile", to: "/faculty#profiles" },
-      { label: "Publication", to: "/faculty#publications" },
-    ],
-  },
-  {
-    label: "Students",
-    to: "/students",
-    children: [
-      { label: "Placement Cell", to: "/students#placement" },
-      { label: "Scholarship", to: "/students#scholarship" },
-      { label: "Anti-Ragging", to: "/students#anti-ragging" },
-      { label: "Ward Counseling", to: "/students/ward-counseling" },
-      { label: "Study Link", to: "/students/study-link" },
-      { label: "Feedback", to: "/students#feedback" },
-    ],
-  },
-  { label: "Newsletter", to: "/newsletter" },
-  {
-    label: "Campus",
-    to: "/campus",
-    children: [
-      { label: "Facilities", to: "/campus#facilities" },
-      { label: "Activities", to: "/campus#activities" },
-      { label: "Media", to: "/campus#media" },
-      { label: "Videos", to: "/campus#videos" },
-    ],
-  },
-  { label: "Tender", to: "/tender" },
- { label: "Admissions", to: "/admissions" },
- { label: "Contact", to: "/contact" },
-];
-
 // ─── Dropdown ─────────────────────────────────────────────────────────────────
 const Dropdown = ({ children }: { children: NavChild[] }) => (
   <motion.div
@@ -257,10 +185,24 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
 };
 
 // ─── Navbar ───────────────────────────────────────────────────────────────────
+import { API_BASE_URL } from "@/config";
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [navItems, setNavItems] = useState<NavItem[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/menu_api.php`)
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) {
+          setNavItems(data);
+        }
+      })
+      .catch(err => console.error("Failed to load menus", err));
+  }, []);
 
   // GSAP-driven scroll transition (smooth interpolation)
   useEffect(() => {

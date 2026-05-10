@@ -223,6 +223,13 @@ export default function FacultyPage() {
   const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canAdd = isSuperAdmin || isAdmin || isEditor;
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
+  const canDelete = isSuperAdmin || isAdmin;
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/api.php`)
@@ -357,7 +364,7 @@ export default function FacultyPage() {
       <PageHeader
         title="Faculty Profiles"
         subtitle={`${facultyList.length} faculty members stored in database`}
-        actions={
+        actions={canEdit && (
           <div className="flex gap-2">
             <button 
               onClick={syncImages}
@@ -372,7 +379,7 @@ export default function FacultyPage() {
               <Plus className="w-4 h-4" /> Add Faculty
             </button>
           </div>
-        }
+        )}
       />
 
       {/* Filters */}
@@ -482,18 +489,22 @@ export default function FacultyPage() {
                                 >
                                   View
                                 </button>
-                                <button 
-                                  onClick={() => { setEditingMember(f); setIsFormOpen(true); }}
-                                  className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
-                                >
-                                  <Pencil className="w-3.5 h-3.5" />
-                                </button>
-                                <button 
-                                  onClick={() => handleDelete(f.id)}
-                                  className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
+                                {canEdit && (
+                                  <button 
+                                    onClick={() => { setEditingMember(f); setIsFormOpen(true); }}
+                                    className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                                {canDelete && (
+                                  <button 
+                                    onClick={() => handleDelete(f.id)}
+                                    className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
                               </div>
                             </td>
                           </tr>

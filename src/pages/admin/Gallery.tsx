@@ -24,6 +24,13 @@ export default function GalleryManager() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState<"folder"|"photo">("folder");
   const [editingItem, setEditingItem] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canAdd = isSuperAdmin || isAdmin || isEditor;
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
+  const canDelete = isSuperAdmin || isAdmin;
 
   useEffect(() => { setActiveFolder(null); fetchFolders(); }, [cat]);
 
@@ -102,12 +109,12 @@ export default function GalleryManager() {
         <PageHeader
           title={`${label} Gallery`}
           subtitle={`Create folders and organize ${label.toLowerCase()} photos.`}
-          actions={
+          actions={canEdit && (
             <button onClick={() => openFolderModal()}
               className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold shadow hover:bg-indigo-700 active:scale-95 transition-all">
               <Plus className="w-4 h-4" /> New Folder
             </button>
-          }
+          )}
         />
 
         {loading ? (
@@ -134,14 +141,18 @@ export default function GalleryManager() {
                   <p className="text-xs text-slate-400">{f.photo_count || 0} photos</p>
                 </div>
                 <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition" onClick={e => e.stopPropagation()}>
-                  <button onClick={() => openFolderModal(f)}
-                    className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-indigo-500 hover:text-indigo-700">
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button onClick={() => handleDeleteFolder(f.id)}
-                    className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-rose-500 hover:text-rose-700">
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  {canEdit && (
+                    <button onClick={() => openFolderModal(f)}
+                      className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-indigo-500 hover:text-indigo-700">
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  {canDelete && (
+                    <button onClick={() => handleDeleteFolder(f.id)}
+                      className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-rose-500 hover:text-rose-700">
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -166,10 +177,12 @@ export default function GalleryManager() {
           <h1 className="text-2xl font-bold text-slate-900">{activeFolder.title}</h1>
           <p className="text-sm text-slate-500">{photos.length} photo(s) in this folder</p>
         </div>
-        <button onClick={() => openPhotoModal()}
-          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold shadow hover:bg-indigo-700 active:scale-95 transition-all">
-          <Plus className="w-4 h-4" /> {isVideo ? "Add Video" : "Add Photo"}
-        </button>
+        {canEdit && (
+          <button onClick={() => openPhotoModal()}
+            className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold shadow hover:bg-indigo-700 active:scale-95 transition-all">
+            <Plus className="w-4 h-4" /> {isVideo ? "Add Video" : "Add Photo"}
+          </button>
+        )}
       </div>
 
       {loading ? (
@@ -195,16 +208,20 @@ export default function GalleryManager() {
                 </div>
               )}
               {item.title && <div className="p-3"><p className="text-sm font-medium text-slate-800 truncate">{item.title}</p></div>}
-              <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition">
-                <button onClick={() => openPhotoModal(item)}
-                  className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-indigo-500 hover:text-indigo-700">
-                  <Edit2 className="w-3.5 h-3.5" />
-                </button>
-                <button onClick={() => handleDeletePhoto(item.id)}
-                  className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-rose-500 hover:text-rose-700">
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
+              {canEdit && (
+                <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition">
+                  <button onClick={() => openPhotoModal(item)}
+                    className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-indigo-500 hover:text-indigo-700">
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </button>
+                  {canDelete && (
+                    <button onClick={() => handleDeletePhoto(item.id)}
+                      className="p-1.5 bg-white/90 backdrop-blur rounded-lg text-rose-500 hover:text-rose-700">
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>

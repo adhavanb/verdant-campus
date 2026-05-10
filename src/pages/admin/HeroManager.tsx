@@ -7,6 +7,11 @@ export default function HeroManager() {
   const [sections, setSections] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingItem, setEditingItem] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
 
   useEffect(() => { fetchData(); }, []);
 
@@ -54,10 +59,12 @@ export default function HeroManager() {
               <div className="aspect-[16/7] relative overflow-hidden bg-slate-100">
                 <img src={getFullUrl(item.image_url)} alt={item.page_name} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button onClick={() => setEditingItem(item)}
-                    className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
-                    <Edit2 className="w-4 h-4" /> Edit Banner
-                  </button>
+                  {canEdit && (
+                    <button onClick={() => setEditingItem(item)}
+                      className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
+                      <Edit2 className="w-4 h-4" /> Edit Banner
+                    </button>
+                  )}
                 </div>
               </div>
               <div className="p-5">

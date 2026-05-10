@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/admin/PageHeader";
 import { API_BASE_URL, getFullUrl } from "@/config";
-import { Save, Upload, User } from "lucide-react";
+import { Save, Upload, User, Pencil, X } from "lucide-react";
 
 const PERSONS = [
   { key: "founder",     label: "Founder & Trustee",    color: "indigo" },
@@ -16,6 +16,10 @@ export default function AboutPersonsManager() {
   const [recordId, setRecordId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const canEdit = isSuperAdmin || user.role === "editor";
 
   useEffect(() => { fetchData(); }, [activeTab]);
 
@@ -54,6 +58,7 @@ export default function AboutPersonsManager() {
     if (result.status === "success") {
       setRecordId(result.id || recordId);
       alert("Saved successfully!");
+      setIsEditing(false);
     }
     setSaving(false);
   };
@@ -104,15 +109,17 @@ export default function AboutPersonsManager() {
             </div>
             <div className="space-y-2">
               <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Profile Photo</p>
-              <label className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-200 transition text-sm font-medium text-slate-600">
-                <Upload className="w-4 h-4" /> Upload Photo
-                <input type="file" accept="image/*" className="hidden" onChange={async e => {
-                  if (e.target.files?.[0]) {
-                    const url = await handleUpload(e.target.files[0]);
-                    setForm({...form, image_url: url});
-                  }
-                }} />
-              </label>
+              {isEditing && (
+                <label className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-200 transition text-sm font-medium text-slate-600 w-max">
+                  <Upload className="w-4 h-4" /> Upload Photo
+                  <input type="file" accept="image/*" className="hidden" onChange={async e => {
+                    if (e.target.files?.[0]) {
+                      const url = await handleUpload(e.target.files[0]);
+                      setForm({...form, image_url: url});
+                    }
+                  }} />
+                </label>
+              )}
               {form.image_url && (
                 <p className="text-xs text-slate-400 truncate max-w-xs">{form.image_url}</p>
               )}
@@ -120,28 +127,48 @@ export default function AboutPersonsManager() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <Field label="Full Name" value={form.name} onChange={(v:string) => setForm({...form, name: v})} />
-            <Field label="Role / Designation" value={form.role} onChange={(v:string) => setForm({...form, role: v})} />
+            <Field label="Full Name" value={form.name} onChange={(v:string) => setForm({...form, name: v})} disabled={!isEditing} />
+            <Field label="Role / Designation" value={form.role} onChange={(v:string) => setForm({...form, role: v})} disabled={!isEditing} />
           </div>
 
           <div className="space-y-1">
             <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Message / Bio</label>
             <textarea
+              disabled={!isEditing}
               rows={8}
               value={form.message || ''}
               onChange={e => setForm({...form, message: e.target.value})}
-              className="w-full p-3 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none leading-relaxed"
+              className="w-full p-3 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none leading-relaxed disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-slate-50"
             />
           </div>
 
-          <div className="flex justify-end pt-4 border-t">
-            <button
-              onClick={handleSave}
-              disabled={saving}
-              className={`${btnColors[activeTab]} text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all disabled:opacity-60`}
-            >
-              <Save className="w-5 h-5" /> {saving ? "Saving..." : "Save Changes"}
-            </button>
+          <div className="flex justify-end pt-4 border-t gap-3">
+            {canEdit && (
+              !isEditing ? (
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="bg-white border-2 border-slate-200 text-slate-600 px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:border-slate-300 transition-all shadow-sm"
+                >
+                  <Pencil className="w-5 h-5" /> Enable Editing
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setIsEditing(false)}
+                    className="bg-slate-100 text-slate-500 px-8 py-3 rounded-xl font-bold transition-all hover:bg-slate-200"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleSave}
+                    disabled={saving}
+                    className={`${btnColors[activeTab]} text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all disabled:opacity-60`}
+                  >
+                    <Save className="w-5 h-5" /> {saving ? "Saving..." : "Push Updates"}
+                  </button>
+                </>
+              )
+            )}
           </div>
         </div>
       )}
@@ -149,11 +176,11 @@ export default function AboutPersonsManager() {
   );
 }
 
-function Field({ label, value, onChange }: any) {
+function Field({ label, value, onChange, disabled }: any) {
   return (
     <div className="space-y-1">
       <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{label}</label>
-      <input value={value || ''} onChange={e => onChange(e.target.value)} className="w-full p-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+      <input disabled={disabled} value={value || ''} onChange={e => onChange(e.target.value)} className="w-full p-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-slate-50" />
     </div>
   );
 }

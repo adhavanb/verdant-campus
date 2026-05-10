@@ -7,6 +7,7 @@ import { Phone, Mail, MapPin, Send, GraduationCap, ArrowRight } from "lucide-rea
 import { LocationMap } from "@/components/ui/expand-map";
 import { toast } from "sonner";
 import { contactData } from "@/data/siteData";
+import { API_BASE_URL } from "@/config";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
@@ -15,11 +16,26 @@ const Contact = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    setTimeout(() => {
+    
+    try {
+      const res = await fetch(`${API_BASE_URL}/contact_api.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form)
+      });
+      const data = await res.json();
+      
+      if (data.status === "success") {
+        toast.success("Thanks — we'll be in touch.");
+        setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+      } else {
+        toast.error(data.message || "Something went wrong.");
+      }
+    } catch (error) {
+      toast.error("Failed to connect to the server.");
+    } finally {
       setBusy(false);
-      toast.success("Thanks — we'll be in touch.");
-      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
-    }, 600);
+    }
   };
 
   return (

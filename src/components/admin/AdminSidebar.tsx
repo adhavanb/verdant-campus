@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Home, Layout, Info, GraduationCap, Users, UserSquare2,
   Newspaper, Image, FileWarning, Mail, ShieldCheck, Settings, LogOut,
-  ChevronDown, X, MapPin
+  ChevronDown, X, MapPin, ScrollText, Network, MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +38,7 @@ const menu: Item[] = [
       { to: "/admin/academics/department/horticulture", label: "Horticulture" },
       { to: "/admin/academics/department/social-science", label: "Social Science" },
       { to: "/admin/academics/department/life", label: "Life at Dept (Gallery)" },
+      { to: "/admin/academics/programmes", label: "Programmes" },
       { to: "/admin/academics/admission", label: "Admission" },
       { to: "/admin/academics/syllabus", label: "Syllabus" },
       { to: "/admin/academics/exam-cell", label: "Exam Cell" },
@@ -57,7 +58,6 @@ const menu: Item[] = [
       { to: "/admin/students/anti-ragging", label: "Anti-Ragging" },
       { to: "/admin/students/ward-counseling", label: "Ward Counseling" },
       { to: "/admin/students/study-link", label: "Study Link" },
-      { to: "/admin/students/feedback", label: "Feedback" },
     ]
   },
   { to: "/admin/newsletter", label: "Newsletter", icon: Newspaper },
@@ -69,17 +69,47 @@ const menu: Item[] = [
       { to: "/admin/gallery/videos", label: "Videos" },
     ]
   },
+  { to: "/admin/admissions", label: "Admission Hub", icon: ScrollText },
   { to: "/admin/tenders", label: "Tender Upload", icon: FileWarning },
   { to: "/admin/messages", label: "Contact Messages", icon: Mail },
+  { to: "/admin/feedback", label: "Common Feedback", icon: MessageSquare },
   { to: "/admin/admins", label: "Admins", icon: ShieldCheck },
+  { to: "/admin/menus", label: "Menu Builder", icon: Network },
   { to: "/admin/settings", label: "Settings", icon: Settings },
   { to: "/admin/settings/footer", label: "Footer Settings", icon: MapPin },
 ];
 
 export default function AdminSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { pathname } = useLocation();
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const role = user.role;
+
+  const filteredMenu = menu.filter(item => {
+    if (role === 'super_admin') return true;
+    
+    if (role === 'admin') {
+      const allowed = [
+        "Home Management", "Home Slider", "Hero Banners", "About Management",
+        "Academics", "Faculty", "Students", "Newsletter", "Campus Gallery",
+        "Admission Hub", "Tender Upload", "Contact Messages", "Common Feedback"
+      ];
+      return allowed.includes(item.label);
+    }
+    
+    if (role === 'editor') {
+      const allowed = [
+        "Home Management", "Home Slider", "Hero Banners", "About Management",
+        "Academics", "Faculty", "Students", "Newsletter", "Campus Gallery",
+        "Admission Hub"
+      ];
+      return allowed.includes(item.label);
+    }
+    
+    return false;
+  });
+
   const [expanded, setExpanded] = useState<string | null>(() => {
-    const found = menu.find((m) => m.children?.some((c) => pathname.startsWith(c.to)));
+    const found = filteredMenu.find((m) => m.children?.some((c) => pathname.startsWith(c.to)));
     return found?.label ?? null;
   });
 
@@ -99,7 +129,7 @@ export default function AdminSidebar({ open, onClose }: { open: boolean; onClose
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3 space-y-1 scrollbar-thin">
-          {menu.map((item) => {
+          {filteredMenu.map((item) => {
             const Icon = item.icon;
             if (item.children) {
               const isOpen = expanded === item.label;
@@ -156,9 +186,16 @@ export default function AdminSidebar({ open, onClose }: { open: boolean; onClose
         </nav>
 
         <div className="p-3 border-t border-slate-800">
-          <NavLink to="/admin/login" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-rose-600/20 hover:text-rose-300 transition-colors">
+          <button 
+            onClick={() => {
+              sessionStorage.removeItem("admin_token");
+              sessionStorage.removeItem("admin_user");
+              window.location.href = "/admin/login";
+            }}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-rose-600/20 hover:text-rose-300 transition-colors"
+          >
             <LogOut className="w-4 h-4" /> Logout
-          </NavLink>
+          </button>
         </div>
       </aside>
     </>

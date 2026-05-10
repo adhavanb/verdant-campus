@@ -10,6 +10,12 @@ export default function HomeManager() {
   
   const [editingItem, setEditingItem] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
+  const canDelete = isSuperAdmin;
 
   useEffect(() => {
     fetchData();
@@ -148,9 +154,11 @@ export default function HomeManager() {
           </div>
           
           <div className="flex justify-end pt-4">
-            <button onClick={handleSaveWelcome} className="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2">
-              <Save className="w-4 h-4" /> Save Welcome Section
-            </button>
+            {canEdit && (
+              <button onClick={handleSaveWelcome} className="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2">
+                <Save className="w-4 h-4" /> Save Welcome Section
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -172,19 +180,21 @@ export default function HomeManager() {
           <InputField label="Notice Image URL" value={data.notice?.image_url} onChange={(v:any) => setData({...data, notice: {...data.notice, image_url: v}})} onUpload={handleUpload} />
           
           <div className="flex justify-end pt-4">
-            <button 
-              onClick={async () => {
-                await fetch(`${API_BASE_URL}/home_api.php?action=notice`, {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(data.notice)
-                });
-                alert("Notice updated!");
-              }}
-              className="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2"
-            >
-              <Save className="w-4 h-4" /> Save Notice Settings
-            </button>
+            {canEdit && (
+              <button 
+                onClick={async () => {
+                  await fetch(`${API_BASE_URL}/home_api.php?action=notice`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data.notice)
+                  });
+                  alert("Notice updated!");
+                }}
+                className="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2"
+              >
+                <Save className="w-4 h-4" /> Save Notice Settings
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -193,14 +203,16 @@ export default function HomeManager() {
       {['news', 'infra', 'depts', 'career'].includes(activeTab) && (
         <div className="space-y-4">
           <div className="flex justify-end gap-3">
-            {activeTab === 'news' && (
+            {activeTab === 'news' && canEdit && (
               <button onClick={bulkInsertNews} className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
                 <Bell className="w-4 h-4" /> Bulk Import Latest News
               </button>
             )}
-            <button onClick={() => {setEditingItem(null); setIsModalOpen(true);}} className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
-              <Plus className="w-4 h-4" /> Add New
-            </button>
+            {canEdit && (
+              <button onClick={() => {setEditingItem(null); setIsModalOpen(true);}} className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+                <Plus className="w-4 h-4" /> Add New
+              </button>
+            )}
           </div>
           <div className="grid gap-3">
             {data[activeTab]?.map((item: any) => (
@@ -217,12 +229,16 @@ export default function HomeManager() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => {setEditingItem(item); setIsModalOpen(true);}} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => handleDelete(activeTab, item.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {canEdit && (
+                    <button onClick={() => {setEditingItem(item); setIsModalOpen(true);}} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                      <Edit2 className="w-4 h-4" />
+                    </button>
+                  )}
+                  {canDelete && (
+                    <button onClick={() => handleDelete(activeTab, item.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             ))}

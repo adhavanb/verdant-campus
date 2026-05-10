@@ -7,6 +7,8 @@ import {
   UserCheck, ExternalLink, ShieldAlert, Users, Mic2, Calendar, MapPin
 } from "lucide-react";
 import { studentsData } from "@/data/studentsData";
+import { useState, useEffect } from "react";
+import { API_BASE_URL } from "@/config";
 
 // --- ANIMATION VARIANTS ---
 const containerVariants: Variants = {
@@ -22,7 +24,58 @@ const itemVariants: Variants = {
 };
 
 const Students = () => {
+  const [pages, setPages] = useState<Record<string, any>>({});
+  const [loading, setLoading] = useState(true);
   const data = studentsData;
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/student_api.php?t=${Date.now()}`)
+      .then(res => res.json())
+      .then(result => {
+        if (result.status && result.data) {
+          const pagesMap: Record<string, any> = {};
+          result.data.forEach((p: any) => { pagesMap[p.page_key] = p; });
+          setPages(pagesMap);
+        }
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const parseBlocks = (content: any) => {
+    if (!content) return null;
+    try {
+      const parsed = JSON.parse(content);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const parseRecords = (content: any) => {
+    if (!content) return null;
+    try {
+      return JSON.parse(content);
+    } catch {
+      return null;
+    }
+  };
+
+  const placementRecords = parseRecords(pages['placement_records']?.content) || data.placement;
+  const scholarshipRecords = parseRecords(pages['scholarship_records']?.content) || data.scholarship;
+  const supportRecords = parseRecords(pages['support_records']?.content) || {
+    antiRagging: data.antiRagging,
+    wardCounseling: data.wardCounseling,
+    studyLink: data.studyLink
+  };
+
+  if (loading) return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white">
+      <div className="w-12 h-12 border-4 border-agri-soft border-t-agri-leaf rounded-full animate-spin mb-4" />
+      <p className="text-agri-deep font-bold tracking-widest uppercase text-[10px]">Loading Students Corner...</p>
+    </div>
+  );
+
   return (
   <>
     <PageHero
@@ -52,12 +105,12 @@ const Students = () => {
               <h2 className="font-heading text-4xl font-bold text-agri-deep">Placement Cell</h2>
             </div>
           </div>
-          <p className="text-muted-foreground leading-relaxed text-justify mb-12 max-w-4xl">
-            {data.placement.overview}
+          <p className="text-muted-foreground leading-relaxed text-justify mb-12 max-w-4xl whitespace-pre-line">
+            {parseBlocks(pages.placement?.content)?.[0]?.body || data.placement.overview}
           </p>
         </SectionReveal>
 
-        <div className="grid grid-cols-2 gap-6 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
           {/* PG Education */}
           <motion.div 
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}
@@ -69,11 +122,11 @@ const Students = () => {
             </h3>
             
             <div className="space-y-8">
-              {data.placement.pgEducation.map((batch, idx) => (
+              {placementRecords.pgEducation.map((batch: any, idx: number) => (
                 <div key={idx} className="space-y-4">
                   <h4 className="font-bold text-agri-green bg-agri-soft/30 inline-block px-3 py-1 rounded-md text-sm">{batch.batch} Batch</h4>
                   <div className="space-y-3">
-                    {batch.students.map((student, i) => (
+                    {batch.students.map((student: any, i: number) => (
                       <motion.div key={i} variants={itemVariants} className="card-premium p-4 flex gap-4 items-start">
                         <div className="w-8 h-8 rounded-full bg-agri-soft/50 flex items-center justify-center text-agri-leaf text-xs font-bold shrink-0">{i+1 < 10 ? `0${i+1}` : i+1}</div>
                         <div>
@@ -100,11 +153,11 @@ const Students = () => {
             </h3>
             
             <div className="space-y-8">
-              {data.placement.jobProfiles.map((batch, idx) => (
+              {placementRecords.jobProfiles.map((batch: any, idx: number) => (
                 <div key={idx} className="space-y-4">
                   <h4 className="font-bold text-agri-green bg-agri-soft/30 inline-block px-3 py-1 rounded-md text-sm">{batch.batch} Batch</h4>
                   <div className="grid sm:grid-cols-2 gap-3">
-                    {batch.students.map((student, i) => (
+                    {batch.students.map((student: any, i: number) => (
                       <motion.div key={i} variants={itemVariants} className="p-4 border border-border/60 bg-white shadow-sm rounded-xl hover:border-agri-leaf transition-all hover:shadow-md group">
                         <h5 className="font-bold text-agri-deep text-sm group-hover:text-agri-green transition-colors">{student.name}</h5>
                         <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">{student.nature}</p>
@@ -119,14 +172,14 @@ const Students = () => {
 
         {/* Motivational Lectures */}
         <SectionReveal>
-          <div className="p-8 lg:p-12 rounded-[2.5rem] bg-agri-deep text-white relative overflow-hidden">
+          <div className="mt-16 p-8 lg:p-12 rounded-[2.5rem] bg-agri-deep text-white relative overflow-hidden">
              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32" />
              <div className="relative z-10">
                <h3 className="font-heading text-2xl lg:text-3xl font-bold mb-8 flex items-center gap-3">
                  <Mic2 className="w-8 h-8 text-agri-yellow" /> Motivational Lectures & Awareness
                </h3>
                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {data.placement.lectures.map((lecture, i) => (
+                  {placementRecords.lectures.map((lecture: any, i: number) => (
                     <div key={i} className="p-5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 hover:bg-white/15 transition-all">
                       <p className="font-bold text-agri-yellow text-sm mb-2">{lecture.person}</p>
                       <p className="text-xs text-white/80 mb-4 leading-relaxed">{lecture.purpose}</p>
@@ -144,77 +197,93 @@ const Students = () => {
       {/* 2. SCHOLARSHIPS */}
       <section id="scholarship" className="scroll-mt-32">
         <SectionReveal>
-          <div className="flex flex-row gap-6 md:gap-12 items-start">
-            <div className="md:w-1/3">
-              <div className="sticky top-32">
-                <div className="w-16 h-16 rounded-2xl bg-agri-yellow/20 flex items-center justify-center shrink-0 shadow-inner mb-6">
-                  <Award className="w-8 h-8 text-agri-yellow" />
-                </div>
-                <h2 className="font-heading text-4xl font-bold text-agri-deep mb-4">Scholarships</h2>
-                <ul className="space-y-3 text-sm text-muted-foreground mb-8">
+          <div className="columns-1 md:columns-2 gap-6 lg:gap-12 space-y-6">
+            
+            {/* OVERVIEW & NODAL OFFICER */}
+            <div className="break-inside-avoid space-y-6 mb-8">
+              <div className="w-16 h-16 rounded-2xl bg-agri-yellow/20 flex items-center justify-center shrink-0 shadow-inner">
+                <Award className="w-8 h-8 text-agri-yellow" />
+              </div>
+              <h2 className="font-heading text-4xl font-bold text-agri-deep">{pages.scholarship?.title || "Scholarships"}</h2>
+              
+              {parseBlocks(pages.scholarship?.content)?.[0]?.body ? (
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                  {parseBlocks(pages.scholarship?.content)?.[0]?.body}
+                </p>
+              ) : (
+                <ul className="space-y-3 text-sm text-muted-foreground">
                   <li className="flex gap-2 items-start"><div className="w-1.5 h-1.5 rounded-full bg-agri-leaf mt-1.5 shrink-0" /> Financial assistance given to students to help pay for their education.</li>
                   <li className="flex gap-2 items-start"><div className="w-1.5 h-1.5 rounded-full bg-agri-leaf mt-1.5 shrink-0" /> Renewable and provided each semester or year.</li>
                   <li className="flex gap-2 items-start"><div className="w-1.5 h-1.5 rounded-full bg-agri-leaf mt-1.5 shrink-0" /> Students must be native of Tamil Nadu.</li>
                   <li className="flex gap-2 items-start"><div className="w-1.5 h-1.5 rounded-full bg-agri-leaf mt-1.5 shrink-0" /> One student can avail only one Govt. scholarship.</li>
                   <li className="flex gap-2 items-start text-red-500/80"><div className="w-1.5 h-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /> Students admitted under Industrial/NRI quota are not eligible.</li>
                 </ul>
+              )}
 
-                <div className="p-6 rounded-2xl bg-white border border-border shadow-xl">
-                  <p className="text-[10px] text-agri-leaf tracking-widest uppercase font-bold mb-3">Institute Nodal Officer</p>
-                  <p className="font-heading font-bold text-xl text-agri-deep mb-1">{data.scholarship.nodalOfficer.name}</p>
-                  <p className="text-xs text-muted-foreground mb-4">{data.scholarship.nodalOfficer.qualifications}</p>
-                  <div className="pt-4 border-t border-border/50">
-                    <p className="text-sm font-bold text-agri-deep">{data.scholarship.nodalOfficer.designation}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{data.scholarship.nodalOfficer.department}</p>
-                  </div>
+              <div className="p-6 rounded-2xl bg-white border border-border shadow-xl mt-6">
+                <p className="text-[10px] text-agri-leaf tracking-widest uppercase font-bold mb-3">Institute Nodal Officer</p>
+                <p className="font-heading font-bold text-xl text-agri-deep mb-1">{scholarshipRecords.nodalOfficer.name}</p>
+                <p className="text-xs text-muted-foreground mb-4">{scholarshipRecords.nodalOfficer.qualifications}</p>
+                <div className="pt-4 border-t border-border/50">
+                  <p className="text-sm font-bold text-agri-deep">{scholarshipRecords.nodalOfficer.designation}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{scholarshipRecords.nodalOfficer.department}</p>
                 </div>
               </div>
             </div>
 
-            <div className="md:w-2/3 space-y-8">
+            {/* GOVERNMENT SCHOLARSHIPS TITLE */}
+            <div className="break-inside-avoid pt-2 mb-4">
               <h3 className="font-heading text-2xl font-bold text-agri-deep flex items-center gap-2">
                 <Landmark className="w-6 h-6 text-agri-leaf" /> Government Scholarships
               </h3>
-              <motion.div 
-                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }}
-                variants={containerVariants}
-                className="space-y-4"
-              >
-                {data.scholarship.government.map((s, i) => (
-                  <motion.div key={i} variants={itemVariants} className="card-premium p-6 sm:p-8 relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-agri-soft/40 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110" />
-                    <div className="relative z-10">
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
-                        <h4 className="font-heading font-bold text-xl text-agri-deep max-w-[80%]">{s.name}</h4>
-                        <div className="bg-agri-soft text-agri-primary text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap self-start border border-agri-soft shadow-sm">
-                          {s.amount}
-                        </div>
-                      </div>
-                      <p className="text-[10px] font-bold text-agri-leaf tracking-widest uppercase mb-3 border-b border-border/50 pb-3">{s.fundedBy}</p>
-                      <p className="text-sm text-muted-foreground leading-relaxed text-justify">{s.eligibility}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
+            </div>
 
-              <h3 className="font-heading text-2xl font-bold text-agri-deep flex items-center gap-2 pt-8 border-t border-border/60">
+            {/* GOVERNMENT SCHOLARSHIPS CARDS */}
+            {scholarshipRecords.government.map((s: any, i: number) => (
+              <motion.div 
+                key={`gov-${i}`} 
+                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={itemVariants}
+                className="break-inside-avoid mb-6 card-premium p-6 sm:p-8 relative overflow-hidden group"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-agri-soft/40 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110" />
+                <div className="relative z-10">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
+                    <h4 className="font-heading font-bold text-xl text-agri-deep max-w-[80%]">{s.name}</h4>
+                    <div className="bg-agri-soft text-agri-primary text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap self-start border border-agri-soft shadow-sm">
+                      {s.amount}
+                    </div>
+                  </div>
+                  <p className="text-[10px] font-bold text-agri-leaf tracking-widest uppercase mb-3 border-b border-border/50 pb-3">{s.fundedBy}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed text-justify">{s.eligibility}</p>
+                </div>
+              </motion.div>
+            ))}
+
+            {/* PRIVATE SCHOLARSHIPS TITLE */}
+            <div className="break-inside-avoid pt-6 mt-6 border-t border-border/60 mb-4">
+              <h3 className="font-heading text-2xl font-bold text-agri-deep flex items-center gap-2">
                 <Heart className="w-6 h-6 text-agri-leaf" /> Private Scholarships
               </h3>
-              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={containerVariants} className="space-y-4">
-                {data.scholarship.private.map((s, i) => (
-                  <motion.div key={i} variants={itemVariants} className="card-premium p-6 sm:p-8 relative overflow-hidden border-agri-yellow/30 bg-agri-yellow/5">
-                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
-                      <h4 className="font-heading font-bold text-xl text-agri-deep max-w-[80%]">{s.name}</h4>
-                      <div className="bg-agri-yellow/20 text-agri-deep text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap self-start">
-                        {s.amount}
-                      </div>
-                    </div>
-                    <p className="text-[10px] font-bold text-agri-leaf tracking-widest uppercase mb-3 border-b border-border/50 pb-3">{s.fundedBy}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{s.eligibility}</p>
-                  </motion.div>
-                ))}
-              </motion.div>
             </div>
+
+            {/* PRIVATE SCHOLARSHIPS CARDS */}
+            {scholarshipRecords.private.map((s: any, i: number) => (
+              <motion.div 
+                key={`priv-${i}`} 
+                initial="hidden" whileInView="visible" viewport={{ once: true }} variants={itemVariants}
+                className="break-inside-avoid mb-6 card-premium p-6 sm:p-8 relative overflow-hidden border-agri-yellow/30 bg-agri-yellow/5"
+              >
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
+                  <h4 className="font-heading font-bold text-xl text-agri-deep max-w-[80%]">{s.name}</h4>
+                  <div className="bg-agri-yellow/20 text-agri-deep text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap self-start">
+                    {s.amount}
+                  </div>
+                </div>
+                <p className="text-[10px] font-bold text-agri-leaf tracking-widest uppercase mb-3 border-b border-border/50 pb-3">{s.fundedBy}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.eligibility}</p>
+              </motion.div>
+            ))}
+
           </div>
         </SectionReveal>
       </section>
@@ -230,11 +299,11 @@ const Students = () => {
               <h2 className="font-heading text-3xl font-bold text-agri-deep">Anti-Ragging</h2>
             </div>
             <div className="bg-white rounded-3xl p-8 border border-red-100 shadow-lg flex-1">
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6 text-justify">
-                {data.antiRagging.intro}
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6 text-justify whitespace-pre-line">
+                {supportRecords.antiRagging.intro}
               </p>
               <ul className="space-y-4 text-sm text-muted-foreground mb-8">
-                {data.antiRagging.measures.map((m, i) => (
+                {supportRecords.antiRagging.measures.map((m: any, i: number) => (
                   <li key={i} className="flex gap-3"><CheckCircleIcon /> {m}</li>
                 ))}
               </ul>
@@ -242,12 +311,12 @@ const Students = () => {
               <div className="p-5 rounded-2xl bg-red-50 border border-red-100">
                 <h4 className="font-bold text-red-900 mb-3 text-sm">Committee Composition</h4>
                 <div className="grid grid-cols-[100px_1fr] gap-2 text-sm text-red-800/80 mb-4">
-                  <div className="font-semibold text-red-900">Chairman:</div><div>{data.antiRagging.committee.chairman}</div>
-                  <div className="font-semibold text-red-900">Vice Chair:</div><div>{data.antiRagging.committee.viceChairman}</div>
+                  <div className="font-semibold text-red-900">Chairman:</div><div>{supportRecords.antiRagging.committee.chairman}</div>
+                  <div className="font-semibold text-red-900">Vice Chair:</div><div>{supportRecords.antiRagging.committee.viceChairman}</div>
                 </div>
                 <div className="text-xs text-red-800/80 space-y-1">
-                  <p><span className="font-semibold text-red-900">Members:</span> {data.antiRagging.committee.members.join(", ")}</p>
-                  <p><span className="font-semibold text-red-900">External:</span> {data.antiRagging.committee.externalMembers.join(", ")}</p>
+                  <p><span className="font-semibold text-red-900">Members:</span> {supportRecords.antiRagging.committee.members.join(", ")}</p>
+                  <p><span className="font-semibold text-red-900">External:</span> {supportRecords.antiRagging.committee.externalMembers.join(", ")}</p>
                 </div>
               </div>
             </div>
@@ -265,8 +334,8 @@ const Students = () => {
                 <h2 className="font-heading text-3xl font-bold text-agri-deep">Ward Counseling</h2>
               </div>
               <div className="bg-white rounded-3xl p-8 border border-border shadow-md">
-                <p className="text-sm text-muted-foreground leading-relaxed text-justify">
-                  {data.wardCounseling.overview}
+                <p className="text-sm text-muted-foreground leading-relaxed text-justify whitespace-pre-line">
+                  {supportRecords.wardCounseling.overview}
                 </p>
               </div>
             </SectionReveal>
@@ -281,7 +350,7 @@ const Students = () => {
                 <h2 className="font-heading text-3xl font-bold text-agri-deep">Study Links</h2>
               </div>
               <div className="space-y-3">
-                {data.studyLink.links.map((link, i) => (
+                {supportRecords.studyLink.links.map((link: any, i: number) => (
                   <a 
                     key={i} 
                     href={link.url} 

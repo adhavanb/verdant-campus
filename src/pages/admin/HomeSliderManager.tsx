@@ -8,6 +8,13 @@ export default function HomeSliderManager() {
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const isAdmin = user.role === "admin";
+  const isEditor = user.role === "editor";
+  const canAdd = isSuperAdmin || isAdmin;
+  const canEdit = isSuperAdmin || isAdmin || isEditor;
+  const canDelete = isSuperAdmin;
 
   useEffect(() => { fetchData(); }, []);
 
@@ -51,12 +58,12 @@ export default function HomeSliderManager() {
       <PageHeader
         title="Home Slider Management"
         subtitle="Manage the large banner slides on the homepage."
-        actions={
+        actions={canAdd && (
           <button onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
             className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl font-bold shadow hover:bg-indigo-700 active:scale-95 transition-all">
             <Plus className="w-4 h-4" /> Add Slide
           </button>
-        }
+        )}
       />
 
       {loading ? (
@@ -72,14 +79,18 @@ export default function HomeSliderManager() {
               <div className="aspect-video relative overflow-hidden bg-slate-100">
                 <img src={getFullUrl(item.image_url)} alt={item.title} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity gap-2">
-                  <button onClick={() => { setEditingItem(item); setIsModalOpen(true); }}
-                    className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
-                    <Edit2 className="w-4 h-4" /> Edit
-                  </button>
-                  <button onClick={() => handleDelete(item.id)}
-                    className="bg-rose-500 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
-                    <Trash2 className="w-4 h-4" /> Delete
-                  </button>
+                  {canEdit && (
+                    <button onClick={() => { setEditingItem(item); setIsModalOpen(true); }}
+                      className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
+                      <Edit2 className="w-4 h-4" /> Edit
+                    </button>
+                  )}
+                  {canDelete && (
+                    <button onClick={() => handleDelete(item.id)}
+                      className="bg-rose-500 text-white px-4 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl hover:scale-105 transition-transform">
+                      <Trash2 className="w-4 h-4" /> Delete
+                    </button>
+                  )}
                 </div>
                 <div className="absolute top-4 left-4 bg-indigo-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
                   Slide {index + 1}

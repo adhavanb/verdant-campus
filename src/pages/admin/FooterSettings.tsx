@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PageHeader from "@/components/admin/PageHeader";
 import { API_BASE_URL } from "@/config";
-import { Save, MapPin, Phone, Mail, Facebook, Instagram, Youtube, Twitter } from "lucide-react";
+import { Save, MapPin, Phone, Mail, Facebook, Instagram, Youtube, Twitter, Shield } from "lucide-react";
 import { toast } from "sonner";
 
 export default function FooterSettings() {
@@ -12,6 +12,20 @@ export default function FooterSettings() {
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+
+  if (!isSuperAdmin) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4 p-8 bg-white rounded-3xl border border-slate-100">
+        <div className="w-20 h-20 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mb-4">
+          <Shield className="w-10 h-10" />
+        </div>
+        <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">System Access Restricted</h1>
+        <p className="text-slate-500 max-w-sm">Footer and Global Settings are restricted to Super Administrators. Please contact your system head for configuration changes.</p>
+      </div>
+    );
+  }
 
   useEffect(() => {
     fetchData();
@@ -126,10 +140,12 @@ export default function FooterSettings() {
           </div>
         </div>
 
-        <button type="submit" disabled={saving}
-          className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold shadow-xl hover:bg-slate-800 active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
-          <Save className="w-5 h-5 text-agri-yellow" /> {saving ? "Saving Changes..." : "Save All Settings"}
-        </button>
+        {isSuperAdmin && (
+          <button type="submit" disabled={saving}
+            className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold shadow-xl hover:bg-slate-800 active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50">
+            <Save className="w-5 h-5 text-agri-yellow" /> {saving ? "Saving Changes..." : "Save All Settings"}
+          </button>
+        )}
       </form>
     </div>
   );

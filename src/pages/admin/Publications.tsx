@@ -106,6 +106,9 @@ export default function AdminPublications() {
   const [search, setSearch] = useState("");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingPub, setEditingPub] = useState<any>(null);
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  const isSuperAdmin = user.role === "super_admin";
+  const canEdit = isSuperAdmin || user.role === "editor";
 
   useEffect(() => {
     fetchPubs();
@@ -167,14 +170,14 @@ export default function AdminPublications() {
       <PageHeader 
         title="Faculty Publications" 
         subtitle={`${pubs.length} Books and Research Articles listed.`}
-        actions={
+        actions={canEdit && (
           <button 
             onClick={() => { setEditingPub(null); setIsFormOpen(true); }}
             className="bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-800 transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" /> Add Publication
           </button>
-        }
+        )}
       />
 
       {/* Search Bar */}
@@ -231,18 +234,22 @@ export default function AdminPublications() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center justify-end gap-2">
-                      <button 
-                        onClick={() => { setEditingPub(pub); setIsFormOpen(true); }}
-                        className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <button 
-                        onClick={() => handleDelete(pub.id)}
-                        className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      {canEdit && (
+                        <button 
+                          onClick={() => { setEditingPub(pub); setIsFormOpen(true); }}
+                          className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                      )}
+                      {isSuperAdmin && (
+                        <button 
+                          onClick={() => handleDelete(pub.id)}
+                          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

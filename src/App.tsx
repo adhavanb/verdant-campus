@@ -21,11 +21,10 @@ import Tender from "./pages/Tender";
 import Contact from "./pages/Contact";
 import CoCurricular from "./pages/CoCurricular";
 import DepartmentProfile from "./pages/DepartmentProfile";
-import WardCounseling from "./pages/students/WardCounseling";
-import StudyLink from "./pages/students/StudyLink";
 import NotFound from "./pages/NotFound";
 import Admissions from "./pages/Admissions";
 import NewsDetail from "./pages/NewsDetail";
+import Feedback from "./pages/Feedback";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -50,10 +49,35 @@ import FooterSettings from "./pages/admin/FooterSettings";
 import DepartmentManager from "./pages/admin/DepartmentManager";
 import LifeAtDeptManager from "./pages/admin/LifeAtDeptManager";
 import CoCurricularManager from "./pages/admin/CoCurricularManager";
+import PlacementAdmin from "./pages/admin/PlacementAdmin";
+import ScholarshipAdmin from "./pages/admin/ScholarshipAdmin";
+import StudentSupportAdmin from "./pages/admin/StudentSupportAdmin";
+import AdmissionAdmin from "./pages/admin/AdmissionAdmin";
+import MenuAdmin from "./pages/admin/MenuAdmin";
+import AdminFeedback from "./pages/admin/FeedbackManager";
 
 const queryClient = new QueryClient();
 
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const token = sessionStorage.getItem("admin_token");
+  if (!token) {
+    return <Navigate to="/admin/login" replace />;
+  }
+  return <>{children}</>;
+};
+
+const LandingRedirect = () => {
+  const user = JSON.parse(sessionStorage.getItem("admin_user") || "{}");
+  if (user.role === 'editor') return <Navigate to="/admin/home/slider" replace />;
+  if (user.role === 'admin') return <Navigate to="/admin/academics/programmes" replace />;
+  return <Dashboard />;
+};
+
 const App = () => {
+  // Clear session on every full page reload to force re-login
+  sessionStorage.removeItem("admin_token");
+  sessionStorage.removeItem("admin_user");
+  
   const [isLoading, setIsLoading] = useState(true);
 
   return (
@@ -79,18 +103,26 @@ const App = () => {
                   <Route path="/faculty" element={<Faculty />} />
                   <Route path="/faculty/:name" element={<FacultyProfile />} />
                   <Route path="/students" element={<Students />} />
-                  <Route path="/students/ward-counseling" element={<WardCounseling />} />
-                  <Route path="/students/study-link" element={<StudyLink />} />
+                  <Route path="/students/ward-counseling" element={<Navigate to="/students#counseling" replace />} />
+                  <Route path="/students/study-link" element={<Navigate to="/students#study-link" replace />} />
                   <Route path="/newsletter" element={<Newsletter />} />
                   <Route path="/campus" element={<Campus />} />
                   <Route path="/tender" element={<Tender />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/admissions" element={<Admissions />} />
+                  <Route path="/feedback" element={<Feedback />} />
                 </Route>
 
                 <Route path="/admin/login" element={<Login />} />
-                <Route path="/admin" element={<AdminLayout />}>
-                  <Route index element={<Dashboard />} />
+                <Route 
+                  path="/admin" 
+                  element={
+                    <ProtectedRoute>
+                      <AdminLayout />
+                    </ProtectedRoute>
+                  }
+                >
+                  <Route index element={<LandingRedirect />} />
                   <Route path="hero" element={<HeroManager />} />
                   <Route path="home" element={<HomeManager />} />
                   <Route path="home/slider" element={<HomeSliderManager />} />
@@ -108,12 +140,21 @@ const App = () => {
                   <Route path="academics/:section" element={<GenericPage />} />
                   <Route path="faculty/profile" element={<AdminFaculty />} />
                   <Route path="faculty/publication" element={<AdminPublications />} />
+                  <Route path="students/placement" element={<PlacementAdmin />} />
+                  <Route path="students/scholarship" element={<ScholarshipAdmin />} />
+                  <Route path="students/anti-ragging" element={<StudentSupportAdmin />} />
+                  <Route path="students/ward-counseling" element={<StudentSupportAdmin />} />
+                  <Route path="students/study-link" element={<StudentSupportAdmin />} />
+                  <Route path="students/support" element={<StudentSupportAdmin />} />
                   <Route path="students/:section" element={<GenericPage />} />
+                  <Route path="admissions" element={<AdmissionAdmin />} />
+                  <Route path="menus" element={<MenuAdmin />} />
                   <Route path="newsletter" element={<AdminNewsletter />} />
                   <Route path="gallery/:category" element={<AdminGallery />} />
                   <Route path="tenders" element={<AdminTenders />} />
                   <Route path="messages" element={<AdminMessages />} />
                   <Route path="admins" element={<AdminAdmins />} />
+                  <Route path="feedback" element={<AdminFeedback />} />
                   <Route path="settings" element={<AdminSettings />} />
                   <Route path="settings/footer" element={<FooterSettings />} />
                 </Route>
