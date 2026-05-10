@@ -111,12 +111,12 @@ export default function Admissions() {
           <div className="card-premium p-8 lg:p-12 bg-white/80 backdrop-blur-sm">
             <div className="mb-8 pb-6 border-b border-border">
               <p className="text-xs uppercase tracking-widest font-bold text-agri-leaf mb-2">Admission Form</p>
-              <h2 className="font-heading text-3xl font-bold text-agri-deep">JKKMCAS Admission Enquiry</h2>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-agri-deep">JKKMCAS Admission Enquiry</h2>
               <p className="text-sm text-muted-foreground mt-2">B.Sc. (Hons.) Agriculture & B.Sc. (Hons.) Horticulture — 2026-27</p>
               <p className="text-[11px] text-rose-500 mt-3">* All fields marked with an asterisk are required.</p>
             </div>
 
-            <form onSubmit={submit} className="space-y-5">
+            <form onSubmit={submit} className="space-y-6 md:space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field icon={User} label="Name *" error={errors.name}>
                   <input value={form.name} onChange={(e) => set("name", e.target.value)} className={inp(errors.name)} placeholder="Full name" />
@@ -203,7 +203,7 @@ const inp = (err?: string) =>
 function Field({ icon: Icon, label, error, children }: { icon?: any; label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-xs font-semibold text-agri-deep mb-1.5">
+      <label className="flex items-center gap-1.5 text-[13px] md:text-xs font-semibold text-agri-deep mb-1.5">
         {Icon && <Icon className="w-3.5 h-3.5 text-agri-leaf" />} {label}
       </label>
       {children}

@@ -10,6 +10,7 @@ interface Publication {
   type: string;
   details: string;
   link?: string;
+  image_url?: string;
 }
 
 function PublicationFormModal({ 
@@ -26,7 +27,8 @@ function PublicationFormModal({
     author: pub?.author || "",
     type: pub?.type || "Research Article",
     details: pub?.details || "",
-    link: pub?.link || ""
+    link: pub?.link || "",
+    image_url: pub?.image_url || ""
   });
 
   return (
@@ -86,6 +88,15 @@ function PublicationFormModal({
               value={formData.link}
               onChange={e => setFormData({...formData, link: e.target.value})}
               placeholder="https://doi.org/..."
+            />
+          </div>
+          <div>
+            <label className="text-xs font-bold text-slate-500 uppercase">Image URL (Optional)</label>
+            <input 
+              className="w-full mt-1 p-2 border rounded-lg text-sm"
+              value={formData.image_url}
+              onChange={e => setFormData({...formData, image_url: e.target.value})}
+              placeholder="/uploads/publications/book1.jpg"
             />
           </div>
           <button 
@@ -210,8 +221,14 @@ export default function AdminPublications() {
                 <tr key={pub.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex gap-4">
-                      <div className="p-2 bg-indigo-50 rounded-lg shrink-0">
-                        {pub.type === 'Book' ? <BookOpen className="w-5 h-5 text-indigo-600" /> : <FileText className="w-5 h-5 text-slate-600" />}
+                      <div className="p-2 bg-indigo-50 rounded-lg shrink-0 overflow-hidden w-12 h-16 flex items-center justify-center">
+                        {pub.image_url ? (
+                          <img src={`${pub.image_url.startsWith('http') ? '' : API_BASE_URL.replace('/api', '')}${pub.image_url}`} className="w-full h-full object-cover" />
+                        ) : pub.type === 'Book' ? (
+                          <BookOpen className="w-5 h-5 text-indigo-600" />
+                        ) : (
+                          <FileText className="w-5 h-5 text-slate-600" />
+                        )}
                       </div>
                       <div>
                         <p className="text-sm font-bold text-slate-900 leading-tight mb-1">{pub.title}</p>

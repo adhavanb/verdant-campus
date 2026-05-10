@@ -44,7 +44,7 @@ const Faculty = () => {
         subtitle="Our distinguished faculty bring decades of research, industry expertise and a passion for cultivating agricultural innovation."
         image={heroImg}
         quickLinks={facultyList.map((d) => ({
-          label: d.department.split(" ").slice(0, 2).join(" "),
+          label: d.department,
           href: `#${d.department.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
         }))}
       />
@@ -55,12 +55,12 @@ const Faculty = () => {
             <SectionReveal>
               <div className="flex items-center gap-4 mb-12">
                 <div className="h-px bg-border flex-1" />
-                <h2 className="font-heading text-3xl font-bold text-agri-deep text-center">{dept.department}</h2>
+                <h2 className="font-heading text-xl sm:text-3xl font-bold text-agri-deep text-center">{dept.department}</h2>
                 <div className="h-px bg-border flex-1" />
               </div>
             </SectionReveal>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
               {dept.members.map((member: any, idx: number) => (
                 <div key={idx} className="group relative">
                   <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border bg-white">
@@ -93,11 +93,15 @@ const Faculty = () => {
           {pubs.map((pub: any) => {
             const cardContent = (
               <>
-                <div className="w-24 sm:w-32 aspect-[3/4] bg-emerald-50 rounded-lg flex items-center justify-center shrink-0 border border-emerald-100 group-hover:scale-105 transition-transform">
-                   <BookOpen className="w-10 h-10 text-emerald-600 opacity-40" />
+                <div className="w-24 sm:w-32 aspect-[3/4] bg-emerald-50 rounded-lg flex items-center justify-center shrink-0 border border-emerald-100 group-hover:scale-105 transition-transform overflow-hidden relative">
+                   {pub.image_url ? (
+                     <img src={getFullUrl(pub.image_url)} alt={pub.title} className="w-full h-full object-cover" />
+                   ) : (
+                     <BookOpen className="w-10 h-10 text-emerald-600 opacity-40" />
+                   )}
                 </div>
-                <div className="flex flex-col justify-center">
-                  <div className="flex justify-between items-start mb-2">
+                <div className="flex flex-col justify-center flex-1 min-w-0">
+                  <div className="flex justify-between items-start mb-1 sm:mb-2">
                     <span className="text-[10px] uppercase tracking-widest font-bold text-emerald-600">{pub.type}</span>
                   </div>
                   <h3 className="font-heading font-bold text-emerald-950 mb-2 line-clamp-2 leading-tight group-hover:text-emerald-700 transition-colors">
@@ -109,7 +113,7 @@ const Faculty = () => {
               </>
             );
 
-            const commonClasses = "flex gap-6 p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all group";
+            const commonClasses = "flex gap-4 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all group";
 
             if (pub.link) {
               return (

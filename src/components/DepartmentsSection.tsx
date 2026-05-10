@@ -35,7 +35,11 @@ const DepartmentsSection = ({
 
   const departments = depts.map(d => ({
     name: d.name,
-    image: getFullUrl(d.image_url && d.image_url.trim() !== "" ? d.image_url : "/dept-crop.jpg"),
+    image: getFullUrl(
+      (d.cover_image && d.cover_image.trim() !== "") ? d.cover_image : 
+      (d.image_url && d.image_url.trim() !== "") ? d.image_url : 
+      "/dept-crop.jpg"
+    ),
     slug: d.slug
   }));
   const [hovered, setHovered] = useState<number | null>(null);
@@ -47,7 +51,7 @@ const DepartmentsSection = ({
       const w = window.innerWidth;
       setIsMobile(w < 768);
       if (w < 768) {
-        setSize({ orbit: 120, item: 90 });
+        setSize({ orbit: 135, item: 90 });
       } else if (w < 1280) {
         setSize({ orbit: 320, item: 220 });
       } else {
@@ -85,52 +89,31 @@ const DepartmentsSection = ({
           transition={{ duration: 0.7 }}
           className="text-center max-w-2xl mx-auto mb-6"
         >
-          <p className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-3">
+          <p className="text-accent font-heading font-semibold text-xs tracking-[0.3em] uppercase mb-2">
             {eyebrow}
           </p>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl mb-4 text-white">
+          <h2 className="font-heading font-bold text-xl sm:text-2xl md:text-5xl mb-3 text-white">
             {title.includes("Excellence") ? (
               <>
                 {title.split("Excellence")[0]} <span className="text-gradient-gold">Excellence</span>
               </>
             ) : title}
           </h2>
-          <p className="text-lg text-white/70">
+          <p className="text-sm md:text-lg text-white/70">
             {subtitle}
           </p>
         </motion.div>
 
-        {/* Mobile: horizontal scroll */}
-        {isMobile ? (
-          <div className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory -mx-4 px-4 scrollbar-hide">
-            {departments.map((d, i) => (
-              <Link
-                to={`/academics/departments/${d.slug}`}
-                key={d.name}
-                className="snap-center shrink-0 w-44"
-              >
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                >
-                  <div className="relative aspect-square rounded-full overflow-hidden ring-2 ring-white/10 shadow-2xl">
-                    <img src={d.image} alt={d.name} className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                  <div className="mt-3 mx-auto bg-white rounded-full px-4 py-1.5 shadow-lg w-fit">
-                    <p className="text-[12px] font-heading font-semibold text-foreground whitespace-nowrap">{d.name}</p>
-                  </div>
-                </motion.div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          /* Desktop: orbit */
-          <div
-            className="relative mx-auto flex items-center justify-center"
-            style={{ width: (size.orbit + size.item / 2) * 2, height: (size.orbit + size.item / 2) * 2, maxWidth: "100%" }}
-          >
+        {/* Orbit Layout (Mobile & Desktop) */}
+        <div
+          className="relative mx-auto flex items-center justify-center pt-8 md:pt-0"
+          style={{ 
+            width: (size.orbit + size.item / 2) * 2, 
+            height: (size.orbit + size.item / 2) * 2, 
+            maxWidth: "100%",
+            marginTop: isMobile ? '20px' : '0'
+          }}
+        >
             {/* Orbit rings */}
             <div className="absolute rounded-full border border-white/10"
               style={{ width: size.orbit * 2, height: size.orbit * 2 }} />
@@ -155,15 +138,15 @@ const DepartmentsSection = ({
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               className="absolute z-20 rounded-full flex items-center justify-center text-center shadow-2xl"
               style={{
-                width: size.item * 0.85,
-                height: size.item * 0.85,
+                width: isMobile ? size.item * 1.1 : size.item * 0.85,
+                height: isMobile ? size.item * 1.1 : size.item * 0.85,
                 background: "radial-gradient(circle, hsl(122 50% 25%) 0%, hsl(140 60% 12%) 100%)",
                 boxShadow: "0 0 60px hsl(48 100% 50% / 0.3), inset 0 0 40px hsl(122 60% 30% / 0.5)",
               }}
             >
               <div className="px-4">
-                <p className="text-accent text-xs font-heading tracking-[0.2em] uppercase mb-1">JKKMCAS</p>
-                <p className="text-white font-heading font-bold text-lg md:text-xl leading-tight">
+                <p className="text-accent text-[8px] md:text-xs font-heading tracking-[0.2em] uppercase mb-0.5 md:mb-1">JKKMCAS</p>
+                <p className="text-white font-heading font-bold text-[10px] md:text-xl leading-tight">
                   {title.split(" ").slice(0, 2).join(" ")}<br />{title.split(" ").slice(2).join(" ")}
                 </p>
               </div>
@@ -220,9 +203,9 @@ const DepartmentsSection = ({
                         <motion.div
                           animate={{ y: [0, -4, 0] }}
                           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                          className={`bg-white rounded-full px-3 py-1.5 shadow-lg whitespace-nowrap transition-all ${isHover ? "shadow-[0_0_20px_hsl(48_100%_50%/0.5)]" : ""}`}
+                          className={`bg-white rounded-full px-2 md:px-3 py-1 md:py-1.5 shadow-lg whitespace-nowrap transition-all ${isHover ? "shadow-[0_0_20px_hsl(48_100%_50%/0.5)]" : ""}`}
                         >
-                          <p className="text-[12px] font-heading font-semibold text-foreground">
+                          <p className="text-[10px] md:text-[12px] font-heading font-semibold text-foreground">
                             {d.name}
                           </p>
                         </motion.div>
@@ -231,9 +214,8 @@ const DepartmentsSection = ({
                   </Link>
                 );
               })}
-            </motion.div>
-          </div>
-        )}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

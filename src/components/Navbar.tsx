@@ -115,18 +115,18 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
   const [expanded, setExpanded] = useState(false);
   return (
     <motion.div
-      initial={{ opacity: 0, x: -24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.25 }}
+      initial={{ opacity: 0, x: -20, y: 10 }}
+      animate={{ opacity: 1, x: 0, y: 0 }}
+      transition={{ delay: index * 0.05, duration: 0.4, type: "spring", bounce: 0.3 }}
       className="border-b border-white/10 last:border-0"
     >
       {item.children ? (
         <>
-          <div className="flex items-center justify-between py-4">
-            <Link to={item.to ?? "#"} onClick={onClose} className="text-base font-bold text-white">
+          <div className="flex items-center justify-between py-4 active:scale-[0.98] transition-transform">
+            <Link to={item.to ?? "#"} onClick={onClose} className="text-lg font-bold text-white tracking-wide">
               {item.label}
             </Link>
-            <button onClick={() => setExpanded((p) => !p)} className="p-2">
+            <button onClick={() => setExpanded((p) => !p)} className="p-2 bg-white/5 rounded-full hover:bg-white/10 active:scale-90 transition-all">
               <ChevronDown className={`w-5 h-5 text-white transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
             </button>
           </div>
@@ -136,23 +136,23 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <div className="pl-4 pb-3 space-y-1">
+                <div className="pl-4 pb-4 space-y-1">
                   {item.children.map((c) =>
                     c.children?.length ? (
-                      <div key={c.label} className="py-1">
-                        <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-agri-yellow/80">
+                      <div key={c.label} className="py-2">
+                        <p className="px-3 py-2 text-xs font-black uppercase tracking-widest text-agri-yellow/90">
                           {c.label}
                         </p>
-                        <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                        <div className="pl-3 mt-1 space-y-1 border-l-2 border-white/10 ml-3">
                           {c.children.map((sub) => (
                             <Link
                               key={sub.label}
                               to={sub.to ?? "#"}
                               onClick={onClose}
-                              className="block py-2 px-3 text-sm text-white/70 hover:text-agri-yellow hover:bg-white/5 rounded-lg transition-colors"
+                              className="block py-2.5 px-3 text-[15px] font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-xl active:scale-95 transition-all"
                             >
                               {sub.label}
                             </Link>
@@ -164,7 +164,7 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
                         key={c.label}
                         to={c.to ?? "#"}
                         onClick={onClose}
-                        className="block py-2 px-3 text-sm text-white/70 hover:text-agri-yellow hover:bg-white/5 rounded-lg transition-colors"
+                        className="block py-3 px-3 text-[15px] font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-xl active:scale-95 transition-all"
                       >
                         {c.label}
                       </Link>
@@ -176,7 +176,7 @@ const MobileItem = ({ item, onClose, index }: { item: NavItem; onClose: () => vo
           </AnimatePresence>
         </>
       ) : (
-        <Link to={item.to ?? "#"} onClick={onClose} className="block py-4 text-base font-bold text-white hover:text-agri-yellow transition-colors">
+        <Link to={item.to ?? "#"} onClick={onClose} className="block py-4 text-lg font-bold text-white hover:text-agri-yellow active:scale-95 transition-all tracking-wide">
           {item.label}
         </Link>
       )}
@@ -249,7 +249,7 @@ const Navbar = () => {
             <img
               src="/AgriLogo.png"
               alt="logo"
-              className="w-16 h-16 object-contain"
+              className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
             />
             <div className="hidden sm:block leading-tight">
               <h1 className={`font-bold tracking-tight transition-all duration-500 ${scrolled ? "text-base text-agri-deep" : "text-lg text-white drop-shadow-sm"}`}>

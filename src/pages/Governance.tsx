@@ -61,11 +61,11 @@ const Governance = () => {
       />
 
       {/* Advisory Committee */}
-      <section id="advisory" className="py-12 md:py-20 bg-gradient-to-b from-background to-agri-soft/20">
+      <section id="advisory" className="py-8 md:py-20 bg-gradient-to-b from-background to-agri-soft/20">
         <div className="container mx-auto px-6 lg:px-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-12">
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">Strategic Guidance</p>
-            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">Advisory Committee</h2>
+            <h2 className="font-heading font-black text-xl md:text-3xl lg:text-4xl text-agri-deep">Advisory Committee</h2>
           </motion.div>
 
           <div className="flex flex-col gap-8 lg:gap-12">
@@ -102,7 +102,7 @@ const Governance = () => {
         <div className="container mx-auto px-6 lg:px-10 max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-10">
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">Decision-Making Body</p>
-            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">Governing Council</h2>
+            <h2 className="font-heading font-black text-xl md:text-3xl lg:text-4xl text-agri-deep">Governing Council</h2>
           </motion.div>
           {data.council.length > 0 ? (
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
@@ -115,11 +115,11 @@ const Governance = () => {
       </section>
 
       {/* Board of Studies */}
-      <section id="bos" className="relative py-12 md:py-24 bg-gradient-to-b from-agri-soft/30 to-background">
+      <section id="bos" className="relative py-8 md:py-24 bg-gradient-to-b from-agri-soft/30 to-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-10">
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">Academic Welfare</p>
-            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">Board of Studies</h2>
+            <h2 className="font-heading font-black text-xl md:text-3xl lg:text-4xl text-agri-deep">Board of Studies</h2>
           </motion.div>
           <div className="border border-border/60 rounded-2xl bg-white/70 backdrop-blur-sm px-6 shadow-[0_4px_20px_rgba(5,80,40,0.05)]">
             <div className="mb-6 space-y-3 py-6">
@@ -135,11 +135,11 @@ const Governance = () => {
       </section>
 
       {/* Women Committee */}
-      <section id="icc" className="relative py-12 md:py-24 bg-background">
+      <section id="icc" className="relative py-8 md:py-24 bg-background">
         <div className="container mx-auto px-6 lg:px-10 max-w-4xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-10">
             <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">Welfare & Safety</p>
-            <h2 className="font-heading font-black text-2xl md:text-3xl lg:text-4xl text-agri-deep">Prevention of Women Sexual Harassment Committee</h2>
+            <h2 className="font-heading font-black text-xl md:text-3xl lg:text-4xl text-agri-deep">Prevention of Women Sexual Harassment Committee</h2>
           </motion.div>
           <div className="border border-border/60 rounded-2xl bg-white/70 backdrop-blur-sm px-6 shadow-[0_4px_20px_rgba(5,80,40,0.05)]">
             <div className="mb-6 space-y-3 py-6">

@@ -45,9 +45,9 @@ export default function FacultyProfile() {
   return (
     <div className="min-h-screen bg-[#f8faf8]">
       {/* Premium Header Banner */}
-      <div className="h-[400px] bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 relative overflow-hidden">
+      <div className="h-[250px] md:h-[400px] bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
-        <div className="container mx-auto px-6 h-full flex items-start pt-32">
+        <div className="container mx-auto px-6 h-full flex items-start pt-24 md:pt-32">
           <Link to="/faculty" className="flex items-center gap-2 text-emerald-100 hover:text-white transition-all bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full text-sm font-bold border border-white/20 shadow-xl">
             <ArrowLeft className="w-4 h-4" /> Back to Faculty
           </Link>
@@ -55,7 +55,7 @@ export default function FacultyProfile() {
       </div>
 
       {/* Profile Container */}
-      <div className="container mx-auto px-6 lg:px-10 -mt-40 pb-24 relative z-20">
+      <div className="container mx-auto px-6 lg:px-10 -mt-24 md:mt-[-160px] pb-24 relative z-20">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Left: Professional Card */}

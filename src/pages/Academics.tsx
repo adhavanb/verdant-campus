@@ -58,7 +58,7 @@ export default function Academics() {
         ]}
       />
 
-      <section className="container mx-auto px-6 lg:px-10 py-24 space-y-28">
+      <section className="container mx-auto px-6 lg:px-10 py-12 md:py-24 space-y-16 md:space-y-28">
         
         {/* PROGRAMMES */}
         {(() => {
@@ -66,10 +66,10 @@ export default function Academics() {
           return (
             <SectionReveal>
               <div>
-                <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-10">{pages.programmes?.title || "Programmes"}</h2>
+                <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-agri-deep mb-10">{pages.programmes?.title || "Programmes"}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {blocks.map((b: any, i: number) => (
-                    <div key={i} className="card-premium p-10 h-full hover:border-agri-soft transition-all group">
+                    <div key={i} className="card-premium p-6 sm:p-10 h-full hover:border-agri-soft transition-all group">
                       <div className="w-12 h-12 rounded-2xl bg-agri-soft flex items-center justify-center text-agri-leaf mb-6 group-hover:scale-110 transition-transform">
                         <GraduationCap className="w-6 h-6" />
                       </div>
@@ -98,11 +98,11 @@ export default function Academics() {
               <div id="admission" className="scroll-mt-28">
                 <div className="mb-12">
                   <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-leaf mb-3">Join Us</p>
-                  <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep">{pages.admission?.title || "Admission"}</h2>
+                  <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-agri-deep">{pages.admission?.title || "Admission"}</h2>
                 </div>
 
-                <div className="grid grid-cols-12 gap-4 lg:gap-10">
-                  <div className="lg:col-span-7 space-y-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                  <div className="col-span-1 lg:col-span-7 space-y-12">
                     {finalBlocks.slice(0, 2).map((b: any, i: number) => (
                       <div key={i} className="space-y-4">
                         <h3 className="text-2xl font-heading font-bold text-agri-deep flex items-center gap-3">
@@ -116,8 +116,8 @@ export default function Academics() {
                     ))}
                   </div>
 
-                  <div className="lg:col-span-5">
-                    <div className="bg-agri-soft/20 border border-agri-soft rounded-[2.5rem] p-10 shadow-sm sticky top-28">
+                  <div className="col-span-1 lg:col-span-5">
+                    <div className="bg-agri-soft/20 border border-agri-soft rounded-[2.5rem] p-6 sm:p-10 shadow-sm sticky top-28">
                       {finalBlocks.slice(2).map((b: any, i: number) => (
                         <div key={i} className={i > 0 ? "mt-10 pt-10 border-t border-agri-soft/50" : ""}>
                           <h3 className="text-xl font-heading font-bold text-agri-deep mb-6 flex items-center gap-3">
@@ -145,7 +145,7 @@ export default function Academics() {
               <div id="syllabus" className="scroll-mt-28">
                 <div className="mb-10 text-center max-w-3xl mx-auto">
                   <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-leaf mb-3">Curriculum</p>
-                  <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-6">{pages.syllabus?.title || academicsData.syllabus.title}</h2>
+                  <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-agri-deep mb-6">{pages.syllabus?.title || academicsData.syllabus.title}</h2>
                   <div className="text-muted-foreground">
                     {blocks ? blocks[0]?.body : "The curriculum is strictly followed as per TNAU standards."}
                   </div>
@@ -176,7 +176,7 @@ export default function Academics() {
               <div id="exam" className="scroll-mt-28 mb-12">
                 <div className="mb-12">
                   <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-leaf mb-3">Assessment</p>
-                  <h2 className="font-heading text-4xl lg:text-5xl font-bold text-agri-deep mb-4">{pages['exam-cell']?.title || "Exam Cell"}</h2>
+                  <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-agri-deep mb-4">{pages['exam-cell']?.title || "Exam Cell"}</h2>
                   <p className="text-muted-foreground max-w-2xl">
                     {blocks ? blocks[0]?.body : academicsData.examCell.intro}
                   </p>

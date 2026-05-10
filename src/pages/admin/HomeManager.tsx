@@ -61,13 +61,18 @@ export default function HomeManager() {
     const method = editingItem ? "PUT" : "POST";
     const url = `${API_BASE_URL}/home_api.php?action=${activeTab}`;
       
-    await fetch(url, {
+    const res = await fetch(url, {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editingItem ? { ...formData, id: editingItem.id } : formData)
     });
-    setIsModalOpen(false);
-    fetchData();
+    const result = await res.json();
+    if (result.status === "error") {
+      alert("Error: " + result.message);
+    } else {
+      setIsModalOpen(false);
+      fetchData();
+    }
   };
 
   const bulkInsertNews = async () => {
@@ -218,9 +223,13 @@ export default function HomeManager() {
             {data[activeTab]?.map((item: any) => (
               <div key={item.id} className="flex items-center justify-between p-4 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-4">
-                  {(item.image_url || item.image) && (
+                  {(item.image_url || item.image || item.cover_image) ? (
                     <div className="w-12 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-200">
-                      <img src={getFullUrl(item.image_url || item.image)} alt="" className="w-full h-full object-cover" />
+                      <img src={getFullUrl(item.image_url || item.image || item.cover_image)} alt="" className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="w-12 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
+                      <ImageIcon className="w-6 h-6 text-slate-300" />
                     </div>
                   )}
                   <div>
@@ -307,7 +316,7 @@ function TextAreaField({ label, value, onChange }: any) {
 }
 
 function HomeModal({ type, item, onClose, onSave, onUpload }: any) {
-  const [form, setForm] = useState(item || { title: "", name: "", summary: "", description: "", type: "News", date: "", icon: "target", image_url: "", slug: "" });
+  const [form, setForm] = useState(item || { title: "", name: "", summary: "", description: "", type: "News", date: "", icon: "target", image_url: "", cover_image: "", slug: "" });
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
@@ -330,7 +339,7 @@ function HomeModal({ type, item, onClose, onSave, onUpload }: any) {
             </div>
           )}
 
-          {(type === 'news' || type === 'depts') && <TextAreaField label="Summary / Short Text" value={form.summary} onChange={(v:any) => setForm({...form, summary: v})} />}
+          {(type === 'news' || type === 'depts') && <TextAreaField label="Summary / Short Text" value={form.summary || form.description} onChange={(v:any) => setForm({...form, summary: v, description: v})} />}
           
           {type === 'news' && (
             <>
@@ -345,7 +354,7 @@ function HomeModal({ type, item, onClose, onSave, onUpload }: any) {
           
           {(type === 'centers' || type === 'depts') && <InputField label="Page Link" value={form.link || form.slug} onChange={(v:any) => setForm({...form, link: v, slug: v})} />}
           
-          {type !== 'news' && <InputField label="Image Upload / URL" value={form.image_url} onChange={(v:any) => setForm({...form, image_url: v})} onUpload={onUpload} />}
+          <InputField label="Image Upload / URL" value={form.image_url || form.cover_image} onChange={(v:any) => setForm({...form, image_url: v, cover_image: v})} onUpload={onUpload} />
           
           <button onClick={() => onSave(form)} className="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition-all active:scale-95">
             {item ? 'Save Changes' : 'Confirm & Create'}

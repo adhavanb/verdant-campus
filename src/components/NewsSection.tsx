@@ -4,7 +4,7 @@ import { Calendar, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { homeData } from "@/data/homeData";
-import { API_BASE_URL } from "@/config";
+import { API_BASE_URL, getFullUrl } from "@/config";
 
 const categoryColors: Record<string, string> = {
   Event: "bg-secondary/20 text-secondary border-secondary/30",
@@ -93,18 +93,18 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
         </motion.div>
 
         {/* Arrow controls */}
-        <div className="flex justify-end gap-3 mb-6 max-w-7xl mx-auto px-2">
+        <div className="flex justify-start gap-2 sm:gap-3 mb-4 sm:mb-6 max-w-7xl mx-auto px-2">
           <button
             onClick={() => scrollBy("left")}
             aria-label="Scroll left"
-            className="w-11 h-11 rounded-full bg-card/60 backdrop-blur-md border border-border hover:bg-secondary hover:text-secondary-foreground hover:border-secondary transition-all flex items-center justify-center shadow-sm"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-card/60 backdrop-blur-md border border-border hover:bg-secondary hover:text-secondary-foreground hover:border-secondary transition-all flex items-center justify-center shadow-sm"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => scrollBy("right")}
             aria-label="Scroll right"
-            className="w-11 h-11 rounded-full bg-card/60 backdrop-blur-md border border-border hover:bg-secondary hover:text-secondary-foreground hover:border-secondary transition-all flex items-center justify-center shadow-sm"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-card/60 backdrop-blur-md border border-border hover:bg-secondary hover:text-secondary-foreground hover:border-secondary transition-all flex items-center justify-center shadow-sm"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -123,14 +123,27 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
               className="snap-start shrink-0"
             >
               <motion.article
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: 40, scale: 0.95 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.5, delay: i * 0.1, type: "spring", bounce: 0.3 }}
                 whileHover={{ y: -4, scale: 1.02 }}
-                className="w-[85vw] sm:w-[380px] h-full rounded-3xl p-6 flex flex-col bg-card/70 backdrop-blur-xl border border-white/40 shadow-lg hover:shadow-2xl hover:border-secondary/40 transition-shadow cursor-pointer relative overflow-hidden group"
+                whileTap={{ scale: 0.95 }}
+                className="w-[280px] sm:w-[380px] h-full rounded-[2rem] flex flex-col bg-card/80 backdrop-blur-2xl border border-white/50 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] hover:border-secondary/40 transition-all cursor-pointer relative overflow-hidden group"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
+                {item.image_url && (
+                  <div className="w-full h-40 sm:h-48 overflow-hidden relative">
+                    <img 
+                      src={getFullUrl(item.image_url)} 
+                      alt={item.title} 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                  </div>
+                )}
+                <div className="p-6 sm:p-8 flex flex-col h-full relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 via-transparent to-accent/0 group-hover:from-secondary/10 group-hover:to-accent/10 transition-all duration-500" />
+
                 <div className="relative flex items-center justify-between mb-4">
                   <span
                     className={`text-xs font-semibold px-3 py-1 rounded-full border ${categoryColors[item.type] || categoryColors.News}`}
@@ -151,6 +164,7 @@ const NewsSection = ({ eyebrow: propEyebrow, title: propTitle }: NewsSectionProp
                 <div className="relative flex items-center gap-1 text-sm text-secondary font-medium group/link">
                   Read More{" "}
                   <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                </div>
                 </div>
               </motion.article>
             </Link>

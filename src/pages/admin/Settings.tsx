@@ -17,7 +17,8 @@ export default function Settings() {
     tagline: "",
     contact_email: "",
     contact_phone: "",
-    site_logo: ""
+    site_logo: "",
+    notification_email: ""
   });
 
   const [profile, setProfile] = useState({
@@ -166,6 +167,17 @@ export default function Settings() {
                 placeholder="+91 ..."
                 disabled={!isSuperAdmin}
               />
+            </div>
+
+            <div className="pt-4 border-t border-slate-100">
+              <Field 
+                label="Notification Recipient Email (For Contact/Admission/Feedback)" 
+                value={siteSettings.notification_email} 
+                onChange={(v) => setSiteSettings({...siteSettings, notification_email: v})}
+                placeholder="adhavanbalakrishnan03@gmail.com"
+                disabled={!isSuperAdmin}
+              />
+              <p className="text-[10px] text-slate-400 mt-1 italic">This email will receive all automated form notifications from the website.</p>
             </div>
             
             <div className="space-y-2">

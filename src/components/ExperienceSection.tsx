@@ -15,7 +15,7 @@ interface SectionProps {
 const ExperienceSection = ({ id, children, className = "" }: SectionProps) => (
   <section
     id={id}
-    className={`min-h-[80vh] w-full flex items-center justify-center py-20 px-4 md:px-10 relative overflow-hidden ${className}`}
+    className={`min-h-[80vh] w-full flex items-center justify-center py-10 px-4 md:px-10 relative overflow-hidden ${className}`}
   >
     {children}
   </section>
@@ -94,7 +94,7 @@ const DarkProfileSection = ({
             className="w-full h-[110%] object-cover"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/80 to-slate-900/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-slate-900/70 md:from-slate-900/90 md:via-slate-900/80 md:to-slate-900/60" />
       </div>
 
       <div ref={ref} className="max-w-7xl w-full relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -109,18 +109,18 @@ const DarkProfileSection = ({
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-emerald-300 font-medium text-sm tracking-wide">{tagText}</span>
+            <span className="text-emerald-300 font-medium text-xs tracking-wide">{tagText}</span>
           </motion.div>
 
-          <h2 className="font-heading font-bold text-2xl lg:text-4xl text-white mt-6 leading-[1.1]">
+          <h2 className="font-heading font-bold text-lg md:text-3xl text-white mt-4 leading-[1.1]">
             {content.name}
           </h2>
 
-          <p className="text-emerald-400 font-medium text-lg mt-2">{content.role}</p>
+          <p className="text-emerald-400 font-medium text-sm mt-1">{content.role}</p>
 
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-green-400 rounded-full mt-6" />
+          <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-green-400 rounded-full mt-4" />
 
-          <p className="text-slate-300 text-lg leading-relaxed mt-6 max-w-xl">{content.message}</p>
+          <p className="text-slate-300 text-sm md:text-[15px] leading-relaxed mt-4 max-w-xl">{content.message}</p>
 
           <motion.div
             className="pt-4"
@@ -130,7 +130,7 @@ const DarkProfileSection = ({
           >
             <Link
               to={linkTo}
-              className="inline-flex items-center gap-2 text-emerald-400 font-medium hover:text-emerald-300 transition-colors group"
+              className="inline-flex items-center gap-2 text-emerald-400 font-medium text-sm hover:text-emerald-300 transition-colors group"
             >
               Learn More
               <svg
@@ -144,6 +144,16 @@ const DarkProfileSection = ({
             </Link>
           </motion.div>
 
+          {/* Mobile Image */}
+          <motion.div
+            className="mt-8 lg:hidden rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <img src={finalImage} alt={content.name} className="w-full aspect-[4/3] object-cover object-top" />
+          </motion.div>
+
           {children}
         </motion.div>
 
@@ -154,23 +164,22 @@ const DarkProfileSection = ({
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-[2.5rem] blur-2xl" />
-            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/30 to-blue-500/30 rounded-[2rem] blur-2xl" />
+            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl">
               <img
                 src={finalImage}
                 alt={content.name}
-                className="w-full h-[550px] object-cover"
+                className="w-full h-[450px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-slate-900/20" />
-              <div className="absolute bottom-8 left-8 right-8">
+              <div className="absolute bottom-6 left-6 right-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center">
-                    <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center">
+                    <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                   </div>
                   <div>
-                    <p className="text-white font-medium">{badgeTitle}</p>
                     <p className="text-slate-300 text-sm">{badgeSubtitle}</p>
                   </div>
                 </div>

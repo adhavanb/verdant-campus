@@ -73,7 +73,7 @@ const VisionMission = () => {
         image={heroImg}
       />
 
-      <section className="relative py-24 lg:py-32 overflow-hidden">
+      <section className="relative py-12 md:py-24 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-background via-agri-soft/40 to-background" />
         <div className="absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full bg-agri-leaf/10 blur-3xl" />
         <div className="absolute -bottom-40 -right-40 w-[32rem] h-[32rem] rounded-full bg-agri-yellow/10 blur-3xl" />
@@ -90,7 +90,7 @@ const VisionMission = () => {
                 <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-primary mb-3">
                   Our Mission
                 </p>
-                <h2 className="font-heading font-black text-4xl lg:text-5xl xl:text-6xl text-agri-deep leading-[1.05] mb-4">
+                <h2 className="font-heading font-black text-2xl sm:text-4xl lg:text-5xl xl:text-6xl text-agri-deep leading-[1.1] mb-4">
                   Sowing knowledge.
                   <br />
                   <span className="text-gradient-green">Reaping impact.</span>
@@ -117,10 +117,10 @@ const VisionMission = () => {
                         </div>
                       </div>
                       <div>
-                        <h3 className="font-heading font-bold text-xl text-agri-deep mb-1.5">
+                        <h3 className="font-heading font-bold text-lg md:text-xl text-agri-deep mb-1.5">
                           {p.title}
                         </h3>
-                        <p className="text-muted-foreground leading-relaxed text-[15px]">
+                        <p className="text-muted-foreground leading-relaxed text-sm">
                           {p.text}
                         </p>
                       </div>

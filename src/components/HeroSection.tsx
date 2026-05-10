@@ -55,7 +55,7 @@ const HeroSection = () => {
   const currentSlide = slides[current];
 
   return (
-    <section id="home" className="relative h-screen overflow-hidden">
+    <section id="home" className="relative flex flex-col md:block h-[100dvh] md:h-screen overflow-hidden bg-agri-deep">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -63,7 +63,7 @@ const HeroSection = () => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0"
+          className="relative md:absolute md:inset-0 h-[45dvh] md:h-full w-full shrink-0"
         >
           <img
             src={getFullUrl(currentSlide.image_url)}
@@ -72,7 +72,7 @@ const HeroSection = () => {
             width={1920}
             height={1080}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/50 to-primary/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-agri-deep md:from-primary/70 md:via-primary/50 md:to-primary/80" />
         </motion.div>
       </AnimatePresence>
 
@@ -101,8 +101,8 @@ const HeroSection = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center">
-        <div className="container mx-auto px-4">
+      <div className="relative z-10 flex-1 md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left mt-[-2rem] md:mt-0">
+        <div className="container mx-auto px-6 md:px-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -113,20 +113,20 @@ const HeroSection = () => {
             >
               <motion.p
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 0.2 } },
+                  hidden: { opacity: 0, y: 30, scale: 0.95 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.2, duration: 0.6, type: "spring", bounce: 0.4 } },
                 }}
-                className="text-accent font-heading font-semibold text-sm tracking-[0.3em] uppercase mb-4"
+                className="text-agri-yellow font-heading font-black text-[10px] md:text-sm tracking-[0.25em] md:tracking-[0.4em] uppercase mb-3 md:mb-4 drop-shadow-md"
               >
                 {currentSlide.eyebrow}
               </motion.p>
 
               <motion.h2
                 variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 0.4, duration: 0.8 } },
+                  hidden: { opacity: 0, y: 40, scale: 0.98 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.4, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight mb-2"
+                className="font-heading font-black text-2xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight mb-1 drop-shadow-xl"
                 style={{ color: "hsl(0, 0%, 100%)" }}
               >
                 {currentSlide.title}
@@ -134,10 +134,10 @@ const HeroSection = () => {
 
               <motion.h2
                 variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 0.6, duration: 0.8 } },
+                  hidden: { opacity: 0, y: 40, scale: 0.98 },
+                  visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.55, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-heading font-bold text-3xl md:text-6xl lg:text-7xl leading-tight text-gradient-gold mb-6"
+                className="font-heading font-black text-2xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight text-gradient-gold mb-5 md:mb-8 drop-shadow-xl"
               >
                 {currentSlide.highlight}
               </motion.h2>
@@ -145,10 +145,10 @@ const HeroSection = () => {
               <motion.p
                 variants={{
                   hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { delay: 0.8 } },
+                  visible: { opacity: 1, y: 0, transition: { delay: 0.7, duration: 0.8 } },
                 }}
-                className="text-lg md:text-xl mb-10 max-w-xl"
-                style={{ color: "hsla(0, 0%, 100%, 0.85)" }}
+                className="text-[14px] md:text-xl mb-8 max-w-xl font-medium leading-relaxed drop-shadow-lg"
+                style={{ color: "hsla(0, 0%, 100%, 0.95)" }}
               >
                 {currentSlide.subtitle}
               </motion.p>

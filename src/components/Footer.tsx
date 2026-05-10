@@ -39,37 +39,37 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="gradient-hero pt-20 pb-8">
+    <footer className="gradient-hero pt-12 md:pt-20 pb-8">
       <div className="container mx-auto px-6 lg:px-12 max-w-[1600px]">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12 items-start">
           <div className="flex flex-col items-start max-w-3xl">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center shrink-0">
                 <GraduationCap className="w-7 h-7 text-secondary-foreground" />
               </div>
               <div>
-                <h3 className="font-heading font-bold text-3xl leading-tight" style={{ color: "hsl(0,0%,100%)" }}>JKKM</h3>
+                <h3 className="font-heading font-bold text-2xl leading-tight" style={{ color: "hsl(0,0%,100%)" }}>JKKM</h3>
                 <p className="text-xs uppercase tracking-wider font-medium" style={{ color: "hsla(0,0%,100%,0.6)" }}>Agricultural Science</p>
               </div>
             </div>
-            <p className="text-sm leading-loose max-w-lg text-left" style={{ color: "hsla(0,0%,100%,0.7)" }}>
+            <p className="text-xs leading-relaxed max-w-lg text-left" style={{ color: "hsla(0,0%,100%,0.7)" }}>
               J.K.K. Munirajah College of Agricultural Science is accredited by the Indian Council of Agricultural Research and affiliated with Tamil Nadu Agricultural University.
               The college is committed to providing quality agricultural education, research, and practical training to nurture skilled agricultural professionals.
             </p>
           </div>
-          <div className="flex flex-col items-center justify-center text-left">
-            <div>
-              <h4 className="font-heading font-semibold mb-6 text-accent text-lg">
+          <div className="flex flex-col items-center text-left">
+            <div className="w-full lg:w-auto">
+              <h4 className="font-heading font-semibold mb-6 text-accent text-lg drop-shadow-sm">
                 Quick Links
               </h4>
 
-              <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="transition-colors hover:text-accent"
-                      style={{ color: "hsla(0,0%,100%,0.6)" }}
+                      className="block py-1 transition-all hover:text-accent active:scale-95"
+                      style={{ color: "hsla(0,0%,100%,0.7)" }}
                     >
                       {link.label}
                     </Link>
@@ -78,9 +78,9 @@ const Footer = () => {
               </ul>
             </div>
           </div>
-          <div className="flex flex-col items-start lg:items-end">
+          <div className="flex flex-col items-end w-full">
             <div className="w-full max-w-sm">
-              <h4 className="font-heading font-semibold mb-6 text-accent text-lg">Get In Touch</h4>
+              <h4 className="font-heading font-semibold mb-6 text-accent text-base">Get In Touch</h4>
               <ul className="space-y-5">
                 <li className="flex items-start gap-4 w-full">
                   {settings ? (

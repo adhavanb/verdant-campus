@@ -91,7 +91,7 @@ const Students = () => {
       ]}
     />
 
-    <div className="container mx-auto px-6 lg:px-10 py-24 space-y-32">
+    <div className="container mx-auto px-6 lg:px-10 py-12 md:py-24 space-y-16 md:space-y-32">
       
       {/* 1. PLACEMENT CELL */}
       <section id="placement" className="scroll-mt-32">
@@ -102,7 +102,7 @@ const Students = () => {
             </div>
             <div>
               <p className="text-xs tracking-[0.35em] uppercase font-semibold text-agri-leaf mb-1">Career Growth</p>
-              <h2 className="font-heading text-4xl font-bold text-agri-deep">Placement Cell</h2>
+              <h2 className="font-heading text-2xl sm:text-4xl font-bold text-agri-deep">Placement Cell</h2>
             </div>
           </div>
           <p className="text-muted-foreground leading-relaxed text-justify mb-12 max-w-4xl whitespace-pre-line">
@@ -125,7 +125,7 @@ const Students = () => {
               {placementRecords.pgEducation.map((batch: any, idx: number) => (
                 <div key={idx} className="space-y-4">
                   <h4 className="font-bold text-agri-green bg-agri-soft/30 inline-block px-3 py-1 rounded-md text-sm">{batch.batch} Batch</h4>
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-3">
                     {batch.students.map((student: any, i: number) => (
                       <motion.div key={i} variants={itemVariants} className="card-premium p-4 flex gap-4 items-start">
                         <div className="w-8 h-8 rounded-full bg-agri-soft/50 flex items-center justify-center text-agri-leaf text-xs font-bold shrink-0">{i+1 < 10 ? `0${i+1}` : i+1}</div>
@@ -172,7 +172,7 @@ const Students = () => {
 
         {/* Motivational Lectures */}
         <SectionReveal>
-          <div className="mt-16 p-8 lg:p-12 rounded-[2.5rem] bg-agri-deep text-white relative overflow-hidden">
+          <div className="mt-16 p-6 sm:p-8 lg:p-12 rounded-[2.5rem] bg-agri-deep text-white relative overflow-hidden">
              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32" />
              <div className="relative z-10">
                <h3 className="font-heading text-2xl lg:text-3xl font-bold mb-8 flex items-center gap-3">
@@ -204,7 +204,7 @@ const Students = () => {
               <div className="w-16 h-16 rounded-2xl bg-agri-yellow/20 flex items-center justify-center shrink-0 shadow-inner">
                 <Award className="w-8 h-8 text-agri-yellow" />
               </div>
-              <h2 className="font-heading text-4xl font-bold text-agri-deep">{pages.scholarship?.title || "Scholarships"}</h2>
+              <h2 className="font-heading text-2xl sm:text-4xl font-bold text-agri-deep">{pages.scholarship?.title || "Scholarships"}</h2>
               
               {parseBlocks(pages.scholarship?.content)?.[0]?.body ? (
                 <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
@@ -243,7 +243,7 @@ const Students = () => {
               <motion.div 
                 key={`gov-${i}`} 
                 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={itemVariants}
-                className="break-inside-avoid mb-6 card-premium p-6 sm:p-8 relative overflow-hidden group"
+                className="break-inside-avoid mb-6 card-premium p-5 sm:p-8 relative overflow-hidden group"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-agri-soft/40 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110" />
                 <div className="relative z-10">
@@ -288,7 +288,7 @@ const Students = () => {
         </SectionReveal>
       </section>
 
-      <div className="grid grid-cols-2 gap-6 md:gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* 3. ANTI-RAGGING */}
         <section id="anti-ragging" className="scroll-mt-32">
           <SectionReveal className="h-full flex flex-col">
@@ -296,7 +296,7 @@ const Students = () => {
               <div className="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center shrink-0 shadow-inner">
                 <ShieldAlert className="w-7 h-7 text-red-600" />
               </div>
-              <h2 className="font-heading text-3xl font-bold text-agri-deep">Anti-Ragging</h2>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-agri-deep">Anti-Ragging</h2>
             </div>
             <div className="bg-white rounded-3xl p-8 border border-red-100 shadow-lg flex-1">
               <p className="text-sm text-muted-foreground leading-relaxed mb-6 text-justify whitespace-pre-line">
@@ -331,7 +331,7 @@ const Students = () => {
                 <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0 shadow-inner">
                   <Heart className="w-7 h-7 text-blue-500" />
                 </div>
-                <h2 className="font-heading text-3xl font-bold text-agri-deep">Ward Counseling</h2>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-agri-deep">Ward Counseling</h2>
               </div>
               <div className="bg-white rounded-3xl p-8 border border-border shadow-md">
                 <p className="text-sm text-muted-foreground leading-relaxed text-justify whitespace-pre-line">
@@ -347,7 +347,7 @@ const Students = () => {
                 <div className="w-14 h-14 rounded-2xl bg-agri-soft flex items-center justify-center shrink-0 shadow-inner">
                   <Link2 className="w-7 h-7 text-agri-green" />
                 </div>
-                <h2 className="font-heading text-3xl font-bold text-agri-deep">Study Links</h2>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-agri-deep">Study Links</h2>
               </div>
               <div className="space-y-3">
                 {supportRecords.studyLink.links.map((link: any, i: number) => (

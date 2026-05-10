@@ -91,9 +91,9 @@ function FolderGallerySection({ id, title, folders, openLightbox, emptyText }: a
 
   if (folders.length === 0) {
     return (
-      <section id={id} className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+      <section id={id} className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
         <SectionReveal>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-agri-deep mb-6">{title}</h2>
+          <h2 className="font-heading text-xl sm:text-4xl font-bold text-agri-deep mb-6">{title}</h2>
           <p className="text-muted-foreground text-lg max-w-2xl leading-relaxed">{emptyText}</p>
         </SectionReveal>
       </section>
@@ -104,7 +104,7 @@ function FolderGallerySection({ id, title, folders, openLightbox, emptyText }: a
   if (activeFolder) {
     const photos = activeFolder.photos || [];
     return (
-      <section id={id} className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+      <section id={id} className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
         <SectionReveal>
           <div className="flex items-center gap-3 mb-8">
             <button onClick={() => setActiveFolder(null)}
@@ -138,9 +138,9 @@ function FolderGallerySection({ id, title, folders, openLightbox, emptyText }: a
 
   // ── Folder cards view ──
   return (
-    <section id={id} className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+    <section id={id} className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
       <SectionReveal>
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-agri-deep mb-8">{title}</h2>
+        <h2 className="font-heading text-xl sm:text-4xl font-bold text-agri-deep mb-8">{title}</h2>
       </SectionReveal>
       <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         {folders.map((folder: any) => {
@@ -183,9 +183,9 @@ function VideoSection({ videos, getYouTubeEmbed }: any) {
 
   if (videos.length === 0) {
     return (
-      <section id="videos" className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+      <section id="videos" className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
         <SectionReveal>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-agri-deep mb-6">Videos</h2>
+          <h2 className="font-heading text-2xl sm:text-4xl font-bold text-agri-deep mb-6">Videos</h2>
           <p className="text-muted-foreground text-lg">Watch campus life, academic activities, and success journeys through our curated video gallery.</p>
         </SectionReveal>
       </section>
@@ -194,7 +194,7 @@ function VideoSection({ videos, getYouTubeEmbed }: any) {
 
   if (activeFolder) {
     return (
-      <section id="videos" className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+      <section id="videos" className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
         <SectionReveal>
           <div className="flex items-center gap-3 mb-8">
             <button onClick={() => setActiveFolder(null)} className="p-2 rounded-xl bg-agri-soft hover:bg-agri-leaf/20 transition-colors">
@@ -226,9 +226,9 @@ function VideoSection({ videos, getYouTubeEmbed }: any) {
   }
 
   return (
-    <section id="videos" className="container mx-auto px-6 lg:px-10 py-12 md:py-24 scroll-mt-28">
+    <section id="videos" className="container mx-auto px-6 lg:px-10 py-8 md:py-24 scroll-mt-28">
       <SectionReveal>
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-agri-deep mb-8">Videos</h2>
+        <h2 className="font-heading text-xl sm:text-4xl font-bold text-agri-deep mb-8">Videos</h2>
       </SectionReveal>
       <SectionReveal stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         {videos.map((folder: any) => (

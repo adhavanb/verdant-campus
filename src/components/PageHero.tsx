@@ -162,13 +162,13 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
           )}
           <h1
             data-hero-item
-            className="font-heading font-black text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] mb-6 text-white"
+            className="font-heading font-black text-xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-5 text-white"
           >
             {title}
           </h1>
           <p
             data-hero-item
-            className="text-lg lg:text-xl text-white/75 max-w-xl mb-10 leading-relaxed"
+            className="text-sm sm:text-base md:text-lg lg:text-xl text-white/75 max-w-xl mb-8 leading-relaxed"
           >
             {subtitle}
           </p>

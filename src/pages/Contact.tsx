@@ -52,10 +52,10 @@ const Contact = () => {
           { label: "Phone & Email", href: "#details" },
           { label: "Visit Campus", href: "#address" },
         ]} />
-      <section id="details" className="container mx-auto px-6 lg:px-10 py-24 grid lg:grid-cols-2 gap-16">
+      <section id="details" className="container mx-auto px-6 lg:px-10 py-12 md:py-24 grid lg:grid-cols-2 gap-16">
         <SectionReveal className="space-y-8">
           <div>
-            <h2 className="font-heading text-4xl font-bold text-agri-deep mb-4">Get in touch</h2>
+            <h2 className="font-heading text-2xl md:text-4xl font-bold text-agri-deep mb-4">Get in touch</h2>
             <p className="text-muted-foreground">Our administrative team is here to assist you with any questions.</p>
           </div>
           
@@ -133,7 +133,7 @@ const Contact = () => {
           </Link>
           <form onSubmit={submit} className="card-premium p-8 lg:p-10 space-y-5 bg-white/50 backdrop-blur-sm border-agri-soft/30">
             <div className="mb-6">
-              <h3 className="font-heading font-bold text-2xl text-agri-deep">Send an Enquiry</h3>
+              <h3 className="font-heading font-bold text-xl text-agri-deep">Send an Enquiry</h3>
               <p className="text-xs text-muted-foreground mt-1">Please include as much detail as possible.</p>
             </div>
             
