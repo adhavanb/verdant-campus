@@ -4,10 +4,12 @@ import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import { API_BASE_URL, getFullUrl } from "@/config";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const DEFAULT_SLIDES = [
   {
     image_url: hero1,
+    mobile_image_url: hero1,
     eyebrow: "Welcome to JKKMCAS",
     title: "Cultivating Tomorrow's",
     highlight: "Agricultural Leaders",
@@ -15,6 +17,7 @@ const DEFAULT_SLIDES = [
   },
   {
     image_url: hero2,
+    mobile_image_url: hero2,
     eyebrow: "Research & Innovation",
     title: "Excellence in",
     highlight: "Scientific Growth",
@@ -22,6 +25,7 @@ const DEFAULT_SLIDES = [
   },
   {
     image_url: hero3,
+    mobile_image_url: hero3,
     eyebrow: "Shaping Futures",
     title: "Shaping Futures,",
     highlight: "Growing Success",
@@ -32,6 +36,7 @@ const DEFAULT_SLIDES = [
 const HeroSection = () => {
   const [current, setCurrent] = useState(0);
   const [slides, setSlides] = useState<any[]>(DEFAULT_SLIDES);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/home_slider_api.php`)
@@ -54,31 +59,36 @@ const HeroSection = () => {
   if (slides.length === 0) return null;
 
   const currentSlide = slides[current];
+  const activeImage = isMobile && currentSlide.mobile_image_url 
+    ? currentSlide.mobile_image_url 
+    : currentSlide.image_url;
 
   return (
-    <section id="home" className="relative w-full h-[60vh] md:h-auto md:aspect-[1919/913] overflow-hidden bg-agri-deep">
+    <section id="home" className="relative w-full h-auto min-h-[50vh] md:h-auto md:aspect-[1919/913] overflow-hidden bg-agri-deep pt-[80px] md:pt-0">
       <AnimatePresence mode="wait">
         <motion.div
-          key={current}
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          key={`${current}-${isMobile}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0 h-full w-full shrink-0"
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+          className="relative w-full aspect-[4/5] md:absolute md:inset-0 md:h-full md:w-full shrink-0 flex items-center justify-center bg-black/20"
         >
           <img
-            src={getFullUrl(currentSlide.image_url)}
+            src={getFullUrl(activeImage)}
             alt={currentSlide.title}
-            className="w-full h-full object-cover animate-ken-burns"
+            className="w-full h-full object-contain md:object-cover md:animate-ken-burns"
             width={1919}
             height={913}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-agri-deep/80 via-black/40 to-black/60" />
+          {/* Overlay gradients - refined for mobile to not obscure content */}
+          <div className="absolute inset-0 bg-gradient-to-t from-agri-deep/80 via-black/20 to-transparent hidden md:block" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent md:hidden pointer-events-none" />
         </motion.div>
       </AnimatePresence>
 
-      {/* Floating leaves effect */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* Floating leaves effect - desktop only or subtle on mobile */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden hidden md:block">
         {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
@@ -102,9 +112,9 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-center md:items-start text-center md:text-left mt-0 pt-20 md:pt-0">
-        <div className="container mx-auto px-6 md:px-4 relative z-10">
+      {/* Content - Hidden on mobile if image is the primary content, or repositioned */}
+      <div className="relative z-10 w-full flex flex-col justify-center items-center md:items-start text-center md:text-left pt-6 pb-12 md:p-0 md:h-full">
+        <div className="container mx-auto px-6 md:px-4 relative z-10 md:block hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -128,7 +138,7 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 40, scale: 0.98 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.4, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-serif font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight mb-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
+                className="font-serif font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight mb-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
                 style={{ color: "hsl(0, 0%, 100%)" }}
               >
                 {currentSlide.title}
@@ -139,7 +149,7 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 40, scale: 0.98 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.55, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-serif italic font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight text-gradient-gold mb-5 md:mb-8 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
+                className="font-serif italic font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight text-gradient-gold mb-5 md:mb-8 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
               >
                 {currentSlide.highlight}
               </motion.h2>
@@ -159,14 +169,14 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Slide indicators - Positioned relative to the section */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+      {/* Slide indicators - Positioned at the bottom of the section */}
+      <div className="absolute bottom-4 md:bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`h-2 rounded-full transition-all duration-500 ${
-              i === current ? "w-10 bg-accent" : "w-2 bg-primary-foreground/40"
+            className={`h-1.5 md:h-2 rounded-full transition-all duration-500 ${
+              i === current ? "w-8 md:w-10 bg-accent" : "w-1.5 md:w-2 bg-primary-foreground/40"
             }`}
           />
         ))}

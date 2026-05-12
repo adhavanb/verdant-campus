@@ -116,7 +116,7 @@ export default function HomeSliderManager() {
 }
 
 function SlideModal({ item, onClose, onSave, onUpload }: any) {
-  const [form, setForm] = useState(item || { eyebrow: "", title: "", highlight: "", subtitle: "", image_url: "", sort_order: 0 });
+  const [form, setForm] = useState(item || { eyebrow: "", title: "", highlight: "", subtitle: "", image_url: "", mobile_image_url: "", sort_order: 0 });
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
@@ -160,7 +160,7 @@ function SlideModal({ item, onClose, onSave, onUpload }: any) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-black text-blue-600 uppercase tracking-widest flex items-center gap-1">Background Image</label>
+            <label className="text-[10px] font-black text-blue-600 uppercase tracking-widest flex items-center gap-1">Desktop Image (1919x913)</label>
             <div className="flex gap-4 items-center">
               <div className="w-24 aspect-video rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-50 flex items-center justify-center">
                 {form.image_url ? (
@@ -170,14 +170,40 @@ function SlideModal({ item, onClose, onSave, onUpload }: any) {
                 )}
               </div>
               <div className="flex-1 space-y-2">
-                <input value={form.image_url || ''} onChange={e => setForm({...form, image_url: e.target.value})} placeholder="Image URL"
+                <input value={form.image_url || ''} onChange={e => setForm({...form, image_url: e.target.value})} placeholder="Desktop Image URL"
                   className="w-full p-2 border border-slate-200 rounded-lg text-xs outline-none" />
                 <label className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-3 py-1.5 rounded-lg border border-blue-200 cursor-pointer hover:bg-blue-100 transition text-xs font-bold">
-                  <Upload className="w-3 h-3" /> Upload Image
+                  <Upload className="w-3 h-3" /> Upload Desktop
                   <input type="file" accept="image/*" className="hidden" onChange={async e => {
                     if (e.target.files?.[0]) {
                       const url = await onUpload(e.target.files[0]);
                       setForm({...form, image_url: url});
+                    }
+                  }} />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-[10px] font-black text-rose-600 uppercase tracking-widest flex items-center gap-1">Mobile Image (1080x1350)</label>
+            <div className="flex gap-4 items-center">
+              <div className="w-24 aspect-[4/5] rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-50 flex items-center justify-center">
+                {form.mobile_image_url ? (
+                  <img src={getFullUrl(form.mobile_image_url)} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <ImageIcon className="w-6 h-6 text-slate-300" />
+                )}
+              </div>
+              <div className="flex-1 space-y-2">
+                <input value={form.mobile_image_url || ''} onChange={e => setForm({...form, mobile_image_url: e.target.value})} placeholder="Mobile Image URL"
+                  className="w-full p-2 border border-slate-200 rounded-lg text-xs outline-none" />
+                <label className="inline-flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1.5 rounded-lg border border-rose-200 cursor-pointer hover:bg-rose-100 transition text-xs font-bold">
+                  <Upload className="w-3 h-3" /> Upload Mobile
+                  <input type="file" accept="image/*" className="hidden" onChange={async e => {
+                    if (e.target.files?.[0]) {
+                      const url = await onUpload(e.target.files[0]);
+                      setForm({...form, mobile_image_url: url});
                     }
                   }} />
                 </label>

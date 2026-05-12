@@ -24,7 +24,8 @@ const SectionReveal = forwardRef<HTMLDivElement, Props>(
       const targets = stagger ? Array.from(el.children) : [el];
 
       const ctx = gsap.context(() => {
-        gsap.from(targets, {
+        if (targets.length > 0) {
+          gsap.from(targets, {
           y,
           opacity: 0,
           scale: 0.98,
@@ -38,7 +39,8 @@ const SectionReveal = forwardRef<HTMLDivElement, Props>(
             start: "top 85%",
             once: true,
           },
-        });
+          });
+        }
       }, el);
 
       return () => ctx.revert();

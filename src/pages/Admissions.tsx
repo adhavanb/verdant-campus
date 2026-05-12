@@ -30,10 +30,13 @@ const initial: FormState = {
   hscMarks: "" as any, tnauReg: "" as any,
 };
 
+import MathCaptcha from "@/components/MathCaptcha";
+
 export default function Admissions() {
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -42,6 +45,12 @@ export default function Admissions() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!captchaVerified) {
+      toast.error("Please solve the math problem correctly");
+      return;
+    }
+
     const result = schema.safeParse(form);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -63,6 +72,7 @@ export default function Admissions() {
       if (data.status) {
         toast.success("Enquiry submitted! We'll contact you soon.");
         setForm(initial);
+        setCaptchaVerified(false);
       } else {
         toast.error(data.message || "Something went wrong. Please try again.");
       }
@@ -183,6 +193,8 @@ export default function Admissions() {
                   </div>
                 </Field>
               </div>
+
+              <MathCaptcha onVerify={setCaptchaVerified} className="max-w-[200px]" />
 
               <button type="submit" disabled={busy}
                 className="btn-primary-glow w-full py-4 rounded-xl flex items-center justify-center gap-2 font-bold disabled:opacity-60 shadow-lg shadow-agri-deep/10 mt-2">

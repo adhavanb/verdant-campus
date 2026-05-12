@@ -8,13 +8,21 @@ import { LocationMap } from "@/components/ui/expand-map";
 import { toast } from "sonner";
 import { contactData } from "@/data/siteData";
 import { API_BASE_URL } from "@/config";
+import MathCaptcha from "@/components/MathCaptcha";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [busy, setBusy] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!captchaVerified) {
+      toast.error("Please solve the math problem correctly");
+      return;
+    }
+
     setBusy(true);
     
     try {
@@ -28,6 +36,7 @@ const Contact = () => {
       if (data.status === "success") {
         toast.success("Thanks — we'll be in touch.");
         setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+        setCaptchaVerified(false);
       } else {
         toast.error(data.message || "Something went wrong.");
       }
@@ -148,6 +157,8 @@ const Contact = () => {
             </div>
 
             <textarea required rows={5} placeholder="Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-white focus:border-agri-leaf focus:ring-2 focus:ring-agri-leaf/10 transition outline-none resize-none" />
+            
+            <MathCaptcha onVerify={setCaptchaVerified} className="max-w-[200px]" />
             
             <button type="submit" disabled={busy} className="btn-primary-glow w-full py-4 rounded-xl flex items-center justify-center gap-2 font-bold disabled:opacity-60 shadow-lg shadow-agri-deep/10">
               {busy ? "Sending..." : "Submit Enquiry"} <Send className="w-4 h-4" />

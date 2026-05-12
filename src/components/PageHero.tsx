@@ -45,23 +45,27 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
     if (!root.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.to(imgRef.current, {
-        scale: 1.1,
-        yPercent: 5,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
+      if (imgRef.current) {
+        gsap.to(imgRef.current, {
+          scale: 1.1,
+          yPercent: 5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
 
-      gsap.to(bgLayer1.current, {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 1 },
-      });
+      if (bgLayer1.current) {
+        gsap.to(bgLayer1.current, {
+          yPercent: 20,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 1 },
+        });
+      }
 
       const items = contentRef.current?.querySelectorAll<HTMLElement>("[data-hero-item]") ?? [];
       gsap.from(items, {

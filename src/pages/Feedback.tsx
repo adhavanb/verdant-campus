@@ -8,13 +8,22 @@ import { API_BASE_URL } from "@/config";
 
 const userTypes = ["Students", "Parents", "Alumni", "Teachers", "Entrepreneurs"];
 
+import MathCaptcha from "@/components/MathCaptcha";
+
 const Feedback = () => {
   const [form, setForm] = useState({ userType: "", email: "", comments: "" });
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!captchaVerified) {
+      toast.error("Please solve the math problem correctly");
+      return;
+    }
+
     if (!form.userType) {
       toast.error("Please select who you are.");
       return;
@@ -30,6 +39,7 @@ const Feedback = () => {
       if (data.status) {
         setSubmitted(true);
         toast.success(data.message);
+        setCaptchaVerified(false);
       } else {
         toast.error(data.message);
       }
@@ -133,6 +143,8 @@ const Feedback = () => {
                         className="w-full px-6 py-5 rounded-3xl border border-slate-200 bg-white focus:border-agri-leaf focus:ring-4 focus:ring-agri-leaf/5 transition outline-none resize-none shadow-sm min-h-[180px]"
                       />
                     </div>
+
+                    <MathCaptcha onVerify={setCaptchaVerified} className="max-w-[240px]" />
 
                     <div className="pt-4">
                       <button
