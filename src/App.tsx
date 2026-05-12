@@ -25,6 +25,7 @@ import NotFound from "./pages/NotFound";
 import Admissions from "./pages/Admissions";
 import NewsDetail from "./pages/NewsDetail";
 import Feedback from "./pages/Feedback";
+import LeadershipMessage from "./pages/LeadershipMessage";
 
 import AdminLayout from "./layouts/AdminLayout";
 import Login from "./pages/admin/Login";
@@ -111,6 +112,10 @@ const App = () => {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/admissions" element={<Admissions />} />
                   <Route path="/feedback" element={<Feedback />} />
+                  <Route path="/founder-story" element={<LeadershipMessage />} />
+                  <Route path="/chairperson-message" element={<LeadershipMessage />} />
+                  <Route path="/secretary-message" element={<LeadershipMessage />} />
+                  <Route path="/principal-message" element={<LeadershipMessage />} />
                 </Route>
 
                 <Route path="/admin/login" element={<Login />} />

@@ -169,7 +169,7 @@ const DarkProfileSection = ({
               <img
                 src={finalImage}
                 alt={content.name}
-                className="w-full h-[450px] object-cover"
+                className="w-full aspect-[4/5] max-h-[500px] object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-slate-900/20" />
               <div className="absolute bottom-6 left-6 right-6">
@@ -280,41 +280,7 @@ const PrincipalSection = ({ content }: PrincipalSectionProps) => {
       reverse={false}
     >
 
-      <motion.div
-        ref={ref}
-        className="flex flex-wrap gap-4 mt-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: 0.8 }}
-      >
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-            <span className="text-emerald-400 font-heading font-bold text-lg">A+</span>
-          </div>
-          <div>
-            <p className="text-white font-medium text-sm">ICAR Grade</p>
-            <p className="text-slate-400 text-xs">Accredited</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-          <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-            <span className="text-blue-400 font-heading font-bold text-lg">ICAR</span>
-          </div>
-          <div>
-            <p className="text-white font-medium text-sm">TNAU</p>
-            <p className="text-slate-400 text-xs">Affiliated</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10">
-          <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
-            <span className="text-amber-400 font-heading font-bold text-lg">TNAU</span>
-          </div>
-          <div>
-            <p className="text-white font-medium text-sm">Affiliation</p>
-            <p className="text-slate-400 text-xs">University</p>
-          </div>
-        </div>
-      </motion.div>
+
     </DarkProfileSection>
   );
 };

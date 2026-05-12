@@ -57,18 +57,18 @@ const Footer = () => {
               The college is committed to providing quality agricultural education, research, and practical training to nurture skilled agricultural professionals.
             </p>
           </div>
-          <div className="flex flex-col items-center text-left">
+          <div className="flex flex-col items-start text-left">
             <div className="w-full lg:w-auto">
               <h4 className="font-heading font-semibold mb-6 text-accent text-lg drop-shadow-sm">
                 Quick Links
               </h4>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-4">
                 {quickLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      className="block py-1 transition-all hover:text-accent active:scale-95"
+                      className="block py-1 transition-all hover:text-accent active:scale-95 text-xs"
                       style={{ color: "hsla(0,0%,100%,0.7)" }}
                     >
                       {link.label}

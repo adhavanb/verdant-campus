@@ -1,5 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import img1 from "@/assets/new1.jpg";
 import img2 from "@/assets/new2.jpg";
 import img3 from "@/assets/new3.jpg";
@@ -148,11 +149,8 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
             </motion.p>
 
             <motion.div variants={fadeUp} custom={4}>
-              <motion.a
-                href="#academics"
-                whileHover={{ y: -4, scale: 1.02 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              <Link
+                to="/about"
                 className="group inline-flex items-center justify-center w-full sm:w-auto gap-3 px-8 py-4 md:py-5 rounded-2xl
                            bg-gradient-to-r from-secondary to-primary text-primary-foreground
                            font-heading font-bold text-[15px] md:text-[17px] shadow-xl
@@ -161,7 +159,7 @@ const WelcomeSection = ({ content }: WelcomeSectionProps) => {
               >
                 Learn More
                 <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1.5" />
-              </motion.a>
+              </Link>
             </motion.div>
           </motion.div>
         </div>

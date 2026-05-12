@@ -50,12 +50,13 @@ const HeroSection = () => {
     return () => clearInterval(timer);
   }, [slides.length]);
 
+
   if (slides.length === 0) return null;
 
   const currentSlide = slides[current];
 
   return (
-    <section id="home" className="relative flex flex-col md:block h-[100dvh] md:h-screen overflow-hidden bg-agri-deep">
+    <section id="home" className="relative w-full h-[60vh] md:h-auto md:aspect-[1919/913] overflow-hidden bg-agri-deep">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -63,46 +64,47 @@ const HeroSection = () => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="relative md:absolute md:inset-0 h-[45dvh] md:h-full w-full shrink-0"
+          className="absolute inset-0 h-full w-full shrink-0"
         >
           <img
             src={getFullUrl(currentSlide.image_url)}
             alt={currentSlide.title}
             className="w-full h-full object-cover animate-ken-burns"
-            width={1920}
-            height={1080}
+            width={1919}
+            height={913}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-agri-deep md:from-primary/70 md:via-primary/50 md:to-primary/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-agri-deep/80 via-black/40 to-black/60" />
         </motion.div>
       </AnimatePresence>
 
       {/* Floating leaves effect */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(6)].map((_, i) => (
+        {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute text-2xl"
-            initial={{ x: Math.random() * 800, y: -50, rotate: 0, opacity: 0.6 }}
+            className="absolute text-3xl md:text-4xl"
+            style={{ left: `${(i / 12) * 100 + (Math.random() * 5 - 2.5)}%` }}
+            initial={{ y: -100, rotate: 0, opacity: 0 }}
             animate={{
-              y: 800 + 50,
-              x: `+=${Math.random() * 200 - 100}`,
+              y: 1200,
               rotate: 360,
+              opacity: [0, 0.6, 0.6, 0],
             }}
             transition={{
-              duration: 10 + Math.random() * 10,
+              duration: 12 + Math.random() * 8,
               repeat: Infinity,
-              delay: i * 2,
+              delay: Math.random() * 15,
               ease: "linear",
             }}
           >
-            🌿
+            🍃
           </motion.div>
         ))}
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex-1 md:h-full flex flex-col justify-center items-center md:items-start text-center md:text-left mt-[-2rem] md:mt-0">
-        <div className="container mx-auto px-6 md:px-4">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center md:items-start text-center md:text-left mt-0 pt-20 md:pt-0">
+        <div className="container mx-auto px-6 md:px-4 relative z-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -116,9 +118,9 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 30, scale: 0.95 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.2, duration: 0.6, type: "spring", bounce: 0.4 } },
                 }}
-                className="text-agri-yellow font-heading font-black text-[10px] md:text-sm tracking-[0.25em] md:tracking-[0.4em] uppercase mb-3 md:mb-4 drop-shadow-md"
+                className="font-serif italic text-agri-yellow text-xl md:text-2xl mb-2 md:mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
               >
-                {currentSlide.eyebrow}
+                {currentSlide.eyebrow.split(' ')[0]}
               </motion.p>
 
               <motion.h2
@@ -126,7 +128,7 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 40, scale: 0.98 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.4, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-heading font-black text-2xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight mb-1 drop-shadow-xl"
+                className="font-serif font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight mb-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
                 style={{ color: "hsl(0, 0%, 100%)" }}
               >
                 {currentSlide.title}
@@ -137,7 +139,7 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 40, scale: 0.98 },
                   visible: { opacity: 1, y: 0, scale: 1, transition: { delay: 0.55, duration: 0.8, type: "spring", bounce: 0.3 } },
                 }}
-                className="font-heading font-black text-2xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight text-gradient-gold mb-5 md:mb-8 drop-shadow-xl"
+                className="font-serif italic font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] md:leading-tight text-gradient-gold mb-5 md:mb-8 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]"
               >
                 {currentSlide.highlight}
               </motion.h2>
@@ -147,28 +149,27 @@ const HeroSection = () => {
                   hidden: { opacity: 0, y: 20 },
                   visible: { opacity: 1, y: 0, transition: { delay: 0.7, duration: 0.8 } },
                 }}
-                className="text-[14px] md:text-xl mb-8 max-w-xl font-medium leading-relaxed drop-shadow-lg"
+                className="text-[14px] md:text-xl mb-8 max-w-xl font-medium leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
                 style={{ color: "hsla(0, 0%, 100%, 0.95)" }}
               >
                 {currentSlide.subtitle}
               </motion.p>
-
             </motion.div>
           </AnimatePresence>
-
-          {/* Slide indicators */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all duration-500 ${
-                  i === current ? "w-10 bg-accent" : "w-2 bg-primary-foreground/40"
-                }`}
-              />
-            ))}
-          </div>
         </div>
+      </div>
+
+      {/* Slide indicators - Positioned relative to the section */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`h-2 rounded-full transition-all duration-500 ${
+              i === current ? "w-10 bg-accent" : "w-2 bg-primary-foreground/40"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

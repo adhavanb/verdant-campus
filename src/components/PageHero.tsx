@@ -8,7 +8,7 @@ import { API_BASE_URL, getFullUrl } from "@/config";
 gsap.registerPlugin(ScrollTrigger);
 
 export interface PageHeroProps {
-  slug?: string; // New prop for dynamic fetching
+  slug?: string;
   title?: string;
   subtitle?: string;
   image?: string;
@@ -25,7 +25,6 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
   const bgLayer1 = useRef<HTMLDivElement>(null);
   const bgLayer2 = useRef<HTMLDivElement>(null);
 
-  // Fetch dynamic hero data if slug is provided
   useEffect(() => {
     if (slug) {
       fetch(`${API_BASE_URL}/hero_api.php?slug=${slug}`)
@@ -35,20 +34,20 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
     }
   }, [slug]);
 
-  // Use dynamic data if available, otherwise use props
   const title = data?.title || propTitle;
   const subtitle = data?.subtitle || propSubtitle;
   const image = data?.image_url ? getFullUrl(data.image_url) : propImage;
   const eyebrow = data?.eyebrow || propEyebrow;
 
+  const isLeadership = slug === "leadership" || slug?.includes("message") || slug?.includes("story");
+
   useEffect(() => {
     if (!root.current) return;
 
     const ctx = gsap.context(() => {
-      // Image parallax + scale
       gsap.to(imgRef.current, {
-        scale: 1.18,
-        yPercent: 8,
+        scale: 1.1,
+        yPercent: 5,
         ease: "none",
         scrollTrigger: {
           trigger: root.current,
@@ -58,63 +57,44 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
         },
       });
 
-      // Background depth layers (different speeds)
       gsap.to(bgLayer1.current, {
-        yPercent: 25,
+        yPercent: 20,
         ease: "none",
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 1 },
       });
-      gsap.to(bgLayer2.current, {
-        yPercent: 60,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.8 },
-      });
 
-      // Content entry
       const items = contentRef.current?.querySelectorAll<HTMLElement>("[data-hero-item]") ?? [];
       gsap.from(items, {
-        x: 40,
+        y: 30,
         opacity: 0,
         duration: 1,
         ease: "power3.out",
-        stagger: 0.12,
-        delay: 0.15,
+        stagger: 0.1,
       });
     }, root);
 
     return () => ctx.revert();
-  }, [data]); // Re-run animation when data arrives
+  }, [data]);
 
   return (
     <section
       ref={root}
-      className="relative overflow-hidden min-h-[92vh] flex items-center bg-agri-deep"
+      className="relative overflow-hidden min-h-[90vh] flex items-center bg-agri-deep"
     >
-      {/* Depth layers */}
-      <div
-        ref={bgLayer1}
-        className="absolute inset-0 opacity-30"
-        style={{
-          background:
-            "radial-gradient(60% 60% at 20% 30%, hsl(var(--agri-leaf) / 0.35), transparent 60%)",
-        }}
-        aria-hidden
-      />
-      <div
-        ref={bgLayer2}
-        className="absolute -top-32 -right-32 w-[60vw] h-[60vw] rounded-full opacity-20 blur-3xl"
-        style={{ background: "hsl(var(--agri-yellow) / 0.5)" }}
-        aria-hidden
-      />
-
-      <div className="relative z-10 container mx-auto px-6 lg:px-10 py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Image side */}
+      {/* Background Depth */}
+      <div ref={bgLayer1} className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_30%,#10b981_0%,transparent_50%)]" />
+      
+      <div className="relative z-10 container mx-auto px-6 lg:px-10 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Image Side - Maximized */}
         <div className="lg:col-span-7 relative order-2 lg:order-1">
           <div
-            className="relative overflow-hidden shadow-2xl"
+            className="relative overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.4)] transition-all duration-700"
             style={{
-              borderRadius: "42% 58% 38% 62% / 50% 42% 58% 50%",
-              aspectRatio: "4 / 3",
+              borderRadius: isLeadership ? "42% 58% 38% 62% / 50% 42% 58% 50%" : "48% 52% 44% 56% / 55% 45% 55% 45%",
+              aspectRatio: isLeadership ? "1 / 1" : "4 / 3",
+              background: "rgba(255,255,255,0.05)",
+              maxWidth: "650px",
+              margin: "0 auto"
             }}
           >
             {image && (
@@ -122,91 +102,63 @@ const PageHero = ({ slug, title: propTitle, subtitle: propSubtitle, image: propI
                 ref={imgRef}
                 src={image}
                 alt={title}
-                width={1600}
-                height={1200}
-                className="w-full h-full object-cover will-change-transform"
-                style={{ transform: "scale(1.05)" }}
+                className="w-full h-full object-cover object-top"
               />
             )}
-            {/* Soft green-to-transparent overlay */}
-            <div
-              className="absolute inset-0 mix-blend-multiply"
-              style={{
-                background:
-                  "linear-gradient(135deg, hsl(var(--agri-deep) / 0.55), transparent 55%)",
-              }}
-            />
           </div>
-
-          {/* Decorative leaf accent */}
-          <div
-            className="hidden lg:block absolute -bottom-6 -left-6 w-28 h-28 rounded-full"
-            style={{
-              background:
-                "linear-gradient(135deg, hsl(var(--agri-yellow)), hsl(var(--agri-leaf)))",
-              boxShadow: "0 20px 60px hsl(var(--agri-leaf) / 0.4)",
-            }}
-            aria-hidden
-          />
+          
+          {/* Decorative Dot */}
+          <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full bg-agri-yellow/20 blur-3xl" />
         </div>
 
-        {/* Content side */}
+        {/* Content Side - Minimized Typography */}
         <div ref={contentRef} className="lg:col-span-5 text-white order-1 lg:order-2">
           {eyebrow && (
-            <p
-              data-hero-item
-              className="text-xs tracking-[0.35em] uppercase font-semibold mb-5 text-agri-yellow"
-            >
-              {eyebrow}
-            </p>
+            <div data-hero-item className="flex items-center gap-3 mb-4">
+               <div className="w-10 h-0.5 bg-agri-yellow" />
+               <p className="text-[10px] md:text-xs tracking-[0.4em] uppercase font-bold text-agri-yellow">
+                 {eyebrow}
+               </p>
+            </div>
           )}
+          
           <h1
             data-hero-item
-            className="font-heading font-black text-xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-5 text-white"
+            className="font-heading font-black text-3xl md:text-5xl lg:text-6xl leading-[1.1] mb-6 text-white"
           >
             {title}
           </h1>
+          
           <p
             data-hero-item
-            className="text-sm sm:text-base md:text-lg lg:text-xl text-white/75 max-w-xl mb-8 leading-relaxed"
+            className="text-base md:text-lg text-white/70 max-w-xl mb-12 leading-relaxed"
           >
             {subtitle}
           </p>
 
           {quickLinks.length > 0 && (
-            <ul data-hero-item className="space-y-2 border-l border-white/20 pl-5">
+            <div data-hero-item className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
               {quickLinks.map((q) => (
-                <li key={q.label}>
-                  {q.href.startsWith("/") || q.href.startsWith("http") ? (
-                    <Link
-                      to={q.href}
-                      className="group inline-flex items-center gap-2 text-base text-white/80 hover:text-agri-yellow transition-colors duration-300"
-                    >
-                      <span className="underline-hover">{q.label}</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={q.href}
-                      className="group inline-flex items-center gap-2 text-base text-white/80 hover:text-agri-yellow transition-colors duration-300"
-                    >
-                      <span className="underline-hover">{q.label}</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  )}
-                </li>
+                <Link
+                  key={q.label}
+                  to={q.href}
+                  className="group flex items-center gap-3 text-white/80 hover:text-agri-yellow transition-all"
+                >
+                  <div className="w-6 h-[1px] bg-white/20 group-hover:w-10 group-hover:bg-agri-yellow transition-all" />
+                  <span className="text-sm font-bold uppercase tracking-wider">{q.label}</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
+                </Link>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </div>
 
-      {/* Organic curved divider at bottom */}
+      {/* Wave Divider */}
       <svg
-        className="absolute bottom-0 left-0 w-full h-20 lg:h-28 text-background"
+        className="absolute bottom-0 left-0 w-full h-24 text-background"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        aria-hidden
       >
         <path
           fill="currentColor"

@@ -41,7 +41,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
           <div className="relative z-10 flex flex-col items-center">
             <svg
               viewBox="0 0 300 300"
-              className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72"
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-[500px] lg:h-[500px]"
               style={{
                 filter: "drop-shadow(0 0 30px rgba(212,175,55,0.5)) drop-shadow(0 0 60px rgba(212,175,55,0.25))",
               }}
@@ -87,7 +87,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
               />
 
               <motion.image
-                href="/AgriLogo.png"
+                href="/agri_logo_25.png"
                 x="50"
                 y="50"
                 width="200"

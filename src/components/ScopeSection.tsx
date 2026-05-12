@@ -120,7 +120,7 @@ const ScopeSection = ({
                   className="relative h-full rounded-2xl md:rounded-[2rem] p-4 md:p-8 bg-card/80 backdrop-blur-2xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] hover:border-secondary/50 transition-all overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-secondary/0 to-accent/0 group-hover:from-secondary/15 group-hover:to-accent/10 transition-all duration-500" />
-                  <div className={`relative flex items-center md:items-start md:flex-col gap-4 ${i % 2 === 1 ? 'flex-row-reverse text-right md:flex-row md:text-left' : 'flex-row'}`}>
+                  <div className="relative flex items-center md:items-start md:flex-col gap-4 flex-row">
                     <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl md:rounded-2xl bg-gradient-to-br from-secondary to-primary flex items-center justify-center shadow-md group-hover:shadow-secondary/50 transition-shadow">
                       <Icon className="w-5 h-5 md:w-6 md:h-6 text-secondary-foreground" />
                     </div>
